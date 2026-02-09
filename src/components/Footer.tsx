@@ -66,7 +66,7 @@ export default function Footer() {
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
           {/* Copyright */}
           <div className="text-center md:text-left">
-            <p className="text-sm font-medium" style={{ color: "#d4c5e0" }}>
+            <p className="text-sm font-medium font-body" style={{ color: "#d4c5e0" }}>
               &copy; {currentYear} Amy Lee. All rights reserved.
             </p>
           </div>

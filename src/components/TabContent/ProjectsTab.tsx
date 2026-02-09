@@ -15,7 +15,7 @@ export default function ProjectsTab() {
       {/* Section Title */}
       <div className="text-center">
         <h2
-          className="text-3xl font-bold tracking-tight"
+          className="text-3xl font-bold tracking-tight font-heading"
           style={{ color: "#d4c5e0" }}
         >
           Selected Work
@@ -44,7 +44,7 @@ export default function ProjectsTab() {
 
                   {/* Project Title */}
                   <CardTitle
-                    className="text-2xl mb-2"
+                    className="text-2xl mb-2 font-heading"
                     style={{ color: "#d4c5e0" }}
                   >
                     {project.title}
@@ -64,7 +64,7 @@ export default function ProjectsTab() {
               </div>
 
               {/* Project Description */}
-              <CardDescription className="text-base leading-relaxed" style={{ color: "#d4c5e0", opacity: 0.9 }}>
+              <CardDescription className="text-base leading-relaxed font-body" style={{ color: "#d4c5e0", opacity: 0.9 }}>
                 {project.description}
               </CardDescription>
             </CardHeader>
@@ -74,7 +74,7 @@ export default function ProjectsTab() {
               {project.highlights && project.highlights.length > 0 && (
                 <div>
                   <h4
-                    className="text-sm font-semibold mb-2"
+                    className="text-sm font-semibold mb-2 font-body"
                     style={{ color: "#d4c5e0" }}
                   >
                     Key Features
@@ -83,7 +83,7 @@ export default function ProjectsTab() {
                     {project.highlights.map((highlight, idx) => (
                       <li
                         key={idx}
-                        className="text-sm flex items-start gap-2"
+                        className="text-sm flex items-start gap-2 font-body"
                         style={{ color: "#d4c5e0", opacity: 0.85 }}
                       >
                         <span>•</span>
@@ -98,7 +98,7 @@ export default function ProjectsTab() {
               {project.technologies && project.technologies.length > 0 && (
                 <div>
                   <h4
-                    className="text-sm font-semibold mb-2"
+                    className="text-sm font-semibold mb-2 font-body"
                     style={{ color: "#d4c5e0" }}
                   >
                     Tech Stack
@@ -108,7 +108,7 @@ export default function ProjectsTab() {
                       <Badge
                         key={tech}
                         variant="secondary"
-                        className="bg-white/10 border-white/10 hover:bg-white/20 transition-colors"
+                        className="bg-white/10 border-white/10 hover:bg-white/20 transition-colors font-body"
                         style={{ color: "#d4c5e0" }}
                       >
                         {tech}
@@ -121,7 +121,7 @@ export default function ProjectsTab() {
               {/* Impact Statement */}
               {project.impact && (
                 <div className="pt-2 border-t border-white/10">
-                  <p className="text-sm italic" style={{ color: "#d4c5e0", opacity: 0.9 }}>
+                  <p className="text-sm italic font-body" style={{ color: "#d4c5e0", opacity: 0.9 }}>
                     {project.impact}
                   </p>
                 </div>
