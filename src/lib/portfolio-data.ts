@@ -16,7 +16,7 @@ export const aboutData: About = {
   mission:
     "I build AI-powered products that enhance how people work and collaborate. With expertise in full-stack development and AI integration, I transform complex challenges into elegant, scalable solutions.",
   stats: [
-    { value: "5+", label: "Years Experience" },
+    { value: "6+", label: "Years Experience" },
     { value: "50M+", label: "Users Reached" },
     { value: "40%", label: "SEO Improvement" },
   ],
