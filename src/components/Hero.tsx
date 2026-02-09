@@ -1,62 +1,41 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect } from "react";
 import Navigation from "./Navigation";
 
 export default function Hero() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [isHovering, setIsHovering] = useState(false);
-  const heroRef = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
+    // Global spotlight effect that follows the mouse across the entire page
     const handleMouseMove = (e: MouseEvent) => {
-      if (heroRef.current) {
-        const rect = heroRef.current.getBoundingClientRect();
-        setMousePosition({
-          x: e.clientX - rect.left,
-          y: e.clientY - rect.top,
-        });
+      const spotlight = document.querySelector(".spotlight") as HTMLElement;
+      if (spotlight) {
+        const x = (e.clientX / window.innerWidth) * 100;
+        const y = (e.clientY / window.innerHeight) * 100;
+        spotlight.style.setProperty("--x", `${x}%`);
+        spotlight.style.setProperty("--y", `${y}%`);
       }
     };
 
-    const heroElement = heroRef.current;
-    if (heroElement) {
-      heroElement.addEventListener("mousemove", handleMouseMove);
-      heroElement.addEventListener("mouseenter", () => setIsHovering(true));
-      heroElement.addEventListener("mouseleave", () => setIsHovering(false));
-    }
+    document.addEventListener("mousemove", handleMouseMove);
 
     return () => {
-      if (heroElement) {
-        heroElement.removeEventListener("mousemove", handleMouseMove);
-        heroElement.removeEventListener("mouseenter", () =>
-          setIsHovering(true),
-        );
-        heroElement.removeEventListener("mouseleave", () =>
-          setIsHovering(false),
-        );
-      }
+      document.removeEventListener("mousemove", handleMouseMove);
     };
   }, []);
 
   return (
     <>
-      <Navigation />
-      <section
-        ref={heroRef}
-        className="relative min-h-screen flex flex-col justify-center items-start overflow-hidden px-8 sm:px-12 md:px-16 lg:px-28 py-32"
-      >
-        {/* Spotlight Effect */}
-        {isHovering && (
-          <div
-            className="absolute inset-0 pointer-events-none transition-opacity duration-300"
-            style={{
-              background: `radial-gradient(circle 800px at ${(mousePosition.x / (heroRef.current?.offsetWidth || 1)) * 100}% ${(mousePosition.y / (heroRef.current?.offsetHeight || 1)) * 100}%, rgba(180, 170, 200, 0.4), rgba(155, 143, 168, 0.2) 40%, transparent 70%)`,
-              opacity: isHovering ? 0.8 : 0,
-            }}
-          />
-        )}
+      {/* Global Spotlight Effect - Fixed position, covers entire viewport */}
+      <div
+        className="spotlight fixed inset-0 pointer-events-none z-[1] opacity-80 transition-opacity duration-300"
+        style={{
+          background:
+            "radial-gradient(circle 800px at var(--x, 50%) var(--y, 50%), rgba(180, 170, 200, 0.4), rgba(155, 143, 168, 0.2) 40%, transparent 70%)",
+        }}
+      />
 
+      <Navigation />
+      <section className="relative min-h-screen flex flex-col justify-center items-start overflow-hidden px-8 sm:px-12 md:px-16 lg:px-28 py-32">
         {/* Content */}
         <div className="relative z-10 w-full max-w-full">
           {/* Intro text */}
