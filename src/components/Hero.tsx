@@ -44,50 +44,65 @@ export default function Hero() {
       <Navigation />
       <section
         ref={heroRef}
-        className="relative min-h-screen flex items-center justify-center overflow-hidden"
-        style={{
-          background: `linear-gradient(135deg, var(--sage-green) 0%, var(--lavender) 100%)`,
-        }}
+        className="relative min-h-screen flex flex-col justify-center items-start overflow-hidden px-8 sm:px-12 md:px-16 lg:px-28 py-32"
       >
         {/* Spotlight Effect */}
         {isHovering && (
           <div
-            className="absolute pointer-events-none transition-opacity duration-300"
+            className="absolute inset-0 pointer-events-none transition-opacity duration-300"
             style={{
-              left: `${mousePosition.x}px`,
-              top: `${mousePosition.y}px`,
-              width: "600px",
-              height: "600px",
-              transform: "translate(-50%, -50%)",
-              background: `radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 30%, transparent 70%)`,
-              opacity: isHovering ? 1 : 0,
+              background: `radial-gradient(circle 800px at ${(mousePosition.x / (heroRef.current?.offsetWidth || 1)) * 100}% ${(mousePosition.y / (heroRef.current?.offsetHeight || 1)) * 100}%, rgba(180, 170, 200, 0.4), rgba(155, 143, 168, 0.2) 40%, transparent 70%)`,
+              opacity: isHovering ? 0.8 : 0,
             }}
           />
         )}
 
         {/* Content */}
-        <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
-          <div className="flex flex-col items-center text-center">
-            {/* Title with offset styling */}
-            <div className="mb-8">
-              <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-heading font-light text-white/90 leading-tight">
-                <span className="block sm:inline">I'm an</span>{" "}
-                <span className="block sm:inline font-semibold sm:ml-4 md:ml-8">
-                  Engineer & Designer
-                </span>
-              </h1>
-            </div>
+        <div className="relative z-10 w-full max-w-full">
+          {/* Intro text */}
+          <p
+            className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light mb-0"
+            style={{
+              animation: "fadeIn 1s ease 0.2s forwards",
+              opacity: 0,
+            }}
+          >
+            I'm an
+          </p>
 
-            {/* Subtitle */}
-            <p className="text-lg sm:text-xl md:text-2xl font-body text-white/80 max-w-3xl leading-relaxed">
-              specializing in intuitive user experiences enhanced with seamless
-              AI integration
-            </p>
-          </div>
+          {/* Main title with offset "Designer" */}
+          <h1
+            className="font-heading font-light text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[12rem] leading-[0.85] mb-8 tracking-tight"
+            style={{
+              animation: "fadeIn 1s ease 0.4s forwards",
+              opacity: 0,
+              letterSpacing: "-0.02em",
+            }}
+          >
+            Engineer &<br />
+            <span
+              className="inline-block"
+              style={{
+                marginLeft: "clamp(10rem, 35vw, 40rem)",
+                marginTop: "-0.5rem",
+              }}
+            >
+              Designer
+            </span>
+          </h1>
+
+          {/* Subtitle - right aligned */}
+          <p
+            className="font-heading text-xl sm:text-2xl md:text-3xl lg:text-4xl font-light opacity-90 w-full text-right"
+            style={{
+              animation: "fadeIn 1s ease 0.6s forwards",
+              opacity: 0,
+            }}
+          >
+            specializing in intuitive user experiences enhanced with seamless AI
+            integration
+          </p>
         </div>
-
-        {/* Decorative gradient overlay for depth */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/10 pointer-events-none" />
       </section>
     </>
   );
