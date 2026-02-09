@@ -33,7 +33,7 @@ export function SkillsTab() {
                 {category.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="inline-flex items-center rounded-full bg-white/10 border border-white/10 px-3 py-1.5 text-sm font-medium text-light-lavender/90 hover:bg-white/20 transition-colors duration-200"
+                    className="inline-flex items-center rounded-full bg-black/50 border border-white/20 px-3 py-1.5 text-sm font-medium text-light-lavender/90 hover:bg-black/60 transition-colors duration-200"
                   >
                     {skill}
                   </span>
