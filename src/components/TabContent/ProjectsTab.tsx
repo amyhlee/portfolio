@@ -27,7 +27,7 @@ export default function ProjectsTab() {
         {projectsData.map((project, index) => (
           <Card
             key={project.id}
-            className="flex flex-col border-border/50 bg-background/95 backdrop-blur-sm hover:border-border transition-colors"
+            className="flex flex-col border-white/10 bg-black/30 backdrop-blur-sm hover:shadow-lg transition-all"
           >
             <CardHeader>
               <div className="flex items-start justify-between gap-4">
@@ -54,7 +54,7 @@ export default function ProjectsTab() {
                   {project.role && (
                     <Badge
                       variant="outline"
-                      className="mb-3 border-border/50"
+                      className="mb-3 border-white/20"
                       style={{ color: "#d4c5e0" }}
                     >
                       {project.role}
@@ -64,7 +64,7 @@ export default function ProjectsTab() {
               </div>
 
               {/* Project Description */}
-              <CardDescription className="text-base leading-relaxed text-muted-foreground">
+              <CardDescription className="text-base leading-relaxed" style={{ color: "#d4c5e0", opacity: 0.9 }}>
                 {project.description}
               </CardDescription>
             </CardHeader>
@@ -83,9 +83,10 @@ export default function ProjectsTab() {
                     {project.highlights.map((highlight, idx) => (
                       <li
                         key={idx}
-                        className="text-sm text-muted-foreground flex items-start gap-2"
+                        className="text-sm flex items-start gap-2"
+                        style={{ color: "#d4c5e0", opacity: 0.85 }}
                       >
-                        <span style={{ color: "#d4c5e0" }}>•</span>
+                        <span>•</span>
                         <span>{highlight}</span>
                       </li>
                     ))}
@@ -107,7 +108,8 @@ export default function ProjectsTab() {
                       <Badge
                         key={tech}
                         variant="secondary"
-                        className="bg-secondary/50 text-secondary-foreground hover:bg-secondary/70 transition-colors"
+                        className="bg-white/10 border-white/10 hover:bg-white/20 transition-colors"
+                        style={{ color: "#d4c5e0" }}
                       >
                         {tech}
                       </Badge>
@@ -118,8 +120,8 @@ export default function ProjectsTab() {
 
               {/* Impact Statement */}
               {project.impact && (
-                <div className="pt-2 border-t border-border/50">
-                  <p className="text-sm italic" style={{ color: "#d4c5e0" }}>
+                <div className="pt-2 border-t border-white/10">
+                  <p className="text-sm italic" style={{ color: "#d4c5e0", opacity: 0.9 }}>
                     {project.impact}
                   </p>
                 </div>

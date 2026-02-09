@@ -103,7 +103,7 @@ export default function ContactTab() {
       {/* Two-column layout */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Contact Information Card */}
-        <Card className="bg-white/10 backdrop-blur-sm border-white/20">
+        <Card className="bg-black/30 backdrop-blur-sm border-white/10">
           <CardHeader>
             <CardTitle className="text-2xl" style={{ color: "#d4c5e0" }}>
               Contact Information
@@ -153,7 +153,7 @@ export default function ContactTab() {
         </Card>
 
         {/* Social Links Card */}
-        <Card className="bg-white/10 backdrop-blur-sm border-white/20">
+        <Card className="bg-black/30 backdrop-blur-sm border-white/10">
           <CardHeader>
             <CardTitle className="text-2xl" style={{ color: "#d4c5e0" }}>
               Connect With Me

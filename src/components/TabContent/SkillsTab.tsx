@@ -11,7 +11,7 @@ export function SkillsTab() {
     <div className="space-y-8">
       {/* Section Title */}
       <div>
-        <h2 className="text-3xl font-bold tracking-tight">
+        <h2 className="text-3xl font-bold tracking-tight text-light-lavender">
           Technical Expertise
         </h2>
       </div>
@@ -21,10 +21,10 @@ export function SkillsTab() {
         {skillsData.categories.map((category) => (
           <Card
             key={category.category}
-            className="border-blue-200 bg-gradient-to-br from-blue-50 to-white hover:shadow-lg transition-shadow duration-300"
+            className="border-white/10 bg-black/30 backdrop-blur-sm hover:shadow-lg transition-shadow duration-300"
           >
             <CardHeader>
-              <CardTitle className="text-xl text-blue-900">
+              <CardTitle className="text-xl text-light-lavender">
                 {category.category}
               </CardTitle>
             </CardHeader>
@@ -33,7 +33,7 @@ export function SkillsTab() {
                 {category.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="inline-flex items-center rounded-full bg-blue-100 px-3 py-1.5 text-sm font-medium text-blue-800 hover:bg-blue-200 transition-colors duration-200"
+                    className="inline-flex items-center rounded-full bg-white/10 border border-white/10 px-3 py-1.5 text-sm font-medium text-light-lavender/90 hover:bg-white/20 transition-colors duration-200"
                   >
                     {skill}
                   </span>
