@@ -1,14 +1,23 @@
-import React from 'react';
-import { projectsData } from '@/lib/portfolio-data';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { Badge } from "@/components/ui/badge";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { projectsData } from "@/lib/portfolio-data";
 
 export default function ProjectsTab() {
   return (
     <div className="space-y-8">
       {/* Section Title */}
       <div className="text-center">
-        <h2 className="text-3xl font-bold tracking-tight" style={{ color: '#d4c5e0' }}>
+        <h2
+          className="text-3xl font-bold tracking-tight"
+          style={{ color: "#d4c5e0" }}
+        >
           Selected Work
         </h2>
       </div>
@@ -16,7 +25,10 @@ export default function ProjectsTab() {
       {/* Project Cards Grid */}
       <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-2">
         {projectsData.map((project, index) => (
-          <Card key={project.id} className="flex flex-col border-border/50 bg-background/95 backdrop-blur-sm hover:border-border transition-colors">
+          <Card
+            key={project.id}
+            className="flex flex-col border-border/50 bg-background/95 backdrop-blur-sm hover:border-border transition-colors"
+          >
             <CardHeader>
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1">
@@ -24,20 +36,27 @@ export default function ProjectsTab() {
                   <div className="mb-2">
                     <span
                       className="text-sm font-mono font-semibold"
-                      style={{ color: '#d4c5e0' }}
+                      style={{ color: "#d4c5e0" }}
                     >
-                      {String(index + 1).padStart(2, '0')}
+                      {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
 
                   {/* Project Title */}
-                  <CardTitle className="text-2xl mb-2" style={{ color: '#d4c5e0' }}>
+                  <CardTitle
+                    className="text-2xl mb-2"
+                    style={{ color: "#d4c5e0" }}
+                  >
                     {project.title}
                   </CardTitle>
 
                   {/* Role Badge */}
                   {project.role && (
-                    <Badge variant="outline" className="mb-3 border-border/50" style={{ color: '#d4c5e0' }}>
+                    <Badge
+                      variant="outline"
+                      className="mb-3 border-border/50"
+                      style={{ color: "#d4c5e0" }}
+                    >
                       {project.role}
                     </Badge>
                   )}
@@ -54,13 +73,19 @@ export default function ProjectsTab() {
               {/* Key Features/Highlights */}
               {project.highlights && project.highlights.length > 0 && (
                 <div>
-                  <h4 className="text-sm font-semibold mb-2" style={{ color: '#d4c5e0' }}>
+                  <h4
+                    className="text-sm font-semibold mb-2"
+                    style={{ color: "#d4c5e0" }}
+                  >
                     Key Features
                   </h4>
                   <ul className="space-y-1">
                     {project.highlights.map((highlight, idx) => (
-                      <li key={idx} className="text-sm text-muted-foreground flex items-start gap-2">
-                        <span style={{ color: '#d4c5e0' }}>•</span>
+                      <li
+                        key={idx}
+                        className="text-sm text-muted-foreground flex items-start gap-2"
+                      >
+                        <span style={{ color: "#d4c5e0" }}>•</span>
                         <span>{highlight}</span>
                       </li>
                     ))}
@@ -71,7 +96,10 @@ export default function ProjectsTab() {
               {/* Tech Stack Badges */}
               {project.technologies && project.technologies.length > 0 && (
                 <div>
-                  <h4 className="text-sm font-semibold mb-2" style={{ color: '#d4c5e0' }}>
+                  <h4
+                    className="text-sm font-semibold mb-2"
+                    style={{ color: "#d4c5e0" }}
+                  >
                     Tech Stack
                   </h4>
                   <div className="flex flex-wrap gap-2">
@@ -91,7 +119,7 @@ export default function ProjectsTab() {
               {/* Impact Statement */}
               {project.impact && (
                 <div className="pt-2 border-t border-border/50">
-                  <p className="text-sm italic" style={{ color: '#d4c5e0' }}>
+                  <p className="text-sm italic" style={{ color: "#d4c5e0" }}>
                     {project.impact}
                   </p>
                 </div>
@@ -106,7 +134,7 @@ export default function ProjectsTab() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-sm font-medium transition-opacity hover:opacity-70"
-                  style={{ color: '#d4c5e0' }}
+                  style={{ color: "#d4c5e0" }}
                 >
                   <svg
                     className="h-4 w-4"
@@ -131,7 +159,7 @@ export default function ProjectsTab() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-sm font-medium transition-opacity hover:opacity-70"
-                  style={{ color: '#d4c5e0' }}
+                  style={{ color: "#d4c5e0" }}
                 >
                   <svg
                     className="h-4 w-4"

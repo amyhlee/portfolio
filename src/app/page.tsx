@@ -1,12 +1,12 @@
 "use client";
 
+import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import { AboutTab } from "@/components/TabContent/AboutTab";
+import ContactTab from "@/components/TabContent/ContactTab";
 import ProjectsTab from "@/components/TabContent/ProjectsTab";
 import { SkillsTab } from "@/components/TabContent/SkillsTab";
-import ContactTab from "@/components/TabContent/ContactTab";
-import Footer from "@/components/Footer";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default function Home() {
   return (

@@ -3,30 +3,40 @@
  * Central repository for all portfolio content
  */
 
-import type { About, Project, Skills, Contact, PortfolioData } from '@/types/portfolio';
+import type {
+  About,
+  Contact,
+  PortfolioData,
+  Project,
+  Skills,
+} from "@/types/portfolio";
 
 // About Section Data
 export const aboutData: About = {
-  mission: "I build AI-powered products that enhance how people work and collaborate. With expertise in full-stack development and AI integration, I transform complex challenges into elegant, scalable solutions.",
+  mission:
+    "I build AI-powered products that enhance how people work and collaborate. With expertise in full-stack development and AI integration, I transform complex challenges into elegant, scalable solutions.",
   stats: [
     { value: "5+", label: "Years Experience" },
     { value: "50M+", label: "Users Reached" },
-    { value: "40%", label: "SEO Improvement" }
+    { value: "40%", label: "SEO Improvement" },
   ],
   specialties: [
     {
       title: "AI Integration",
-      description: "Implementing cutting-edge AI features including GPT integration, semantic search, and intelligent automation"
+      description:
+        "Implementing cutting-edge AI features including GPT integration, semantic search, and intelligent automation",
     },
     {
       title: "Full-Stack Development",
-      description: "Building scalable applications with React, Next.js, Node.js, and modern cloud infrastructure"
+      description:
+        "Building scalable applications with React, Next.js, Node.js, and modern cloud infrastructure",
     },
     {
       title: "Product Leadership",
-      description: "Leading technical initiatives from concept to delivery, focusing on user experience and business impact"
-    }
-  ]
+      description:
+        "Leading technical initiatives from concept to delivery, focusing on user experience and business impact",
+    },
+  ],
 };
 
 // Projects Section Data
@@ -34,8 +44,10 @@ export const projectsData: Project[] = [
   {
     id: "write-on",
     title: "Write-On",
-    description: "A collaborative rich-text editor with AI-powered writing assistance and real-time collaboration features.",
-    longDescription: "Write-On is a modern collaborative editor that combines real-time editing capabilities with AI-powered writing assistance. Built with React and Node.js, it provides a seamless writing experience for teams.",
+    description:
+      "A collaborative rich-text editor with AI-powered writing assistance and real-time collaboration features.",
+    longDescription:
+      "Write-On is a modern collaborative editor that combines real-time editing capabilities with AI-powered writing assistance. Built with React and Node.js, it provides a seamless writing experience for teams.",
     technologies: [
       "React",
       "TypeScript",
@@ -43,23 +55,26 @@ export const projectsData: Project[] = [
       "WebSocket",
       "OpenAI API",
       "PostgreSQL",
-      "Redis"
+      "Redis",
     ],
     highlights: [
       "Real-time collaborative editing with conflict resolution",
       "AI-powered writing suggestions and content generation",
       "Rich text formatting with markdown support",
       "Version history and document recovery",
-      "User presence and live cursors"
+      "User presence and live cursors",
     ],
     role: "Lead Developer",
-    impact: "Enabled seamless collaboration for distributed teams with AI-enhanced productivity features"
+    impact:
+      "Enabled seamless collaboration for distributed teams with AI-enhanced productivity features",
   },
   {
     id: "document-management",
     title: "Document Management System",
-    description: "Enterprise document management platform with advanced search, version control, and workflow automation.",
-    longDescription: "A comprehensive document management system designed for enterprise use, featuring intelligent search, automated workflows, and robust security controls.",
+    description:
+      "Enterprise document management platform with advanced search, version control, and workflow automation.",
+    longDescription:
+      "A comprehensive document management system designed for enterprise use, featuring intelligent search, automated workflows, and robust security controls.",
     technologies: [
       "Next.js",
       "TypeScript",
@@ -68,18 +83,19 @@ export const projectsData: Project[] = [
       "Elasticsearch",
       "AWS S3",
       "Docker",
-      "PostgreSQL"
+      "PostgreSQL",
     ],
     highlights: [
       "Semantic search with Elasticsearch for intelligent document discovery",
       "Automated workflow engine for approval processes",
       "Version control with diff visualization",
       "Role-based access control and audit logging",
-      "OCR and automated metadata extraction"
+      "OCR and automated metadata extraction",
     ],
     role: "Full-Stack Developer",
-    impact: "Reduced document retrieval time by 60% and improved compliance tracking across the organization"
-  }
+    impact:
+      "Reduced document retrieval time by 60% and improved compliance tracking across the organization",
+  },
 ];
 
 // Skills Section Data
@@ -95,8 +111,8 @@ export const skillsData: Skills = {
         "Vue.js",
         "HTML/CSS",
         "Responsive Design",
-        "State Management (Redux, Zustand)"
-      ]
+        "State Management (Redux, Zustand)",
+      ],
     },
     {
       category: "Backend",
@@ -109,8 +125,8 @@ export const skillsData: Skills = {
         "MongoDB",
         "Redis",
         "RESTful APIs",
-        "GraphQL"
-      ]
+        "GraphQL",
+      ],
     },
     {
       category: "Cloud & DevOps",
@@ -122,8 +138,8 @@ export const skillsData: Skills = {
         "GitHub Actions",
         "Vercel",
         "Terraform",
-        "Monitoring & Logging"
-      ]
+        "Monitoring & Logging",
+      ],
     },
     {
       category: "AI & Tools",
@@ -135,10 +151,10 @@ export const skillsData: Skills = {
         "Git",
         "WebSocket",
         "Testing (Jest, Pytest)",
-        "Agile/Scrum"
-      ]
-    }
-  ]
+        "Agile/Scrum",
+      ],
+    },
+  ],
 };
 
 // Contact Section Data
@@ -150,17 +166,17 @@ export const contactData: Contact = {
   socialLinks: [
     {
       platform: "GitHub",
-      url: "https://github.com/amyhlee"
+      url: "https://github.com/amyhlee",
     },
     {
       platform: "LinkedIn",
-      url: "https://linkedin.com/in/amyhlee"
+      url: "https://linkedin.com/in/amyhlee",
     },
     {
       platform: "Email",
-      url: "mailto:lee.asl@gmail.com"
-    }
-  ]
+      url: "mailto:lee.asl@gmail.com",
+    },
+  ],
 };
 
 // Complete Portfolio Data Export
@@ -168,7 +184,7 @@ export const portfolioData: PortfolioData = {
   about: aboutData,
   projects: projectsData,
   skills: skillsData,
-  contact: contactData
+  contact: contactData,
 };
 
 // Named exports for individual sections

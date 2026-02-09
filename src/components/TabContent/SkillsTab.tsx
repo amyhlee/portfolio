@@ -3,15 +3,17 @@
  * Displays technical skills organized by category with a responsive grid layout
  */
 
-import { skillsData } from '@/lib/portfolio-data';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { skillsData } from "@/lib/portfolio-data";
 
 export function SkillsTab() {
   return (
     <div className="space-y-8">
       {/* Section Title */}
       <div>
-        <h2 className="text-3xl font-bold tracking-tight">Technical Expertise</h2>
+        <h2 className="text-3xl font-bold tracking-tight">
+          Technical Expertise
+        </h2>
       </div>
 
       {/* Skills Grid */}

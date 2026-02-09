@@ -126,13 +126,22 @@
     @apply border-border outline-ring/50;
   }
   body {
-    background: linear-gradient(135deg, var(--sage-green) 0%, var(--lavender) 100%);
+    background: linear-gradient(
+      135deg,
+      var(--sage-green) 0%,
+      var(--lavender) 100%
+    );
     background-attachment: fixed;
     color: var(--light-lavender);
     font-family: var(--font-dm-sans), sans-serif;
     min-height: 100vh;
   }
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: var(--font-cormorant-garamond), serif;
   }
 }
@@ -166,7 +175,8 @@
 
   /* Tab indicator line - subtle but clear */
   [data-slot="tabs-trigger"][data-state="active"]::after {
-    background: linear-gradient(90deg,
+    background: linear-gradient(
+      90deg,
       var(--sage-green) 0%,
       var(--lavender) 50%,
       var(--light-lavender) 100%
@@ -195,7 +205,10 @@
      =========================== */
 
   /* Smooth transitions on all interactive elements */
-  a, button, [role="button"], [data-slot="button"] {
+  a,
+  button,
+  [role="button"],
+  [data-slot="button"] {
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
@@ -273,10 +286,12 @@
       scroll-behavior: auto;
     }
 
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms;
+      animation-iteration-count: 1;
+      transition-duration: 0.01ms;
     }
   }
 

@@ -3,15 +3,17 @@
  * Displays mission statement, professional stats, and specialties
  */
 
-import { aboutData } from '@/lib/portfolio-data';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { aboutData } from "@/lib/portfolio-data";
 
 export function AboutTab() {
   return (
     <div className="space-y-8">
       {/* Section Title */}
       <div>
-        <h2 className="text-4xl font-bold text-light-lavender mb-2">My Mission</h2>
+        <h2 className="text-4xl font-bold text-light-lavender mb-2">
+          My Mission
+        </h2>
       </div>
 
       {/* Mission Statement and Bio Section */}
@@ -20,7 +22,9 @@ export function AboutTab() {
           <div className="grid md:grid-cols-2 gap-8">
             {/* Mission Statement */}
             <div>
-              <h3 className="text-2xl font-semibold text-sage-green mb-4">Mission</h3>
+              <h3 className="text-2xl font-semibold text-sage-green mb-4">
+                Mission
+              </h3>
               <p className="text-gray-700 leading-relaxed">
                 {aboutData.mission}
               </p>
@@ -28,11 +32,14 @@ export function AboutTab() {
 
             {/* Bio / Additional Info */}
             <div>
-              <h3 className="text-2xl font-semibold text-sage-green mb-4">About Me</h3>
+              <h3 className="text-2xl font-semibold text-sage-green mb-4">
+                About Me
+              </h3>
               <p className="text-gray-700 leading-relaxed">
-                I'm passionate about creating technology that makes a real difference.
-                My approach combines technical excellence with a deep understanding of
-                user needs, ensuring every solution is both powerful and intuitive.
+                I'm passionate about creating technology that makes a real
+                difference. My approach combines technical excellence with a
+                deep understanding of user needs, ensuring every solution is
+                both powerful and intuitive.
               </p>
             </div>
           </div>
@@ -50,9 +57,7 @@ export function AboutTab() {
               <div className="text-5xl font-bold text-lavender mb-2">
                 {stat.value}
               </div>
-              <div className="text-gray-600 font-medium">
-                {stat.label}
-              </div>
+              <div className="text-gray-600 font-medium">{stat.label}</div>
             </CardContent>
           </Card>
         ))}
@@ -60,7 +65,9 @@ export function AboutTab() {
 
       {/* Specialties Section */}
       <div>
-        <h3 className="text-3xl font-bold text-light-lavender mb-6">Specialties</h3>
+        <h3 className="text-3xl font-bold text-light-lavender mb-6">
+          Specialties
+        </h3>
         <div className="grid md:grid-cols-2 gap-6">
           {aboutData.specialties.map((specialty, index) => (
             <Card

@@ -1,28 +1,28 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
-import Hero from '../Hero';
+import { fireEvent, render } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import Hero from "../Hero";
 
 // Mock Navigation component to avoid dependency issues
-vi.mock('../Navigation', () => ({
+vi.mock("../Navigation", () => ({
   default: () => <nav data-testid="navigation">Navigation</nav>,
 }));
 
-describe('Hero Spotlight Effect', () => {
+describe("Hero Spotlight Effect", () => {
   beforeEach(() => {
     // Reset any mocks before each test
     vi.clearAllMocks();
   });
 
-  describe('Mouse Position Calculations', () => {
-    it('should calculate correct mouse position relative to hero element', () => {
+  describe("Mouse Position Calculations", () => {
+    it("should calculate correct mouse position relative to hero element", () => {
       const { container } = render(<Hero />);
-      const heroSection = container.querySelector('section');
+      const heroSection = container.querySelector("section");
 
       expect(heroSection).toBeInTheDocument();
 
       // Mock getBoundingClientRect to return predictable values
       if (heroSection) {
-        vi.spyOn(heroSection, 'getBoundingClientRect').mockReturnValue({
+        vi.spyOn(heroSection, "getBoundingClientRect").mockReturnValue({
           left: 100,
           top: 50,
           right: 900,
@@ -44,17 +44,19 @@ describe('Hero Spotlight Effect', () => {
         });
 
         // Spotlight should be positioned at (200, 150) relative to hero
-        const spotlight = container.querySelector('.absolute.pointer-events-none.transition-opacity');
+        const spotlight = container.querySelector(
+          ".absolute.pointer-events-none.transition-opacity",
+        );
         expect(spotlight).toBeTruthy();
       }
     });
 
-    it('should update mouse position on multiple mouse moves', () => {
+    it("should update mouse position on multiple mouse moves", () => {
       const { container } = render(<Hero />);
-      const heroSection = container.querySelector('section');
+      const heroSection = container.querySelector("section");
 
       if (heroSection) {
-        vi.spyOn(heroSection, 'getBoundingClientRect').mockReturnValue({
+        vi.spyOn(heroSection, "getBoundingClientRect").mockReturnValue({
           left: 0,
           top: 0,
           right: 1000,
@@ -82,20 +84,24 @@ describe('Hero Spotlight Effect', () => {
         });
 
         // The component should handle multiple updates
-        const spotlight = container.querySelector('.absolute.pointer-events-none.transition-opacity');
+        const spotlight = container.querySelector(
+          ".absolute.pointer-events-none.transition-opacity",
+        );
         expect(spotlight).toBeTruthy();
       }
     });
   });
 
-  describe('Spotlight Visibility', () => {
-    it('should show spotlight on mouse enter', () => {
+  describe("Spotlight Visibility", () => {
+    it("should show spotlight on mouse enter", () => {
       const { container } = render(<Hero />);
-      const heroSection = container.querySelector('section');
+      const heroSection = container.querySelector("section");
 
       if (heroSection) {
         // Initially spotlight should not be visible
-        let spotlight = container.querySelector('.absolute.pointer-events-none.transition-opacity');
+        let spotlight = container.querySelector(
+          ".absolute.pointer-events-none.transition-opacity",
+        );
         expect(spotlight).toBeFalsy();
 
         // Mouse enter should show spotlight
@@ -105,14 +111,16 @@ describe('Hero Spotlight Effect', () => {
           clientY: 500,
         });
 
-        spotlight = container.querySelector('.absolute.pointer-events-none.transition-opacity');
+        spotlight = container.querySelector(
+          ".absolute.pointer-events-none.transition-opacity",
+        );
         expect(spotlight).toBeInTheDocument();
       }
     });
 
-    it('should hide spotlight on mouse leave', () => {
+    it("should hide spotlight on mouse leave", () => {
       const { container } = render(<Hero />);
-      const heroSection = container.querySelector('section');
+      const heroSection = container.querySelector("section");
 
       if (heroSection) {
         // Show spotlight first
@@ -122,25 +130,29 @@ describe('Hero Spotlight Effect', () => {
           clientY: 500,
         });
 
-        let spotlight = container.querySelector('.absolute.pointer-events-none.transition-opacity');
+        let spotlight = container.querySelector(
+          ".absolute.pointer-events-none.transition-opacity",
+        );
         expect(spotlight).toBeInTheDocument();
 
         // Hide spotlight
         fireEvent.mouseLeave(heroSection);
 
-        spotlight = container.querySelector('.absolute.pointer-events-none.transition-opacity');
+        spotlight = container.querySelector(
+          ".absolute.pointer-events-none.transition-opacity",
+        );
         expect(spotlight).toBeFalsy();
       }
     });
   });
 
-  describe('Edge Cases', () => {
-    it('should handle mouse position at window edges (0, 0)', () => {
+  describe("Edge Cases", () => {
+    it("should handle mouse position at window edges (0, 0)", () => {
       const { container } = render(<Hero />);
-      const heroSection = container.querySelector('section');
+      const heroSection = container.querySelector("section");
 
       if (heroSection) {
-        vi.spyOn(heroSection, 'getBoundingClientRect').mockReturnValue({
+        vi.spyOn(heroSection, "getBoundingClientRect").mockReturnValue({
           left: 0,
           top: 0,
           right: 1000,
@@ -159,17 +171,19 @@ describe('Hero Spotlight Effect', () => {
         });
 
         // Should not crash and should render spotlight
-        const spotlight = container.querySelector('.absolute.pointer-events-none.transition-opacity');
+        const spotlight = container.querySelector(
+          ".absolute.pointer-events-none.transition-opacity",
+        );
         expect(spotlight).toBeInTheDocument();
       }
     });
 
-    it('should handle mouse position at maximum coordinates', () => {
+    it("should handle mouse position at maximum coordinates", () => {
       const { container } = render(<Hero />);
-      const heroSection = container.querySelector('section');
+      const heroSection = container.querySelector("section");
 
       if (heroSection) {
-        vi.spyOn(heroSection, 'getBoundingClientRect').mockReturnValue({
+        vi.spyOn(heroSection, "getBoundingClientRect").mockReturnValue({
           left: 0,
           top: 0,
           right: 2000,
@@ -188,17 +202,19 @@ describe('Hero Spotlight Effect', () => {
         });
 
         // Should not crash and should render spotlight
-        const spotlight = container.querySelector('.absolute.pointer-events-none.transition-opacity');
+        const spotlight = container.querySelector(
+          ".absolute.pointer-events-none.transition-opacity",
+        );
         expect(spotlight).toBeInTheDocument();
       }
     });
 
-    it('should handle negative coordinates gracefully', () => {
+    it("should handle negative coordinates gracefully", () => {
       const { container } = render(<Hero />);
-      const heroSection = container.querySelector('section');
+      const heroSection = container.querySelector("section");
 
       if (heroSection) {
-        vi.spyOn(heroSection, 'getBoundingClientRect').mockReturnValue({
+        vi.spyOn(heroSection, "getBoundingClientRect").mockReturnValue({
           left: 100,
           top: 100,
           right: 1000,
@@ -218,17 +234,19 @@ describe('Hero Spotlight Effect', () => {
         });
 
         // Should not crash
-        const spotlight = container.querySelector('.absolute.pointer-events-none.transition-opacity');
+        const spotlight = container.querySelector(
+          ".absolute.pointer-events-none.transition-opacity",
+        );
         expect(spotlight).toBeInTheDocument();
       }
     });
 
-    it('should handle rapid mouse movements without breaking', () => {
+    it("should handle rapid mouse movements without breaking", () => {
       const { container } = render(<Hero />);
-      const heroSection = container.querySelector('section');
+      const heroSection = container.querySelector("section");
 
       if (heroSection) {
-        vi.spyOn(heroSection, 'getBoundingClientRect').mockReturnValue({
+        vi.spyOn(heroSection, "getBoundingClientRect").mockReturnValue({
           left: 0,
           top: 0,
           right: 1000,
@@ -251,24 +269,26 @@ describe('Hero Spotlight Effect', () => {
         }
 
         // Should not crash and spotlight should still render
-        const spotlight = container.querySelector('.absolute.pointer-events-none.transition-opacity');
+        const spotlight = container.querySelector(
+          ".absolute.pointer-events-none.transition-opacity",
+        );
         expect(spotlight).toBeInTheDocument();
       }
     });
 
-    it('should handle null heroRef gracefully', () => {
+    it("should handle null heroRef gracefully", () => {
       const { container } = render(<Hero />);
-      const heroSection = container.querySelector('section');
+      const heroSection = container.querySelector("section");
 
       // Component should render even if ref handling has issues
       expect(heroSection).toBeInTheDocument();
     });
   });
 
-  describe('Spotlight Styling', () => {
-    it('should apply correct spotlight dimensions', () => {
+  describe("Spotlight Styling", () => {
+    it("should apply correct spotlight dimensions", () => {
       const { container } = render(<Hero />);
-      const heroSection = container.querySelector('section');
+      const heroSection = container.querySelector("section");
 
       if (heroSection) {
         fireEvent.mouseEnter(heroSection);
@@ -277,19 +297,21 @@ describe('Hero Spotlight Effect', () => {
           clientY: 500,
         });
 
-        const spotlight = container.querySelector('.absolute.pointer-events-none.transition-opacity') as HTMLElement;
+        const spotlight = container.querySelector(
+          ".absolute.pointer-events-none.transition-opacity",
+        ) as HTMLElement;
         expect(spotlight).toBeInTheDocument();
 
         if (spotlight) {
-          expect(spotlight.style.width).toBe('600px');
-          expect(spotlight.style.height).toBe('600px');
+          expect(spotlight.style.width).toBe("600px");
+          expect(spotlight.style.height).toBe("600px");
         }
       }
     });
 
-    it('should apply radial gradient to spotlight', () => {
+    it("should apply radial gradient to spotlight", () => {
       const { container } = render(<Hero />);
-      const heroSection = container.querySelector('section');
+      const heroSection = container.querySelector("section");
 
       if (heroSection) {
         fireEvent.mouseEnter(heroSection);
@@ -298,17 +320,19 @@ describe('Hero Spotlight Effect', () => {
           clientY: 500,
         });
 
-        const spotlight = container.querySelector('.absolute.pointer-events-none.transition-opacity') as HTMLElement;
+        const spotlight = container.querySelector(
+          ".absolute.pointer-events-none.transition-opacity",
+        ) as HTMLElement;
 
         if (spotlight) {
-          expect(spotlight.style.background).toContain('radial-gradient');
+          expect(spotlight.style.background).toContain("radial-gradient");
         }
       }
     });
 
-    it('should center spotlight on mouse position with transform', () => {
+    it("should center spotlight on mouse position with transform", () => {
       const { container } = render(<Hero />);
-      const heroSection = container.querySelector('section');
+      const heroSection = container.querySelector("section");
 
       if (heroSection) {
         fireEvent.mouseEnter(heroSection);
@@ -317,34 +341,40 @@ describe('Hero Spotlight Effect', () => {
           clientY: 500,
         });
 
-        const spotlight = container.querySelector('.absolute.pointer-events-none.transition-opacity') as HTMLElement;
+        const spotlight = container.querySelector(
+          ".absolute.pointer-events-none.transition-opacity",
+        ) as HTMLElement;
 
         if (spotlight) {
-          expect(spotlight.style.transform).toBe('translate(-50%, -50%)');
+          expect(spotlight.style.transform).toBe("translate(-50%, -50%)");
         }
       }
     });
   });
 
-  describe('Gradient Background', () => {
-    it('should render hero with gradient background', () => {
+  describe("Gradient Background", () => {
+    it("should render hero with gradient background", () => {
       const { container } = render(<Hero />);
-      const heroSection = container.querySelector('section') as HTMLElement;
+      const heroSection = container.querySelector("section") as HTMLElement;
 
       expect(heroSection).toBeInTheDocument();
       if (heroSection) {
-        expect(heroSection.style.background).toContain('linear-gradient');
-        expect(heroSection.style.background).toContain('var(--sage-green)');
-        expect(heroSection.style.background).toContain('var(--lavender)');
+        expect(heroSection.style.background).toContain("linear-gradient");
+        expect(heroSection.style.background).toContain("var(--sage-green)");
+        expect(heroSection.style.background).toContain("var(--lavender)");
       }
     });
 
-    it('should have decorative gradient overlay', () => {
+    it("should have decorative gradient overlay", () => {
       const { container } = render(<Hero />);
-      const overlay = container.querySelector('.bg-gradient-to-b');
+      const overlay = container.querySelector(".bg-gradient-to-b");
 
       expect(overlay).toBeInTheDocument();
-      expect(overlay).toHaveClass('from-transparent', 'via-transparent', 'to-black/10');
+      expect(overlay).toHaveClass(
+        "from-transparent",
+        "via-transparent",
+        "to-black/10",
+      );
     });
   });
 });

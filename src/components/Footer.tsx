@@ -1,12 +1,10 @@
-import React from 'react';
-
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [
     {
-      name: 'GitHub',
-      href: 'https://github.com/amyhlee',
+      name: "GitHub",
+      href: "https://github.com/amyhlee",
       icon: (
         <svg
           className="h-5 w-5"
@@ -23,8 +21,8 @@ export default function Footer() {
       ),
     },
     {
-      name: 'LinkedIn',
-      href: 'https://linkedin.com/in/amyhlee',
+      name: "LinkedIn",
+      href: "https://linkedin.com/in/amyhlee",
       icon: (
         <svg
           className="h-5 w-5"
@@ -41,8 +39,8 @@ export default function Footer() {
       ),
     },
     {
-      name: 'Email',
-      href: 'mailto:amy@example.com',
+      name: "Email",
+      href: "mailto:lee.asl@gmail.com",
       icon: (
         <svg
           className="h-5 w-5"
@@ -68,7 +66,7 @@ export default function Footer() {
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
           {/* Copyright */}
           <div className="text-center md:text-left">
-            <p className="text-sm font-medium" style={{ color: '#d4c5e0' }}>
+            <p className="text-sm font-medium" style={{ color: "#d4c5e0" }}>
               &copy; {currentYear} Amy Lee. All rights reserved.
             </p>
           </div>
@@ -82,7 +80,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="transition-opacity hover:opacity-70"
-                style={{ color: '#d4c5e0' }}
+                style={{ color: "#d4c5e0" }}
                 aria-label={link.name}
               >
                 {link.icon}
