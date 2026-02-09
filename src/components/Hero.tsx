@@ -27,10 +27,10 @@ export default function Hero() {
     <>
       {/* Global Spotlight Effect - Fixed position, covers entire viewport */}
       <div
-        className="spotlight fixed inset-0 pointer-events-none z-[1] opacity-80 transition-opacity duration-300"
+        className="spotlight fixed inset-0 pointer-events-none z-[1] opacity-50 transition-opacity duration-300"
         style={{
           background:
-            "radial-gradient(circle 800px at var(--x, 50%) var(--y, 50%), rgba(180, 170, 200, 0.4), rgba(155, 143, 168, 0.2) 40%, transparent 70%)",
+            "radial-gradient(circle 800px at var(--x, 50%) var(--y, 50%), rgba(180, 170, 200, 0.25), rgba(155, 143, 168, 0.12) 40%, transparent 70%)",
         }}
       />
 
