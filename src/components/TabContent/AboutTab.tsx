@@ -17,25 +17,25 @@ export function AboutTab() {
       </div>
 
       {/* Mission Statement and Bio Section */}
-      <Card className="bg-white/95 backdrop-blur-sm">
+      <Card className="bg-black/30 backdrop-blur-sm border-white/10">
         <CardContent className="pt-6">
           <div className="grid md:grid-cols-2 gap-8">
             {/* Mission Statement */}
             <div>
-              <h3 className="text-2xl font-semibold text-sage-green mb-4">
+              <h3 className="text-2xl font-semibold text-light-lavender mb-4">
                 Mission
               </h3>
-              <p className="text-gray-700 leading-relaxed">
+              <p className="text-light-lavender/90 leading-relaxed">
                 {aboutData.mission}
               </p>
             </div>
 
             {/* Bio / Additional Info */}
             <div>
-              <h3 className="text-2xl font-semibold text-sage-green mb-4">
+              <h3 className="text-2xl font-semibold text-light-lavender mb-4">
                 About Me
               </h3>
-              <p className="text-gray-700 leading-relaxed">
+              <p className="text-light-lavender/90 leading-relaxed">
                 I'm passionate about creating technology that makes a real
                 difference. My approach combines technical excellence with a
                 deep understanding of user needs, ensuring every solution is
@@ -51,13 +51,13 @@ export function AboutTab() {
         {aboutData.stats.map((stat, index) => (
           <Card
             key={index}
-            className="bg-white/95 backdrop-blur-sm text-center hover:shadow-lg transition-shadow"
+            className="bg-black/30 backdrop-blur-sm border-white/10 text-center hover:shadow-lg transition-shadow"
           >
             <CardContent className="pt-6">
-              <div className="text-5xl font-bold text-lavender mb-2">
+              <div className="text-5xl font-bold text-light-lavender mb-2">
                 {stat.value}
               </div>
-              <div className="text-gray-600 font-medium">{stat.label}</div>
+              <div className="text-light-lavender/80 font-medium">{stat.label}</div>
             </CardContent>
           </Card>
         ))}
@@ -72,15 +72,15 @@ export function AboutTab() {
           {aboutData.specialties.map((specialty, index) => (
             <Card
               key={index}
-              className="bg-white/95 backdrop-blur-sm hover:shadow-lg transition-shadow"
+              className="bg-black/30 backdrop-blur-sm border-white/10 hover:shadow-lg transition-shadow"
             >
               <CardHeader>
-                <CardTitle className="text-sage-green text-xl">
+                <CardTitle className="text-light-lavender text-xl">
                   {specialty.title}
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-700 leading-relaxed">
+                <p className="text-light-lavender/90 leading-relaxed">
                   {specialty.description}
                 </p>
               </CardContent>
