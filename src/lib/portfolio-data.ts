@@ -11,12 +11,17 @@ import type {
   Skills,
 } from "@/types/portfolio";
 
+// Calculate years of experience dynamically
+const CAREER_START_YEAR = 2020;
+const currentYear = new Date().getFullYear();
+const yearsOfExperience = currentYear - CAREER_START_YEAR;
+
 // About Section Data
 export const aboutData: About = {
   mission:
     "I build AI-powered products that enhance how people work and collaborate. With expertise in full-stack development and AI integration, I transform complex challenges into elegant, scalable solutions.",
   stats: [
-    { value: "6+", label: "Years Experience" },
+    { value: `${yearsOfExperience}+`, label: "Years Experience" },
     { value: "50M+", label: "Users Reached" },
     { value: "40%", label: "SEO Improvement" },
   ],
