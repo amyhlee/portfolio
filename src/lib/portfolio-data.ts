@@ -167,7 +167,7 @@ export const contactData: Contact = {
   email: "lee.asl@gmail.com",
   location: "New York, NY",
   github: "https://github.com/amyhlee",
-  linkedin: "https://linkedin.com/in/amyhlee",
+  linkedin: "https://www.linkedin.com/in/leeeamy/",
   socialLinks: [
     {
       platform: "GitHub",
@@ -175,7 +175,7 @@ export const contactData: Contact = {
     },
     {
       platform: "LinkedIn",
-      url: "https://linkedin.com/in/amyhlee",
+      url: "https://www.linkedin.com/in/leeeamy/",
     },
     {
       platform: "Email",
