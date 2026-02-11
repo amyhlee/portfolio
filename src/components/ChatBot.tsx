@@ -9,13 +9,20 @@ import { ChatInput } from "@/components/ChatInput";
 import { getRandomSuggestedQuestions } from "@/lib/suggested-questions";
 import type { Message, ChatState, ChatResponse } from "@/types/chat";
 
+interface ChatBotProps {
+  /**
+   * Compact mode removes the Card wrapper for use in modals/overlays
+   */
+  compact?: boolean;
+}
+
 /**
  * AI Chatbot component for answering questions about Amy's professional background
  *
  * This component provides an interactive Q&A interface powered by AI, with strict
  * guardrails to only answer questions based on Amy's documented experience.
  */
-export function ChatBot() {
+export function ChatBot({ compact = false }: ChatBotProps) {
   const [state, setState] = useState<ChatState>({
     messages: [],
     isLoading: false,
@@ -89,16 +96,8 @@ export function ChatBot() {
     }
   };
 
-  return (
-    <Card className="w-full max-w-2xl mx-auto" data-slot="chatbot">
-      <CardHeader>
-        <CardTitle>Ask About My Experience</CardTitle>
-        <p className="text-sm text-gray-600">
-          I'm an AI assistant that can answer questions about Amy's professional background,
-          skills, and experience.
-        </p>
-      </CardHeader>
-      <CardContent className="space-y-4">
+  const content = (
+    <div className="space-y-4 h-full flex flex-col">
         {/* Message List */}
         <MessageList messages={state.messages} isLoading={state.isLoading} />
 
@@ -141,7 +140,25 @@ export function ChatBot() {
             </div>
           </div>
         )}
-      </CardContent>
+    </div>
+  );
+
+  // Compact mode: no Card wrapper
+  if (compact) {
+    return <div className="p-4 h-full">{content}</div>;
+  }
+
+  // Full mode: with Card wrapper
+  return (
+    <Card className="w-full max-w-2xl mx-auto" data-slot="chatbot">
+      <CardHeader>
+        <CardTitle>Ask About My Experience</CardTitle>
+        <p className="text-sm text-gray-600">
+          I'm an AI assistant that can answer questions about Amy's professional background,
+          skills, and experience.
+        </p>
+      </CardHeader>
+      <CardContent>{content}</CardContent>
     </Card>
   );
 }

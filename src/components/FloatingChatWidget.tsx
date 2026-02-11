@@ -1,0 +1,92 @@
+"use client";
+
+import { useState } from "react";
+import { Bot, X } from "lucide-react";
+import { ChatBot } from "./ChatBot";
+import { Button } from "./ui/button";
+
+/**
+ * Floating chat widget with FAB (Floating Action Button)
+ *
+ * Displays a fixed button in the bottom-right corner that opens
+ * the chatbot in an overlay/modal when clicked.
+ */
+export function FloatingChatWidget() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <>
+      {/* Floating Action Button */}
+      {!isOpen && (
+        <button
+          type="button"
+          onClick={() => setIsOpen(true)}
+          className="fixed bottom-6 right-6 z-50 group"
+          aria-label="Open AI chat assistant"
+        >
+          <div className="relative">
+            {/* Main button */}
+            <div className="w-14 h-14 bg-gradient-to-br from-lavender to-light-lavender rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group-hover:scale-110">
+              <Bot className="w-7 h-7 text-white" />
+            </div>
+
+            {/* Pulse animation ring */}
+            <div className="absolute inset-0 rounded-full bg-lavender opacity-25 animate-ping" />
+
+            {/* Tooltip */}
+            <div className="absolute bottom-full right-0 mb-2 px-3 py-1.5 bg-gray-900 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+              Ask me anything!
+              <div className="absolute top-full right-4 -mt-1 border-4 border-transparent border-t-gray-900" />
+            </div>
+          </div>
+        </button>
+      )}
+
+      {/* Chat Overlay */}
+      {isOpen && (
+        <>
+          {/* Backdrop */}
+          <div
+            className="fixed inset-0 bg-black/50 z-40 animate-in fade-in duration-200"
+            onClick={() => setIsOpen(false)}
+            aria-hidden="true"
+          />
+
+          {/* Chat Container */}
+          <div className="fixed bottom-6 right-6 z-50 animate-in slide-in-from-bottom-4 duration-300">
+            <div className="relative bg-white rounded-lg shadow-2xl w-[90vw] max-w-2xl max-h-[80vh] flex flex-col">
+              {/* Header */}
+              <div className="flex items-center justify-between p-4 border-b bg-gradient-to-r from-lavender to-light-lavender rounded-t-lg">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-white/20 backdrop-blur rounded-full flex items-center justify-center">
+                    <Bot className="w-6 h-6 text-white" />
+                  </div>
+                  <div>
+                    <h2 className="text-lg font-semibold text-white">AI Assistant</h2>
+                    <p className="text-xs text-white/80">Ask about Amy's experience</p>
+                  </div>
+                </div>
+
+                {/* Close button */}
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setIsOpen(false)}
+                  className="text-white hover:bg-white/20 h-8 w-8 p-0 rounded-full"
+                  aria-label="Close chat"
+                >
+                  <X className="w-5 h-5" />
+                </Button>
+              </div>
+
+              {/* Chat Content */}
+              <div className="flex-1 overflow-hidden">
+                <ChatBot compact />
+              </div>
+            </div>
+          </div>
+        </>
+      )}
+    </>
+  );
+}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { FloatingChatWidget } from "@/components/FloatingChatWidget";
 import "./globals.css";
 
 const cormorantGaramond = Cormorant_Garamond({
@@ -31,6 +32,7 @@ export default function RootLayout({
         className={`${cormorantGaramond.variable} ${dmSans.variable} antialiased`}
       >
         {children}
+        <FloatingChatWidget />
       </body>
     </html>
   );
