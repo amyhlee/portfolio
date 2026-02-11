@@ -121,28 +121,20 @@ export function ChatBot({ compact = false }: ChatBotProps) {
 
         {/* Suggested Questions */}
         {state.suggestedQuestions.length > 0 && state.messages.length === 0 && (
-          <div className="space-y-3 p-3 bg-gradient-to-br from-lavender/5 to-light-lavender/5 rounded-lg border border-lavender/20 max-h-[180px] overflow-y-auto">
-            <div className="flex items-center gap-2 sticky top-0 bg-gradient-to-br from-lavender/5 to-light-lavender/5 pb-2">
-              <span className="text-lg">💡</span>
-              <p className="text-sm font-semibold text-gray-800">Try asking:</p>
-            </div>
-            <div className="grid grid-cols-1 gap-2">
+          <div className="space-y-2">
+            <p className="text-sm font-medium text-gray-700">Suggested questions:</p>
+            <div className="flex flex-wrap gap-2">
               {state.suggestedQuestions.map((question) => (
                 <button
                   type="button"
                   key={question.id}
                   onClick={() => handleSendMessage(question.text)}
-                  className="group flex items-start gap-2 px-3 py-2 bg-white border border-gray-200 rounded-lg hover:border-lavender hover:shadow-sm hover:scale-[1.01] transition-all text-left"
+                  className="group flex items-center gap-2 px-3 py-2 text-xs bg-white border border-gray-200 rounded-lg hover:border-lavender hover:bg-lavender/5 transition-colors text-left"
                 >
-                  <Badge
-                    variant="outline"
-                    className="text-xs capitalize shrink-0 mt-0.5 bg-lavender/10 border-lavender/30 text-lavender"
-                  >
+                  <Badge variant="outline" className="text-xs capitalize">
                     {question.category}
                   </Badge>
-                  <span className="text-sm text-gray-700 group-hover:text-lavender transition-colors">
-                    {question.text}
-                  </span>
+                  <span className="group-hover:text-lavender">{question.text}</span>
                 </button>
               ))}
             </div>
