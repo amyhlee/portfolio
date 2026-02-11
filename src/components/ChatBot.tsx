@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { MessageList } from "@/components/MessageList";
 import { ChatInput } from "@/components/ChatInput";
 import { getRandomSuggestedQuestions } from "@/lib/suggested-questions";
+import { Download, Mail } from "lucide-react";
 import type { Message, ChatState, ChatResponse } from "@/types/chat";
 
 interface ChatBotProps {
@@ -96,6 +97,60 @@ export function ChatBot({ compact = false }: ChatBotProps) {
     }
   };
 
+  const handleExportTranscript = () => {
+    if (state.messages.length === 0) return;
+
+    // Format conversation as text
+    const transcript = state.messages
+      .map((msg) => {
+        const time = msg.timestamp.toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+        const role = msg.role === "user" ? "You" : "Amy's AI Assistant";
+        return `[${time}] ${role}:\n${msg.content}\n`;
+      })
+      .join("\n");
+
+    const fullTranscript = `Conversation with Amy Lee's AI Assistant\n${"=".repeat(50)}\n\n${transcript}\n\nExported on: ${new Date().toLocaleString()}`;
+
+    // Create and download file
+    const blob = new Blob([fullTranscript], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `amy-lee-chat-${Date.now()}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
+  const handleEmailTranscript = () => {
+    if (state.messages.length === 0) return;
+
+    const email = prompt("Enter your email address to receive the conversation summary:");
+    if (!email) return;
+
+    // Validate email
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      alert("Please enter a valid email address");
+      return;
+    }
+
+    // For now, show a message that this feature needs backend setup
+    alert(
+      `Email feature coming soon!\n\nFor now, you can use the Export button to download the transcript and email it manually to: ${email}`
+    );
+
+    // TODO: Implement backend email service
+    // Example implementation would require:
+    // 1. Create /api/email-transcript endpoint
+    // 2. Set up email service (SendGrid, Resend, etc.)
+    // 3. Send formatted email with conversation
+  };
+
   const content = (
     <div className="space-y-4 h-full flex flex-col">
         {/* Message List */}
@@ -107,6 +162,30 @@ export function ChatBot({ compact = false }: ChatBotProps) {
           isLoading={state.isLoading}
           placeholder="Ask about Amy's experience, skills, or projects..."
         />
+
+        {/* Export & Email Buttons */}
+        {state.messages.length > 0 && (
+          <div className="flex gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleExportTranscript}
+              className="text-xs gap-1.5"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Export
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleEmailTranscript}
+              className="text-xs gap-1.5"
+            >
+              <Mail className="w-3.5 h-3.5" />
+              Email
+            </Button>
+          </div>
+        )}
 
         {/* Error Display */}
         {state.error && (
