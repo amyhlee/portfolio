@@ -121,8 +121,8 @@ export function ChatBot({ compact = false }: ChatBotProps) {
 
         {/* Suggested Questions */}
         {state.suggestedQuestions.length > 0 && state.messages.length === 0 && (
-          <div className="space-y-4 p-4 bg-gradient-to-br from-lavender/5 to-light-lavender/5 rounded-lg border border-lavender/20">
-            <div className="flex items-center gap-2">
+          <div className="space-y-3 p-3 bg-gradient-to-br from-lavender/5 to-light-lavender/5 rounded-lg border border-lavender/20 max-h-[180px] overflow-y-auto">
+            <div className="flex items-center gap-2 sticky top-0 bg-gradient-to-br from-lavender/5 to-light-lavender/5 pb-2">
               <span className="text-lg">💡</span>
               <p className="text-sm font-semibold text-gray-800">Try asking:</p>
             </div>
@@ -132,7 +132,7 @@ export function ChatBot({ compact = false }: ChatBotProps) {
                   type="button"
                   key={question.id}
                   onClick={() => handleSendMessage(question.text)}
-                  className="group flex items-start gap-3 px-4 py-3 bg-white border border-gray-200 rounded-lg hover:border-lavender hover:shadow-md hover:scale-[1.02] transition-all text-left"
+                  className="group flex items-start gap-2 px-3 py-2 bg-white border border-gray-200 rounded-lg hover:border-lavender hover:shadow-sm hover:scale-[1.01] transition-all text-left"
                 >
                   <Badge
                     variant="outline"
