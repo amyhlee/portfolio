@@ -121,20 +121,28 @@ export function ChatBot({ compact = false }: ChatBotProps) {
 
         {/* Suggested Questions */}
         {state.suggestedQuestions.length > 0 && state.messages.length === 0 && (
-          <div className="space-y-3">
-            <p className="text-sm font-medium text-gray-700">Try asking:</p>
-            <div className="flex flex-wrap gap-2">
+          <div className="space-y-4 p-4 bg-gradient-to-br from-lavender/5 to-light-lavender/5 rounded-lg border border-lavender/20">
+            <div className="flex items-center gap-2">
+              <span className="text-lg">💡</span>
+              <p className="text-sm font-semibold text-gray-800">Try asking:</p>
+            </div>
+            <div className="grid grid-cols-1 gap-2">
               {state.suggestedQuestions.map((question) => (
                 <button
                   type="button"
                   key={question.id}
                   onClick={() => handleSendMessage(question.text)}
-                  className="group flex items-center gap-2 px-3 py-2 text-xs bg-white border border-gray-200 rounded-lg hover:border-lavender hover:bg-lavender/5 transition-colors text-left"
+                  className="group flex items-start gap-3 px-4 py-3 bg-white border border-gray-200 rounded-lg hover:border-lavender hover:shadow-md hover:scale-[1.02] transition-all text-left"
                 >
-                  <Badge variant="outline" className="text-xs capitalize">
+                  <Badge
+                    variant="outline"
+                    className="text-xs capitalize shrink-0 mt-0.5 bg-lavender/10 border-lavender/30 text-lavender"
+                  >
                     {question.category}
                   </Badge>
-                  <span className="group-hover:text-lavender">{question.text}</span>
+                  <span className="text-sm text-gray-700 group-hover:text-lavender transition-colors">
+                    {question.text}
+                  </span>
                 </button>
               ))}
             </div>
