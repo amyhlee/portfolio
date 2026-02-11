@@ -75,12 +75,6 @@ export function FloatingChatWidget() {
             {/* Pulse animation ring */}
             <div className="absolute inset-0 rounded-full border-2 border-lavender opacity-50 animate-ping" />
 
-            {/* Hover Tooltip */}
-            <div className="absolute bottom-full right-0 mb-2 px-3 py-1.5 bg-gray-900 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-              Ask me anything!
-              <div className="absolute top-full right-4 -mt-1 border-4 border-transparent border-t-gray-900" />
-            </div>
-
             {/* Floating Prompt Text */}
             {showPrompt && !hasInteracted && (
               <div className="absolute bottom-full right-0 mb-4 animate-in fade-in slide-in-from-bottom-2 duration-500">
