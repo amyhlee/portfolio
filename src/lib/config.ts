@@ -23,8 +23,20 @@ function getOptionalEnv(key: string, defaultValue: string): string {
   return process.env[key] || defaultValue;
 }
 
+// Helper to safely get API key with better error message
+function getAnthropicApiKey(): string {
+  const apiKey = process.env.ANTHROPIC_API_KEY;
+  if (!apiKey) {
+    console.error(
+      "⚠️  ANTHROPIC_API_KEY is not set. Please add it to your .env.local file."
+    );
+    return ""; // Return empty string instead of throwing
+  }
+  return apiKey;
+}
+
 export const config: Config = {
-  anthropicApiKey: getRequiredEnv("ANTHROPIC_API_KEY"),
+  anthropicApiKey: getAnthropicApiKey(),
   rateLimit: {
     requestsPerMinute: Number.parseInt(
       getOptionalEnv("RATE_LIMIT_REQUESTS_PER_MINUTE", "10"),
@@ -42,8 +54,13 @@ export const config: Config = {
  * Validate configuration on startup
  */
 export function validateConfig(): void {
-  if (!config.anthropicApiKey.startsWith("sk-ant-")) {
-    throw new Error("Invalid ANTHROPIC_API_KEY format");
+  // Accept both Anthropic (sk-ant-) and OpenRouter (sk-or-) API keys
+  if (
+    config.anthropicApiKey &&
+    !config.anthropicApiKey.startsWith("sk-ant-") &&
+    !config.anthropicApiKey.startsWith("sk-or-")
+  ) {
+    console.warn("API key format not recognized. Expected sk-ant-* or sk-or-*");
   }
 
   if (config.rateLimit.requestsPerMinute < 1) {
@@ -53,4 +70,11 @@ export function validateConfig(): void {
   if (config.rateLimit.windowMs < 1000) {
     throw new Error("RATE_LIMIT_WINDOW_MS must be at least 1000ms");
   }
+}
+
+/**
+ * Check if using OpenRouter
+ */
+export function isUsingOpenRouter(): boolean {
+  return config.anthropicApiKey.startsWith("sk-or-");
 }

@@ -9,7 +9,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
-import { config } from "@/lib/config";
+import { config, isUsingOpenRouter } from "@/lib/config";
 import { generateSystemPrompt } from "@/lib/prompts";
 import {
   preFilterQuestion,
@@ -25,15 +25,41 @@ let anthropic: Anthropic;
 
 function getAnthropicClient(): Anthropic {
   if (!anthropic) {
-    anthropic = new Anthropic({
+    const clientConfig: any = {
       apiKey: config.anthropicApiKey,
-    });
+    };
+
+    // Configure for OpenRouter if using OpenRouter API key
+    if (isUsingOpenRouter()) {
+      clientConfig.baseURL = "https://openrouter.ai/api/v1";
+      clientConfig.defaultHeaders = {
+        "HTTP-Referer": "https://amyhlee.com", // Your site URL
+        "X-Title": "Amy Lee Portfolio Chatbot",
+      };
+    }
+
+    anthropic = new Anthropic(clientConfig);
   }
   return anthropic;
 }
 
 export async function POST(request: NextRequest): Promise<NextResponse<ChatResponse>> {
   try {
+    // Check if API key is configured
+    if (!config.anthropicApiKey) {
+      return NextResponse.json(
+        {
+          message: "",
+          isComplete: false,
+          error: {
+            code: "API_KEY_NOT_CONFIGURED",
+            message: "API key not configured. Please set ANTHROPIC_API_KEY in .env.local",
+          },
+        },
+        { status: 500 }
+      );
+    }
+
     // Check rate limit
     const clientId = getClientIdentifier(request);
     const rateLimit = checkRateLimit(clientId);
