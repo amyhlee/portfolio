@@ -19,7 +19,7 @@ const yearsOfExperience = currentYear - CAREER_START_YEAR;
 // About Section Data
 export const aboutData: About = {
   mission:
-    "I build AI-powered products that enhance how people work and collaborate. With expertise in full-stack development and AI integration, I transform complex challenges into elegant, scalable solutions.",
+    "I build AI-powered products that enhance how people work and collaborate. With expertise in TypeScript development and AI integration, I transform complex challenges into elegant, scalable solutions. I leverage agentic coding workflows across the SDLC - using parallel AI agents to architect, implement, test, and ship simultaneously - multiplying my throughput and operating at the scale of a full team",
   stats: [
     { value: `${yearsOfExperience}+`, label: "Years Experience" },
     { value: "50M+", label: "Users Reached" },
