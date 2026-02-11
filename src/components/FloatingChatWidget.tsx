@@ -26,12 +26,12 @@ export function FloatingChatWidget() {
         >
           <div className="relative">
             {/* Main button */}
-            <div className="w-14 h-14 bg-gradient-to-br from-lavender to-light-lavender rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group-hover:scale-110">
+            <div className="w-14 h-14 bg-gradient-to-br from-lavender to-light-lavender rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group-hover:scale-110 border-2 border-white">
               <Bot className="w-7 h-7 text-white" />
             </div>
 
             {/* Pulse animation ring */}
-            <div className="absolute inset-0 rounded-full bg-lavender opacity-25 animate-ping" />
+            <div className="absolute inset-0 rounded-full border-2 border-lavender opacity-50 animate-ping" />
 
             {/* Tooltip */}
             <div className="absolute bottom-full right-0 mb-2 px-3 py-1.5 bg-gray-900 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
