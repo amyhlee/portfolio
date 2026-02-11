@@ -154,6 +154,7 @@ export const skillsData: Skills = {
     {
       category: "AI & Tools",
       skills: [
+        "Claude Code",
         "OpenAI API",
         "LangChain",
         "Semantic Search",
