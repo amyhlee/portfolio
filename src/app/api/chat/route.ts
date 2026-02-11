@@ -250,7 +250,6 @@ export async function POST(request: NextRequest): Promise<Response> {
       console.error("Anthropic API Error Details:", {
         status: error.status,
         message: error.message,
-        type: error.type,
       });
       return NextResponse.json(
         {
