@@ -43,7 +43,7 @@ function getAnthropicClient(): Anthropic {
   return anthropic;
 }
 
-export async function POST(request: NextRequest): Promise<NextResponse<ChatResponse>> {
+export async function POST(request: NextRequest): Promise<Response> {
   try {
     // Check if API key is configured
     if (!config.anthropicApiKey) {
