@@ -41,6 +41,11 @@ export const aboutData: About = {
       description:
         "Leading technical initiatives from concept to delivery, focusing on user experience and business impact",
     },
+    {
+      title: "Agentic Code Generation",
+      description:
+        "Leveraging parallel AI agents across the SDLC to architect, implement, and ship production-grade code at scale",
+    },
   ],
 };
 
