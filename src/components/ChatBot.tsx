@@ -126,7 +126,7 @@ export function ChatBot({ compact = false }: ChatBotProps) {
     URL.revokeObjectURL(url);
   };
 
-  const handleEmailTranscript = () => {
+  const handleEmailTranscript = async () => {
     if (state.messages.length === 0) return;
 
     const email = prompt("Enter your email address to receive the conversation summary:");
@@ -139,16 +139,36 @@ export function ChatBot({ compact = false }: ChatBotProps) {
       return;
     }
 
-    // For now, show a message that this feature needs backend setup
-    alert(
-      `Email feature coming soon!\n\nFor now, you can use the Export button to download the transcript and email it manually to: ${email}`
-    );
+    try {
+      setState((prev) => ({ ...prev, isLoading: true }));
 
-    // TODO: Implement backend email service
-    // Example implementation would require:
-    // 1. Create /api/email-transcript endpoint
-    // 2. Set up email service (SendGrid, Resend, etc.)
-    // 3. Send formatted email with conversation
+      const response = await fetch("/api/email-transcript", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email,
+          messages: state.messages,
+        }),
+      });
+
+      const data = await response.json();
+
+      setState((prev) => ({ ...prev, isLoading: false }));
+
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to send email");
+      }
+
+      alert(`✅ Email sent successfully to ${email}!\n\nCheck your inbox for the conversation summary.`);
+    } catch (error) {
+      setState((prev) => ({ ...prev, isLoading: false }));
+      console.error("Email error:", error);
+      alert(
+        `❌ Failed to send email.\n\nError: ${error instanceof Error ? error.message : "Unknown error"}\n\nPlease try the Export button instead.`
+      );
+    }
   };
 
   const content = (
