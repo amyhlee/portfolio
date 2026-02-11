@@ -166,63 +166,58 @@ export async function POST(request: NextRequest): Promise<NextResponse<ChatRespo
       }
     ];
 
-    // Check if client wants streaming (via Accept header)
-    const acceptHeader = request.headers.get("accept");
-    const wantsStreaming = acceptHeader?.includes("text/event-stream");
-
-    const client = getAnthropicClient();
-
-    if (wantsStreaming) {
-      // Streaming response
-      const stream = await client.messages.stream({
-        model: "claude-sonnet-4-5-20250929",
-        max_tokens: 1024,
-        system: systemPrompt,
-        messages: messages,
-      });
-
-      // Create readable stream for SSE
-      const encoder = new TextEncoder();
-      const readable = new ReadableStream({
-        async start(controller) {
-          try {
-            for await (const event of stream) {
-              if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
-                const data = JSON.stringify({
-                  type: "content",
-                  content: event.delta.text,
-                });
-                controller.enqueue(encoder.encode(`data: ${data}\n\n`));
-              }
-            }
-
-            // Send completion event
-            controller.enqueue(encoder.encode(`data: ${JSON.stringify({ type: "done" })}\n\n`));
-            controller.close();
-          } catch (error) {
-            const errorData = JSON.stringify({
-              type: "error",
-              error: {
-                code: "STREAM_ERROR",
-                message: "Stream interrupted",
-              },
-            });
-            controller.enqueue(encoder.encode(`data: ${errorData}\n\n`));
-            controller.close();
-          }
+    // Check if using OpenRouter (needs different API format)
+    if (isUsingOpenRouter()) {
+      // OpenRouter uses OpenAI-compatible format
+      const openRouterMessages = [
+        {
+          role: "system",
+          content: systemPrompt,
         },
-      });
+        ...messages.map(msg => ({
+          role: msg.role,
+          content: msg.content,
+        })),
+      ];
 
-      return new Response(readable, {
+      const openRouterResponse = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+        method: "POST",
         headers: {
-          "Content-Type": "text/event-stream",
-          "Cache-Control": "no-cache",
-          "Connection": "keep-alive",
+          "Authorization": `Bearer ${config.anthropicApiKey}`,
+          "Content-Type": "application/json",
+          "HTTP-Referer": "https://amyhlee.com",
+          "X-Title": "Amy Lee Portfolio Chatbot",
         },
+        body: JSON.stringify({
+          model: "anthropic/claude-sonnet-4.5:beta",
+          messages: openRouterMessages,
+          max_tokens: 1024,
+        }),
+      });
+
+      if (!openRouterResponse.ok) {
+        const errorText = await openRouterResponse.text();
+        console.error("OpenRouter API error:", errorText);
+        throw new Error(`OpenRouter API error: ${openRouterResponse.status}`);
+      }
+
+      const data = await openRouterResponse.json();
+      const responseText = data.choices?.[0]?.message?.content || "";
+
+      // Apply post-filter validation
+      const postCheck = postFilterResponse(responseText);
+      if (!postCheck.allowed) {
+        console.warn("Response failed post-filter check");
+      }
+
+      return NextResponse.json({
+        message: responseText,
+        isComplete: true,
       });
     }
 
-    // Non-streaming response (default)
+    // Direct Anthropic API (non-OpenRouter)
+    const client = getAnthropicClient();
     const response = await client.messages.create({
       model: "claude-sonnet-4-5-20250929",
       max_tokens: 1024,
@@ -240,7 +235,6 @@ export async function POST(request: NextRequest): Promise<NextResponse<ChatRespo
     const postCheck = postFilterResponse(responseText);
     if (!postCheck.allowed) {
       console.warn("Response failed post-filter check");
-      // In production, might want to retry or use fallback
     }
 
     return NextResponse.json({
@@ -253,13 +247,18 @@ export async function POST(request: NextRequest): Promise<NextResponse<ChatRespo
 
     // Handle Anthropic API errors
     if (error instanceof Anthropic.APIError) {
+      console.error("Anthropic API Error Details:", {
+        status: error.status,
+        message: error.message,
+        type: error.type,
+      });
       return NextResponse.json(
         {
           message: "",
           isComplete: false,
           error: {
             code: "API_ERROR",
-            message: "Failed to process your question. Please try again.",
+            message: `API Error: ${error.message}`,
           },
         },
         { status: 500 }
@@ -267,13 +266,16 @@ export async function POST(request: NextRequest): Promise<NextResponse<ChatRespo
     }
 
     // Handle other errors
+    const errorMessage = error instanceof Error ? error.message : "Unknown error";
+    console.error("Internal error details:", errorMessage);
+
     return NextResponse.json(
       {
         message: "",
         isComplete: false,
         error: {
           code: "INTERNAL_ERROR",
-          message: "An unexpected error occurred. Please try again.",
+          message: `Error: ${errorMessage}`,
         },
       },
       { status: 500 }
