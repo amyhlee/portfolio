@@ -24,11 +24,12 @@ function getOptionalEnv(key: string, defaultValue: string): string {
 }
 
 // Helper to safely get API key with better error message
-function getAnthropicApiKey(): string {
-  const apiKey = process.env.ANTHROPIC_API_KEY;
+function getApiKey(): string {
+  // Try OPENROUTER_API_KEY first (preferred), then fall back to ANTHROPIC_API_KEY
+  const apiKey = process.env.OPENROUTER_API_KEY || process.env.ANTHROPIC_API_KEY;
   if (!apiKey) {
     console.error(
-      "⚠️  ANTHROPIC_API_KEY is not set. Please add it to your .env.local file."
+      "⚠️  OPENROUTER_API_KEY is not set. Please add it to your .env.local file."
     );
     return ""; // Return empty string instead of throwing
   }
@@ -36,7 +37,7 @@ function getAnthropicApiKey(): string {
 }
 
 export const config: Config = {
-  anthropicApiKey: getAnthropicApiKey(),
+  anthropicApiKey: getApiKey(), // Keep property name for backward compatibility
   rateLimit: {
     requestsPerMinute: Number.parseInt(
       getOptionalEnv("RATE_LIMIT_REQUESTS_PER_MINUTE", "10"),

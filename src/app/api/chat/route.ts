@@ -53,7 +53,7 @@ export async function POST(request: NextRequest): Promise<NextResponse<ChatRespo
           isComplete: false,
           error: {
             code: "API_KEY_NOT_CONFIGURED",
-            message: "API key not configured. Please set ANTHROPIC_API_KEY in .env.local",
+            message: "API key not configured. Please set OPENROUTER_API_KEY in .env.local",
           },
         },
         { status: 500 }
