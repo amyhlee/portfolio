@@ -52,9 +52,9 @@ export function FloatingChatWidget() {
             aria-hidden="true"
           />
 
-          {/* Chat Container */}
-          <div className="fixed bottom-6 right-6 z-50 animate-in slide-in-from-bottom-4 duration-300">
-            <div className="relative bg-white rounded-lg shadow-2xl w-[90vw] max-w-2xl max-h-[80vh] flex flex-col">
+          {/* Chat Container - Centered */}
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 animate-in zoom-in-95 duration-300">
+            <div className="relative bg-white rounded-lg shadow-2xl w-full max-w-2xl h-[600px] flex flex-col">
               {/* Header */}
               <div className="flex items-center justify-between p-4 border-b bg-gradient-to-r from-lavender to-light-lavender rounded-t-lg">
                 <div className="flex items-center gap-3">

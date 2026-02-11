@@ -19,7 +19,7 @@ export function MessageList({ messages, isLoading = false }: MessageListProps) {
 
   if (messages.length === 0) {
     return (
-      <div className="min-h-[300px] max-h-[500px] flex items-center justify-center border rounded-lg p-4 bg-gray-50">
+      <div className="h-[300px] flex items-center justify-center border rounded-lg p-4 bg-gray-50">
         <p className="text-gray-500 text-center">
           Ask me anything about Amy's experience, skills, or projects!
         </p>
@@ -28,7 +28,7 @@ export function MessageList({ messages, isLoading = false }: MessageListProps) {
   }
 
   return (
-    <div className="min-h-[300px] max-h-[500px] overflow-y-auto border rounded-lg p-4 bg-gray-50 space-y-4">
+    <div className="h-[300px] overflow-y-auto border rounded-lg p-4 bg-gray-50 space-y-4">
       {messages.map((message) => (
         <MessageBubble key={message.id} message={message} />
       ))}
