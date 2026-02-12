@@ -80,7 +80,7 @@ export function FloatingChatWidget() {
               <div className="absolute bottom-full right-0 mb-4 animate-in fade-in slide-in-from-bottom-2 duration-500">
                 <div className="relative">
                   <div className="px-4 py-2 bg-lavender text-white text-sm rounded-lg shadow-lg whitespace-nowrap">
-                    Ask me anything about Amy
+                    Interview me!
                   </div>
                   {/* Arrow pointing down to button */}
                   <div className="absolute top-full right-6 -mt-1 border-8 border-transparent border-t-lavender" />

@@ -74,7 +74,7 @@ export function ChatInput({
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
           disabled={isLoading}
-          rows={3}
+          rows={2}
           className={`w-full px-4 py-3 border rounded-lg resize-none focus:outline-none focus:ring-2 transition-colors ${
             isOverLimit
               ? "border-red-500 focus:ring-red-500"
