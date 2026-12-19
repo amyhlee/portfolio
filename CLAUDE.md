@@ -15,6 +15,7 @@ Stack: Next.js 16 (App Router), React 19 with the React Compiler, TypeScript, Ta
 - No comments in code you write. Names and structure carry the meaning.
 - TypeScript throughout, because that is the project stack.
 - Keep chat explanations brief. Do not paste code into chat unless asked.
+- Commits are authored as `amyhlee <lee.asl@gmail.com>` only. No co-author, session, or AI attribution lines in commit messages or PR descriptions.
 
 ## Content rules (non-negotiable)
 
