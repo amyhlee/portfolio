@@ -16,9 +16,9 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Amy Lee - Engineer & Designer",
+  title: "Amy Lee | Full-Stack & Frontend Engineer",
   description:
-    "Portfolio showcasing AI-powered products and full-stack development expertise",
+    "Senior full-stack and frontend engineer in New York. React, TypeScript, Next.js, and Node.js across media, health tech, and fintech.",
 };
 
 export default function RootLayout({

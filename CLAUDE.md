@@ -1,0 +1,76 @@
+# CLAUDE.md
+
+## What this repo is
+
+Amy Lee's personal portfolio site, live at https://amylee.vercel.app. Amy is a senior full-stack and frontend engineer (New York) interviewing now. The site is read by recruiters and hiring managers, so it must look professional, load fast, and contain only claims Amy can defend in an interview.
+
+Stack: Next.js 16 (App Router), React 19 with the React Compiler, TypeScript, Tailwind 4, shadcn/ui (Radix), Biome, Vitest with Testing Library. Chat API uses the Anthropic SDK (OpenRouter keys also accepted) and Resend for emailed transcripts.
+
+## Owner preferences
+
+- Write code as a staff software engineer would.
+- Before changing anything, read the surrounding code and follow existing patterns. Use best practices.
+- Avoid nested if statements. Use early returns and guard clauses.
+- Keep solutions simple and straightforward. No speculative abstractions.
+- No comments in code you write. Names and structure carry the meaning.
+- TypeScript throughout, because that is the project stack.
+- Keep chat explanations brief. Do not paste code into chat unless asked.
+
+## Content rules (non-negotiable)
+
+- Every factual claim on the site and in the chat knowledge must come from Amy's resume or from facts she has confirmed. Never invent metrics, technologies, employers, team sizes, or dates.
+- The stealth AI fintech startup (Oct 2025 to Jan 2026) is under NDA. Describe it only as already written in `src/lib/resume-knowledge.ts`. Never name it or add product details.
+- Python, Vue, Kubernetes, Terraform, GraphQL, LangChain and FastAPI are not in Amy's background. Do not add them.
+- Docker is light usage (maintaining Docker config files). Do not present it as a headline skill.
+- JWT is a skill only. The employer is unknown, so never attach it to a company or project.
+- The site and the chat must never disagree. Both read from `src/lib/resume-knowledge.ts` where possible.
+
+## Source of truth
+
+`src/lib/resume-knowledge.ts` holds roles, skills, and projects. `src/lib/portfolio-data.ts` derives the site content from it (skills) and holds site-specific copy (about, projects, contact). `src/lib/prompts.ts` builds the chat system prompt from the same data, with no hardcoded facts. Change data in these files, not in components or prompts.
+
+## Current state
+
+Done in the cleanup pass:
+- Knowledge base rewritten from the resume: five roles (GNOMI, stealth startup, Refinery29, Axios, GetWell), education, true skills, real projects.
+- Placeholder projects (Write-On, Document Management System) removed. Site projects now reflect real work.
+- Skills list matches the resume plus confirmed items (Redis, Elasticsearch, Stripe, JWT, Docker, Payload CMS).
+- System prompt derives companies, projects, years, and examples from data, and includes an NDA rule.
+- Suggested chat questions updated to real work.
+- Empty `resume-knowledge.json` deleted.
+- Page metadata title and description aligned with the resume.
+
+Not done (see PLAN.md): the visual redesign, server-component refactor, case-study routes, README, lockfile cleanup, resume download, OG image.
+
+## Design direction for the redesign
+
+Inspired by the structure and polish of rho.co. Build an original implementation, and do not copy their code, text, images, or branding.
+
+- Dark hero with a field of small white dots that react to the pointer (repel and swirl, spring back). Canvas, requestAnimationFrame, pauses when off-screen or tab hidden, capped particle count, lower density on mobile, static field when `prefers-reduced-motion` is set.
+- Below the hero text, a solid black rounded panel with no dots containing the AI chat. Suggested-question chips in the empty state.
+- Scrolling down, the page transitions from black to white. The dots carry over and switch to dark.
+- White section: employers row, then "Selected work" as a card grid. Each card has a short visual, a title, a one-line description, and links to a case-study page.
+- Later the page returns to black for skills and contact.
+- Keep the existing lavender palette as the accent instead of Rho's mint. Use design tokens, not inline hex.
+- Single scrolling page with anchored sections replaces the tabs.
+
+## Engineering guardrails
+
+- `page.tsx` currently has `"use client"` at the top. Convert to server components. Only the dot canvas, chat, and any scroll-driven theme logic should be client components.
+- Respect `prefers-reduced-motion`. Keep Lighthouse performance and accessibility at 95 or above on desktop and mobile.
+- Hide `FloatingChatWidget` on the home page once the chat panel is in the hero. Keep it elsewhere.
+- Keep the chat rate limiter and guardrails. Do not weaken them.
+- Never commit secrets. `.env.local.example` is the reference for required variables.
+- Run `npm run lint` and `npm test` before finishing any task. Baseline note: 68 of 325 tests were already failing before the cleanup pass (see PLAN.md Phase 0), so fix that first to keep results meaningful. Tests that assert old copy (Hero, AboutTab, responsive) must be updated with the change that alters that copy.
+
+## Commands
+
+Install: `npm install --no-package-lock` until the lockfile issue in PLAN.md is resolved. Dev: `npm run dev`. Lint: `npm run lint`. Tests: `npm test`. Build: `npm run build`.
+
+## Open questions for Amy
+
+- Confirm the technology tags on each project card. They are conservative and based only on the resume.
+- Field of study for the SFSU degree.
+- Whether to add Tailwind, Redux, or other skills back to the list.
+- Screenshots or short recordings for any project cards.
+- Whether the docs assistant RAG project (see PLAN.md) will be added as a featured project.

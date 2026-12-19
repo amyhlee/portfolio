@@ -1,8 +1,3 @@
-/**
- * Portfolio Content Data
- * Central repository for all portfolio content
- */
-
 import type {
   About,
   Contact,
@@ -10,165 +5,120 @@ import type {
   Project,
   Skills,
 } from "@/types/portfolio";
+import { resumeKnowledge, yearsOfExperience } from "./resume-knowledge";
 
-// Calculate years of experience dynamically
-const CAREER_START_YEAR = 2020;
-const currentYear = new Date().getFullYear();
-const yearsOfExperience = currentYear - CAREER_START_YEAR;
-
-// About Section Data
 export const aboutData: About = {
   mission:
-    "I build AI-powered products that enhance how people work and collaborate. With expertise in TypeScript development and AI integration, I transform complex challenges into elegant, scalable solutions. I leverage agentic coding workflows across the SDLC - using parallel AI agents to architect, implement, test, and ship simultaneously - multiplying my throughput and operating at the scale of a full team",
+    "I'm a senior full-stack engineer with a frontend focus, with experience across media, health tech, and fintech. I lead frontend architecture, ship 0 to 1 products end to end, and use AI agents to prototype and iterate faster.",
   stats: [
-    { value: `${yearsOfExperience}+`, label: "Years Experience" },
-    { value: "50M+", label: "Users Reached" },
-    { value: "40%", label: "SEO Improvement" },
+    { value: `${yearsOfExperience}+`, label: "Years of experience" },
+    { value: "50M+", label: "Patient interactions a year at GetWell" },
+    { value: "40%", label: "Search ranking improvement at Axios" },
   ],
   specialties: [
     {
-      title: "AI Integration",
+      title: "Frontend architecture",
       description:
-        "Implementing cutting-edge AI features including GPT integration, semantic search, and intelligent automation",
+        "Leading frontend strategy and architecture for a product web platform with React, TypeScript, and Next.js.",
     },
     {
-      title: "Full-Stack Development",
+      title: "Full-stack product delivery",
       description:
-        "Building scalable applications with React, Next.js, Node.js, and modern cloud infrastructure",
+        "Owning data models, APIs, and billing workflows from first commit to a production-ready MVP.",
     },
     {
-      title: "Product Leadership",
+      title: "Content platforms and SEO",
       description:
-        "Leading technical initiatives from concept to delivery, focusing on user experience and business impact",
+        "Migrating a publication to Payload CMS and building SEO and performance systems for a national newsroom.",
     },
     {
-      title: "Agentic Code Generation",
+      title: "AI-assisted development",
       description:
-        "Leveraging parallel AI agents across the SDLC to architect, implement, and ship production-grade code at scale",
+        "Using Claude Code, Cursor, and Codex to prototype quickly and iterate with founders on product direction.",
     },
   ],
 };
 
-// Projects Section Data
 export const projectsData: Project[] = [
   {
-    id: "write-on",
-    title: "Write-On",
+    id: "portfolio-assistant",
+    title: "Portfolio AI assistant",
     description:
-      "A collaborative rich-text editor with AI-powered writing assistance and real-time collaboration features.",
-    longDescription:
-      "Write-On is a modern collaborative editor that combines real-time editing capabilities with AI-powered writing assistance. Built with React and Node.js, it provides a seamless writing experience for teams.",
-    technologies: [
-      "React",
-      "TypeScript",
-      "Node.js",
-      "WebSocket",
-      "OpenAI API",
-      "PostgreSQL",
-      "Redis",
-    ],
+      "A chat assistant on this site that answers questions about my work, grounded only in documented experience.",
+    technologies: ["Next.js", "TypeScript", "Anthropic API"],
     highlights: [
-      "Real-time collaborative editing with conflict resolution",
-      "AI-powered writing suggestions and content generation",
-      "Rich text formatting with markdown support",
-      "Version history and document recovery",
-      "User presence and live cursors",
+      "Streaming responses with a scoped system prompt",
+      "Guardrails for off-topic and unsafe questions",
+      "Rate limiting and emailed transcripts",
     ],
-    role: "Lead Developer",
-    impact:
-      "Enabled seamless collaboration for distributed teams with AI-enhanced productivity features",
+    role: "Creator",
+    githubUrl: "https://github.com/amyhlee/portfolio",
   },
   {
-    id: "document-management",
-    title: "Document Management System",
+    id: "subscription-platform",
+    title: "Subscription billing platform",
     description:
-      "Enterprise document management platform with advanced search, version control, and workflow automation.",
-    longDescription:
-      "A comprehensive document management system designed for enterprise use, featuring intelligent search, automated workflows, and robust security controls.",
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "Python",
-      "FastAPI",
-      "Elasticsearch",
-      "AWS S3",
-      "Docker",
-      "PostgreSQL",
-    ],
+      "A subscription-based web application with Stripe billing, delivered as a production-ready MVP under an aggressive timeline.",
+    technologies: ["Stripe", "Redis", "Microservices"],
     highlights: [
-      "Semantic search with Elasticsearch for intelligent document discovery",
-      "Automated workflow engine for approval processes",
-      "Version control with diff visualization",
-      "Role-based access control and audit logging",
-      "OCR and automated metadata extraction",
+      "Stripe subscription service built in 7 days",
+      "Webhook-driven system for subscriptions and real-time events",
+      "Core data models and APIs designed end to end",
     ],
-    role: "Full-Stack Developer",
+    role: "Senior Software Engineer, stealth AI fintech startup",
+    impact: "Employer is under NDA, so product details are not shared.",
+  },
+  {
+    id: "payload-migration",
+    title: "WordPress to Payload CMS migration",
+    description:
+      "Content migration infrastructure that moved Refinery29 from WordPress to Payload CMS.",
+    technologies: ["Payload CMS", "WordPress", "ETL"],
+    highlights: [
+      "ETL processes orchestrated end to end",
+      "Data models and API specifications designed for Payload CMS",
+      "Cross-functional collaboration on maintainable backend services",
+    ],
+    role: "Software Engineer, Refinery29",
+    impact: "Migrated with zero data loss.",
+  },
+  {
+    id: "axios-seo-search",
+    title: "Search, SEO, and redesign at Axios",
+    description:
+      "Led search improvements on local homepages, SEO systems, and a frontend redesign backed by A/B testing.",
+    technologies: ["Elasticsearch", "A/B testing", "SEO"],
+    highlights: [
+      "Led a project to improve search on Axios local homepages",
+      "Built SEO optimization systems and performance monitoring tools",
+      "Redesign informed by user research, feedback, and A/B tests",
+    ],
+    role: "Software Engineer, Axios Media",
     impact:
-      "Reduced document retrieval time by 60% and improved compliance tracking across the organization",
+      "40% improvement in Google search rankings and 25% higher user engagement.",
+  },
+  {
+    id: "getwell-patient-interfaces",
+    title: "HIPAA-compliant patient interfaces",
+    description:
+      "Secure patient management interfaces designed with clinical teams.",
+    technologies: ["HIPAA compliance", "User research"],
+    highlights: [
+      "Partnered with clinical teams on user-centered design",
+      "Ran user interviews to improve patient care delivery",
+    ],
+    role: "Frontend Engineer, GetWell",
+    impact: "Supported 50 million patient interactions annually.",
   },
 ];
 
-// Skills Section Data
 export const skillsData: Skills = {
-  categories: [
-    {
-      category: "Frontend",
-      skills: [
-        "React",
-        "Next.js",
-        "TypeScript",
-        "Tailwind CSS",
-        "Vue.js",
-        "HTML/CSS",
-        "Responsive Design",
-        "State Management (Redux, Zustand)",
-      ],
-    },
-    {
-      category: "Backend",
-      skills: [
-        "Node.js",
-        "Python",
-        "FastAPI",
-        "Express.js",
-        "PostgreSQL",
-        "MongoDB",
-        "Redis",
-        "RESTful APIs",
-        "GraphQL",
-      ],
-    },
-    {
-      category: "Cloud & DevOps",
-      skills: [
-        "AWS (S3, Lambda, EC2)",
-        "Docker",
-        "Kubernetes",
-        "CI/CD",
-        "GitHub Actions",
-        "Vercel",
-        "Terraform",
-        "Monitoring & Logging",
-      ],
-    },
-    {
-      category: "AI & Tools",
-      skills: [
-        "Claude Code",
-        "OpenAI API",
-        "LangChain",
-        "Semantic Search",
-        "Elasticsearch",
-        "Git",
-        "WebSocket",
-        "Testing (Jest, Pytest)",
-        "Agile/Scrum",
-      ],
-    },
-  ],
+  categories: resumeKnowledge.technicalSkills.map(({ category, skills }) => ({
+    category,
+    skills,
+  })),
 };
 
-// Contact Section Data
 export const contactData: Contact = {
   email: "lee.asl@gmail.com",
   location: "New York, NY",
@@ -190,7 +140,6 @@ export const contactData: Contact = {
   ],
 };
 
-// Complete Portfolio Data Export
 export const portfolioData: PortfolioData = {
   about: aboutData,
   projects: projectsData,
@@ -198,11 +147,9 @@ export const portfolioData: PortfolioData = {
   contact: contactData,
 };
 
-// Named exports for individual sections
 export { aboutData as about };
 export { projectsData as projects };
 export { skillsData as skills };
 export { contactData as contact };
 
-// Default export
 export default portfolioData;
