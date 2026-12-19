@@ -1,4 +1,5 @@
 import { ArrowDown, Download, Mail } from "lucide-react";
+import { Fragment } from "react";
 import { DotField } from "@/components/DotField";
 import { HeroChat } from "@/components/HeroChat";
 import Navigation from "@/components/Navigation";
@@ -13,11 +14,15 @@ export default function Hero() {
         <DotField className="absolute inset-0 -z-10 h-full w-full" />
 
         <div className="mx-auto max-w-4xl px-6 pt-32 pb-12 text-center sm:pt-36">
-          <p className="text-xs font-medium uppercase tracking-[0.25em] text-light-lavender">
+          <p className="font-mono text-sm font-semibold uppercase tracking-[0.2em] text-white">
             {heroData.name} · {heroData.location}
           </p>
-          <h1 className="mt-6 font-heading text-5xl font-light leading-[1.05] tracking-tight sm:text-6xl md:text-7xl">
-            {heroData.headline}
+          <h1 className="mt-6 text-balance font-heading text-5xl font-medium leading-[1.05] tracking-tight sm:text-6xl md:text-7xl">
+            {heroData.headline.split(" ").map((word) => (
+              <Fragment key={word}>
+                <span className="whitespace-nowrap">{word}</span>{" "}
+              </Fragment>
+            ))}
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-white/80">
             {heroData.summary}

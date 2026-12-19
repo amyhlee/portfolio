@@ -10,9 +10,12 @@ export function HeroChat() {
       <div className="mb-5">
         <h2
           id="hero-chat-title"
-          className="flex items-center gap-3 font-heading text-[1.75rem] font-light text-light-lavender sm:text-[2.125rem]"
+          className="flex items-center gap-3 font-heading text-[1.75rem] font-medium text-white sm:text-[2.125rem]"
         >
-          <Bot aria-hidden="true" className="size-8 shrink-0 sm:size-9" />
+          <Bot
+            aria-hidden="true"
+            className="size-8 shrink-0 text-light-lavender sm:size-9"
+          />
           Interview me
         </h2>
         <p className="mt-2 text-lg text-muted-foreground">
