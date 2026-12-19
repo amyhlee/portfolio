@@ -75,7 +75,7 @@ export function ChatInput({
           placeholder={placeholder}
           disabled={isLoading}
           rows={4}
-          className={`w-full px-4 py-3 text-xl border rounded-lg resize-none bg-transparent text-foreground placeholder:text-muted-foreground dark:placeholder:text-white/50 focus:outline-none focus:ring-2 transition-colors ${
+          className={`w-full px-4 py-3 text-lg border rounded-lg resize-none bg-transparent text-foreground placeholder:text-muted-foreground dark:placeholder:text-white/50 focus:outline-none focus:ring-2 transition-colors ${
             isOverLimit
               ? "border-destructive focus:ring-destructive"
               : "border-input dark:border-white/25 focus:ring-ring dark:focus:ring-white/60"
@@ -117,13 +117,13 @@ export function ChatInput({
 
       {/* Submit button and hint */}
       <div className="flex items-center justify-end sm:justify-between">
-        <p className="hidden text-base text-foreground sm:block">
+        <p className="hidden text-sm text-foreground sm:block">
           Press{" "}
-          <kbd className="px-1.5 py-0.5 bg-muted border border-border dark:border-white/25 rounded text-base">
+          <kbd className="px-1.5 py-0.5 bg-muted border border-border dark:border-white/25 rounded text-sm">
             Enter
           </kbd>{" "}
           to send,{" "}
-          <kbd className="px-1.5 py-0.5 bg-muted border border-border dark:border-white/25 rounded text-base">
+          <kbd className="px-1.5 py-0.5 bg-muted border border-border dark:border-white/25 rounded text-sm">
             Shift+Enter
           </kbd>{" "}
           for new line

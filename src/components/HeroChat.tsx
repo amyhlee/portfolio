@@ -16,7 +16,7 @@ export function HeroChat() {
           <Bot aria-hidden="true" className="size-8 shrink-0 sm:size-9" />
           Interview me
         </h2>
-        <p className="mt-2 text-lg text-white">
+        <p className="mt-2 text-base text-white">
           Ask about my roles, projects, and skills. Answers come only from my
           documented work history.
         </p>
