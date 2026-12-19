@@ -16,13 +16,7 @@ export function AboutSection() {
           <div>
             <h3 className="mb-4 font-heading text-2xl font-medium">About Me</h3>
             <p className="text-lg leading-relaxed text-muted-foreground">
-              I'm passionate about creating technology that makes a real
-              difference. My approach combines technical excellence with a deep
-              understanding of user needs, ensuring every solution is both
-              powerful and intuitive. By embedding AI into my own development
-              process, I stay at the cutting edge—building not just for users,
-              but with the same tools and workflows that define the future of
-              software engineering.
+              {aboutData.bio}
             </p>
           </div>
         </div>

@@ -15,6 +15,11 @@ describe("AboutSection", () => {
     expect(screen.getByText(aboutData.mission)).toBeInTheDocument();
   });
 
+  it("renders the bio", () => {
+    render(<AboutSection />);
+    expect(screen.getByText(aboutData.bio)).toBeInTheDocument();
+  });
+
   it("renders every stat with its label", () => {
     render(<AboutSection />);
     for (const stat of aboutData.stats) {

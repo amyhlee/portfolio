@@ -1,0 +1,96 @@
+import { describe, expect, it } from "vitest";
+import { employers, heroData, projectsData } from "../portfolio-data";
+import { generateSystemPrompt } from "../prompts";
+import { getResumeSummary, resumeKnowledge } from "../resume-knowledge";
+
+const prompt = generateSystemPrompt();
+const knowledge = getResumeSummary();
+
+const notInBackground = [
+  "Python",
+  "Vue",
+  "Kubernetes",
+  "Terraform",
+  "GraphQL",
+  "LangChain",
+  "FastAPI",
+];
+
+describe("chat system prompt", () => {
+  it("names every employer shown on the site", () => {
+    for (const employer of employers) {
+      expect(prompt).toContain(employer);
+    }
+  });
+
+  it("includes every role with its title and dates", () => {
+    for (const role of resumeKnowledge.workExperience) {
+      expect(prompt).toContain(`${role.position} at ${role.company}`);
+      expect(prompt).toContain(role.duration);
+    }
+  });
+
+  it("includes every documented project", () => {
+    for (const project of resumeKnowledge.projects) {
+      expect(prompt).toContain(project.name);
+    }
+  });
+
+  it("describes Amy with the same title as the site headline", () => {
+    const normalize = (text: string) =>
+      text
+        .toLowerCase()
+        .replace(/[^a-z]+/g, " ")
+        .replace(" and ", " ")
+        .trim();
+    expect(normalize(resumeKnowledge.personalInfo.title)).toBe(
+      normalize(heroData.headline),
+    );
+  });
+
+  it("includes the NDA rule for the confidential employer", () => {
+    expect(prompt).toContain("# CONFIDENTIALITY");
+    expect(prompt).toContain(
+      "Work at Stealth AI fintech startup is covered by an NDA",
+    );
+  });
+
+  it("keeps technologies outside Amy's background out of the knowledge", () => {
+    for (const technology of notInBackground) {
+      expect(knowledge).not.toMatch(new RegExp(`\\b${technology}\\b`));
+    }
+  });
+});
+
+describe("resume knowledge", () => {
+  const roleAndProjectTechnologies = [
+    ...resumeKnowledge.workExperience.flatMap((role) => role.technologies),
+    ...resumeKnowledge.projects.flatMap((project) => project.technologies),
+  ];
+
+  it("lists JWT as a skill without attaching it to an employer", () => {
+    const skills = resumeKnowledge.technicalSkills.flatMap(
+      (category) => category.skills,
+    );
+    expect(skills).toContain("JWT");
+    expect(roleAndProjectTechnologies).not.toContain("JWT");
+  });
+
+  it("does not present Docker as part of any role or project", () => {
+    expect(roleAndProjectTechnologies).not.toContain("Docker");
+  });
+
+  it("keeps site projects to employers from the resume", () => {
+    const companies = employers.map((company) => company.toLowerCase());
+    const projectEmployers = projectsData
+      .map((project) => project.role?.split(", ")[1]?.toLowerCase())
+      .filter((employer) => employer !== undefined);
+
+    expect(projectEmployers.length).toBeGreaterThan(0);
+    for (const employer of projectEmployers) {
+      expect(companies.some((company) => company.includes(employer))).toBe(
+        true,
+      );
+    }
+  });
+});

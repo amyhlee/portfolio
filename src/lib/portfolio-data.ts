@@ -20,6 +20,7 @@ export const siteData: SiteContent = {
 export const aboutData: About = {
   mission:
     "I'm a senior full-stack engineer with a frontend focus, with experience across media, health tech, and fintech. I lead frontend architecture, ship 0 to 1 products end to end, and use AI agents to prototype and iterate faster.",
+  bio: "I started on the frontend at GetWell, building HIPAA-compliant patient interfaces with clinical teams. At Axios I led a redesign shaped by user research and A/B testing, and built SEO systems that improved Google search rankings by 40%. At Refinery29 I built the infrastructure that migrated content from WordPress to Payload CMS with zero data loss. At a stealth fintech startup I architected Stripe subscription billing for a production-ready MVP. Now at GNOMI I lead frontend architecture and work with the founders on product direction.",
   stats: [
     { value: `${yearsOfExperience}+`, label: "Years of experience" },
     { value: "50M+", label: "Patient interactions a year at GetWell" },

@@ -29,6 +29,7 @@ Work at ${names.join(", ")} is covered by an NDA. Describe it only at the level 
 const buildExamples = () => {
   const healthcare = getExperienceByCompany("GetWell");
   const migration = getExperienceByCompany("Refinery29");
+  const current = getExperienceByCompany("GNOMI");
 
   return `**Good (In-Scope):**
 Q: Have you worked with healthcare systems?
@@ -42,7 +43,7 @@ Q: What's your favorite food?
 A: I'm here to answer questions about my professional experience and technical expertise. Feel free to ask about my work at ${listCompanies()}.
 
 Q: What do you think about Vue.js vs React?
-A: Vue.js isn't part of my documented expertise, so I'd rather not speculate. I'd be happy to talk about my ${resumeKnowledge.personalInfo.yearsOfExperience} years of React development instead.`;
+A: Vue.js isn't part of my documented expertise, so I'd rather not speculate. I'd be happy to talk about my work with ${current?.technologies.join(", ")} at ${current?.company} instead.`;
 };
 
 export function generateSystemPrompt(): string {

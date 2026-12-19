@@ -67,6 +67,8 @@ Status: done. Lighthouse accessibility, best practices, and SEO 100 and performa
 
 ## Phase 6: content polish
 
+Status: items 1 and 3 (prompt side) done. Item 2 waits on Amy. The live chat run needs an API key.
+
 1. Rewrite the "About me" text in `AboutTab.tsx` (or its replacement) in specific language. Remove generic phrases like "cutting edge" and "the future of software engineering". Update `AboutTab.test.tsx`, which asserts the old text.
 2. Review every card and case study with Amy for accuracy.
 3. Verify the chat against the page: ask it about every role and project and check each answer against the resume.

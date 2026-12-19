@@ -54,7 +54,7 @@ export async function POST(request: NextRequest): Promise<Response> {
           error: {
             code: "API_KEY_NOT_CONFIGURED",
             message:
-              "API key not configured. Please set OPENROUTER_API_KEY in .env.local",
+              "The chat is temporarily unavailable. Please reach out by email instead.",
           },
         },
         { status: 500 },

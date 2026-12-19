@@ -71,7 +71,13 @@ Done in Phase 5:
 - `sitemap.ts` and `robots.ts`. Unused create-next-app SVGs removed.
 - Lighthouse: accessibility, best practices, and SEO 100; performance 96 to 100 on desktop and mobile.
 
-Not done (see PLAN.md): repo settings and issue #1 (manual), problem statements and screenshots for case studies.
+Done in Phase 6:
+- "About Me" rewritten from resume facts and stored as `aboutData.bio`.
+- Chat title matches the site headline. Removed an example that claimed 6 years of React, which the resume does not document.
+- `src/lib/__tests__/prompts.test.ts` checks the prompt has every employer, role, date, and project, the NDA rule, no out-of-background technologies, and JWT and Docker kept off roles.
+- The missing-key chat error no longer exposes environment variable names to visitors.
+
+Not done: repo settings and issue #1 (manual), problem statements and screenshots for case studies, and a live run of the chat against every role and project (needs an API key).
 
 ## Design direction for the redesign
 
