@@ -65,7 +65,7 @@ describe("Footer Component", () => {
       const linkedinLink = screen.getByLabelText("LinkedIn");
       expect(linkedinLink).toHaveAttribute(
         "href",
-        "https://www.linkedin.com/in/leeeamy/",
+        "https://www.linkedin.com/in/alee29/",
       );
     });
 

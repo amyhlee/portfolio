@@ -22,7 +22,7 @@ export default function Footer() {
     },
     {
       name: "LinkedIn",
-      href: "https://www.linkedin.com/in/leeeamy/",
+      href: "https://www.linkedin.com/in/alee29/",
       icon: (
         <svg
           className="h-5 w-5"
