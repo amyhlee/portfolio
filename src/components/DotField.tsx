@@ -3,10 +3,10 @@
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
-const MAX_DOTS = 1800;
+const MAX_DOTS = 4000;
 const MOBILE_BREAKPOINT = 640;
-const DESKTOP_SPACING = 26;
-const MOBILE_SPACING = 40;
+const DESKTOP_SPACING = 18;
+const MOBILE_SPACING = 26;
 const DOT_SIZE = 1.5;
 const MAX_PIXEL_RATIO = 2;
 const INFLUENCE_RADIUS = 140;
