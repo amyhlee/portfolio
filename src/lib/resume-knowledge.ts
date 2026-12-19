@@ -36,6 +36,7 @@ export interface ResumeKnowledge {
     title: string;
     yearsOfExperience: number;
     specialties: string[];
+    favoriteFood: string;
   };
   workExperience: WorkExperience[];
   education: Education[];
@@ -58,6 +59,7 @@ export const resumeKnowledge: ResumeKnowledge = {
       "Content platforms and SEO",
       "AI-assisted development",
     ],
+    favoriteFood: "croissants",
   },
   workExperience: [
     {

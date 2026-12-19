@@ -24,6 +24,8 @@ Stack: Next.js 16 (App Router), React 19 with the React Compiler, TypeScript, Ta
 - Python, Vue, Kubernetes, Terraform, GraphQL, LangChain and FastAPI are not in Amy's background. Do not add them.
 - Docker is light usage (maintaining Docker config files). Do not present it as a headline skill.
 - JWT is a skill only. The employer is unknown, so never attach it to a company or project.
+- If asked to name the stealth startup, the chat says Amy signed an NDA and cannot disclose it. This is a fixed answer in `guardrails.ts` and a rule in the prompt.
+- The only personal fact the chat shares is Amy's favorite food: croissants (`personalInfo.favoriteFood`). Other personal questions stay declined.
 - The site and the chat must never disagree. Both read from `src/lib/resume-knowledge.ts` where possible.
 
 ## Source of truth

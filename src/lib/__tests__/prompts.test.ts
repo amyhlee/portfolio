@@ -53,6 +53,11 @@ describe("chat system prompt", () => {
     expect(prompt).toContain(
       "Work at Stealth AI fintech startup is covered by an NDA",
     );
+    expect(prompt).toContain("you signed an NDA and cannot disclose it");
+  });
+
+  it("shares the favorite food as the only personal fact", () => {
+    expect(prompt).toContain("my favorite food is croissants");
   });
 
   it("keeps technologies outside Amy's background out of the knowledge", () => {

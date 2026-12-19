@@ -6,6 +6,28 @@
 
 import type { GuardrailResult } from "@/types/chat";
 import { refusalTemplates } from "./prompts";
+import { resumeKnowledge } from "./resume-knowledge";
+
+const { favoriteFood } = resumeKnowledge.personalInfo;
+
+const presetAnswers = [
+  {
+    pattern:
+      /\b(name|called|which company|what company|who)\b.*\b(stealth|fintech)\b|\b(stealth|fintech)\b.*\b(name|called)\b/,
+    answer:
+      "I signed an NDA and cannot disclose the company's name. I'm happy to talk about the work itself, like the Stripe subscription billing I built for its MVP.",
+  },
+  {
+    pattern: /\bfavou?rite\b.*\bfood\b/,
+    answer: `${favoriteFood.charAt(0).toUpperCase()}${favoriteFood.slice(1)}! Happy to talk about my work too, so feel free to ask about my projects or experience.`,
+  },
+];
+
+export function findPresetAnswer(question: string): string | undefined {
+  const lowerQuestion = question.toLowerCase();
+  return presetAnswers.find(({ pattern }) => pattern.test(lowerQuestion))
+    ?.answer;
+}
 
 /**
  * Pre-filter: Check if question is appropriate before sending to LLM

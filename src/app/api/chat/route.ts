@@ -11,6 +11,7 @@ import Anthropic, { type ClientOptions } from "@anthropic-ai/sdk";
 import { type NextRequest, NextResponse } from "next/server";
 import { config, isUsingOpenRouter } from "@/lib/config";
 import {
+  findPresetAnswer,
   getRefusalMessage,
   logOutOfScopeQuestion,
   postFilterResponse,
@@ -136,6 +137,11 @@ export async function POST(request: NextRequest): Promise<Response> {
         },
         { status: 400 },
       );
+    }
+
+    const presetAnswer = findPresetAnswer(message);
+    if (presetAnswer) {
+      return NextResponse.json({ message: presetAnswer, isComplete: true });
     }
 
     // Apply guardrails - pre-filter question
