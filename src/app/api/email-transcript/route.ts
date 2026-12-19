@@ -3,7 +3,7 @@
  * Sends conversation summary to user's email
  */
 
-import { NextRequest, NextResponse } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import type { Message } from "@/types/chat";
 
@@ -21,14 +21,17 @@ export async function POST(request: NextRequest) {
     if (!email || !messages || messages.length === 0) {
       return NextResponse.json(
         { error: "Email and messages are required" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     // Validate email format
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      return NextResponse.json({ error: "Invalid email address" }, { status: 400 });
+      return NextResponse.json(
+        { error: "Invalid email address" },
+        { status: 400 },
+      );
     }
 
     // Check for Resend API key
@@ -37,7 +40,7 @@ export async function POST(request: NextRequest) {
       console.error("RESEND_API_KEY not configured");
       return NextResponse.json(
         { error: "Email service not configured" },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
@@ -126,7 +129,10 @@ export async function POST(request: NextRequest) {
 
     if (error) {
       console.error("Resend error:", error);
-      return NextResponse.json({ error: "Failed to send email" }, { status: 500 });
+      return NextResponse.json(
+        { error: "Failed to send email" },
+        { status: 500 },
+      );
     }
 
     return NextResponse.json({
@@ -138,7 +144,7 @@ export async function POST(request: NextRequest) {
     console.error("Email API error:", error);
     return NextResponse.json(
       { error: "Internal server error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

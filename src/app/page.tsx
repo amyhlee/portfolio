@@ -1,12 +1,12 @@
 "use client";
 
+import { ChatBot } from "@/components/ChatBot";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import { AboutTab } from "@/components/TabContent/AboutTab";
 import ContactTab from "@/components/TabContent/ContactTab";
 import ProjectsTab from "@/components/TabContent/ProjectsTab";
 import { SkillsTab } from "@/components/TabContent/SkillsTab";
-import { ChatBot } from "@/components/ChatBot";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default function Home() {

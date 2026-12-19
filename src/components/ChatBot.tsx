@@ -1,14 +1,14 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { MessageList } from "@/components/MessageList";
-import { ChatInput } from "@/components/ChatInput";
-import { getRandomSuggestedQuestions } from "@/lib/suggested-questions";
 import { Download, Mail } from "lucide-react";
-import type { Message, ChatState, ChatResponse } from "@/types/chat";
+import { useEffect, useState } from "react";
+import { ChatInput } from "@/components/ChatInput";
+import { MessageList } from "@/components/MessageList";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { getRandomSuggestedQuestions } from "@/lib/suggested-questions";
+import type { ChatResponse, ChatState, Message } from "@/types/chat";
 
 interface ChatBotProps {
   /**
@@ -92,7 +92,8 @@ export function ChatBot({ compact = false }: ChatBotProps) {
       setState((prev) => ({
         ...prev,
         isLoading: false,
-        error: error instanceof Error ? error.message : "Failed to send message",
+        error:
+          error instanceof Error ? error.message : "Failed to send message",
       }));
     }
   };
@@ -129,7 +130,9 @@ export function ChatBot({ compact = false }: ChatBotProps) {
   const handleEmailTranscript = async () => {
     if (state.messages.length === 0) return;
 
-    const email = prompt("Enter your email address to receive the conversation summary:");
+    const email = prompt(
+      "Enter your email address to receive the conversation summary:",
+    );
     if (!email) return;
 
     // Validate email
@@ -161,84 +164,90 @@ export function ChatBot({ compact = false }: ChatBotProps) {
         throw new Error(data.error || "Failed to send email");
       }
 
-      alert(`✅ Email sent successfully to ${email}!\n\nCheck your inbox for the conversation summary.`);
+      alert(
+        `✅ Email sent successfully to ${email}!\n\nCheck your inbox for the conversation summary.`,
+      );
     } catch (error) {
       setState((prev) => ({ ...prev, isLoading: false }));
       console.error("Email error:", error);
       alert(
-        `❌ Failed to send email.\n\nError: ${error instanceof Error ? error.message : "Unknown error"}\n\nPlease try the Export button instead.`
+        `❌ Failed to send email.\n\nError: ${error instanceof Error ? error.message : "Unknown error"}\n\nPlease try the Export button instead.`,
       );
     }
   };
 
   const content = (
     <div className="space-y-4 h-full flex flex-col">
-        {/* Message List */}
-        <MessageList messages={state.messages} isLoading={state.isLoading} />
+      {/* Message List */}
+      <MessageList messages={state.messages} isLoading={state.isLoading} />
 
-        {/* Chat Input */}
-        <ChatInput
-          onSubmit={handleSendMessage}
-          isLoading={state.isLoading}
-          placeholder="Ask about Amy's experience, skills, or projects..."
-        />
+      {/* Chat Input */}
+      <ChatInput
+        onSubmit={handleSendMessage}
+        isLoading={state.isLoading}
+        placeholder="Ask about Amy's experience, skills, or projects..."
+      />
 
-        {/* Export & Email Buttons */}
-        {state.messages.length > 0 && (
-          <div className="flex gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleExportTranscript}
-              className="text-xs gap-1.5"
-            >
-              <Download className="w-3.5 h-3.5" />
-              Export
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleEmailTranscript}
-              className="text-xs gap-1.5"
-            >
-              <Mail className="w-3.5 h-3.5" />
-              Email
-            </Button>
-          </div>
-        )}
-
-        {/* Error Display */}
-        {state.error && (
-          <div
-            className="p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm"
-            role="alert"
-            aria-live="assertive"
+      {/* Export & Email Buttons */}
+      {state.messages.length > 0 && (
+        <div className="flex gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleExportTranscript}
+            className="text-xs gap-1.5"
           >
-            {state.error}
-          </div>
-        )}
+            <Download className="w-3.5 h-3.5" />
+            Export
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleEmailTranscript}
+            className="text-xs gap-1.5"
+          >
+            <Mail className="w-3.5 h-3.5" />
+            Email
+          </Button>
+        </div>
+      )}
 
-        {/* Suggested Questions */}
-        {state.suggestedQuestions.length > 0 && state.messages.length === 0 && (
-          <div className="space-y-2">
-            <p className="text-sm font-medium text-gray-700">Suggested questions:</p>
-            <div className="flex flex-wrap gap-2">
-              {state.suggestedQuestions.map((question) => (
-                <button
-                  type="button"
-                  key={question.id}
-                  onClick={() => handleSendMessage(question.text)}
-                  className="group flex items-center gap-2 px-3 py-2 text-xs bg-white border border-gray-200 rounded-lg hover:border-lavender hover:bg-lavender/5 transition-colors text-left"
-                >
-                  <Badge variant="outline" className="text-xs capitalize">
-                    {question.category}
-                  </Badge>
-                  <span className="group-hover:text-lavender">{question.text}</span>
-                </button>
-              ))}
-            </div>
+      {/* Error Display */}
+      {state.error && (
+        <div
+          className="p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm"
+          role="alert"
+          aria-live="assertive"
+        >
+          {state.error}
+        </div>
+      )}
+
+      {/* Suggested Questions */}
+      {state.suggestedQuestions.length > 0 && state.messages.length === 0 && (
+        <div className="space-y-2">
+          <p className="text-sm font-medium text-gray-700">
+            Suggested questions:
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {state.suggestedQuestions.map((question) => (
+              <button
+                type="button"
+                key={question.id}
+                onClick={() => handleSendMessage(question.text)}
+                className="group flex items-center gap-2 px-3 py-2 text-xs bg-white border border-gray-200 rounded-lg hover:border-lavender hover:bg-lavender/5 transition-colors text-left"
+              >
+                <Badge variant="outline" className="text-xs capitalize">
+                  {question.category}
+                </Badge>
+                <span className="group-hover:text-lavender">
+                  {question.text}
+                </span>
+              </button>
+            ))}
           </div>
-        )}
+        </div>
+      )}
     </div>
   );
 
@@ -253,8 +262,8 @@ export function ChatBot({ compact = false }: ChatBotProps) {
       <CardHeader>
         <CardTitle>Ask About My Experience</CardTitle>
         <p className="text-sm text-gray-600">
-          I'm an AI assistant that can answer questions about Amy's professional background,
-          skills, and experience.
+          I'm an AI assistant that can answer questions about Amy's professional
+          background, skills, and experience.
         </p>
       </CardHeader>
       <CardContent>{content}</CardContent>

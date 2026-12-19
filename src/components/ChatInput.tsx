@@ -1,7 +1,7 @@
 "use client";
 
+import { type FormEvent, type KeyboardEvent, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { useState, type FormEvent, type KeyboardEvent } from "react";
 
 interface ChatInputProps {
   onSubmit: (message: string) => void | Promise<void>;
@@ -43,7 +43,7 @@ export function ChatInput({
     // Call onSubmit
     try {
       await onSubmit(messageToSend);
-    } catch (err) {
+    } catch {
       setError("Failed to send message");
       // Restore message on error
       setMessage(messageToSend);
@@ -82,7 +82,9 @@ export function ChatInput({
           } ${isLoading ? "opacity-50 cursor-not-allowed" : ""}`}
           aria-label="Chat message input"
           aria-invalid={!!error || isOverLimit}
-          aria-describedby={error ? "input-error" : isNearLimit ? "char-count" : undefined}
+          aria-describedby={
+            error ? "input-error" : isNearLimit ? "char-count" : undefined
+          }
         />
 
         {/* Character counter */}
@@ -114,8 +116,14 @@ export function ChatInput({
       {/* Submit button and hint */}
       <div className="flex items-center justify-between">
         <p className="text-xs text-gray-500">
-          Press <kbd className="px-1.5 py-0.5 bg-gray-100 border rounded text-xs">Enter</kbd> to
-          send, <kbd className="px-1.5 py-0.5 bg-gray-100 border rounded text-xs">Shift+Enter</kbd>{" "}
+          Press{" "}
+          <kbd className="px-1.5 py-0.5 bg-gray-100 border rounded text-xs">
+            Enter
+          </kbd>{" "}
+          to send,{" "}
+          <kbd className="px-1.5 py-0.5 bg-gray-100 border rounded text-xs">
+            Shift+Enter
+          </kbd>{" "}
           for new line
         </p>
 

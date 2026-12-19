@@ -64,7 +64,10 @@ export default function ProjectsTab() {
               </div>
 
               {/* Project Description */}
-              <CardDescription className="text-base leading-relaxed font-body" style={{ color: "#d4c5e0", opacity: 0.9 }}>
+              <CardDescription
+                className="text-base leading-relaxed font-body"
+                style={{ color: "#d4c5e0", opacity: 0.9 }}
+              >
                 {project.description}
               </CardDescription>
             </CardHeader>
@@ -80,9 +83,9 @@ export default function ProjectsTab() {
                     Key Features
                   </h4>
                   <ul className="space-y-1">
-                    {project.highlights.map((highlight, idx) => (
+                    {project.highlights.map((highlight) => (
                       <li
-                        key={idx}
+                        key={highlight}
                         className="text-sm flex items-start gap-2 font-body"
                         style={{ color: "#d4c5e0", opacity: 0.85 }}
                       >
@@ -121,7 +124,10 @@ export default function ProjectsTab() {
               {/* Impact Statement */}
               {project.impact && (
                 <div className="pt-2 border-t border-white/10">
-                  <p className="text-sm italic font-body" style={{ color: "#d4c5e0", opacity: 0.9 }}>
+                  <p
+                    className="text-sm italic font-body"
+                    style={{ color: "#d4c5e0", opacity: 0.9 }}
+                  >
                     {project.impact}
                   </p>
                 </div>
@@ -168,6 +174,7 @@ export default function ProjectsTab() {
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
+                    aria-hidden="true"
                   >
                     <path
                       strokeLinecap="round"

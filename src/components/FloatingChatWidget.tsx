@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { Bot, X } from "lucide-react";
+import { useEffect, useState } from "react";
 import { ChatBot } from "./ChatBot";
 import { Button } from "./ui/button";
 
@@ -111,8 +111,12 @@ export function FloatingChatWidget() {
                     <Bot className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h2 className="text-lg font-semibold text-white">AI Assistant</h2>
-                    <p className="text-xs text-white/80">Ask about Amy's experience</p>
+                    <h2 className="text-lg font-semibold text-white">
+                      AI Assistant
+                    </h2>
+                    <p className="text-xs text-white/80">
+                      Ask about Amy's experience
+                    </p>
                   </div>
                 </div>
 

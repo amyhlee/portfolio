@@ -1,8 +1,8 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { Card } from "@/components/ui/card";
 import type { Message } from "@/types/chat";
-import { useEffect, useRef } from "react";
 
 interface MessageListProps {
   messages: Message[];
@@ -14,6 +14,7 @@ export function MessageList({ messages, isLoading = false }: MessageListProps) {
 
   // Auto-scroll to latest message
   useEffect(() => {
+    if (!messages.length) return;
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
@@ -64,9 +65,8 @@ function MessageBubble({ message }: MessageBubbleProps) {
   const isUser = message.role === "user";
 
   return (
-    <div
+    <article
       className={`flex items-start gap-3 ${isUser ? "flex-row-reverse" : ""}`}
-      role="article"
       aria-label={`${message.role} message`}
     >
       {/* Avatar */}
@@ -81,9 +81,7 @@ function MessageBubble({ message }: MessageBubbleProps) {
 
       {/* Message Content */}
       <Card
-        className={`flex-1 p-3 ${
-          isUser ? "bg-sage-green/10" : "bg-white"
-        }`}
+        className={`flex-1 p-3 ${isUser ? "bg-sage-green/10" : "bg-white"}`}
         data-slot="message"
       >
         <p className="text-sm whitespace-pre-wrap">{message.content}</p>
@@ -107,6 +105,6 @@ function MessageBubble({ message }: MessageBubbleProps) {
           </div>
         )}
       </Card>
-    </div>
+    </article>
   );
 }

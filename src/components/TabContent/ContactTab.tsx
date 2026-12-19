@@ -92,10 +92,16 @@ export default function ContactTab() {
     <div className="space-y-8">
       {/* Section Title */}
       <div>
-        <h2 className="text-4xl font-bold mb-2 font-heading" style={{ color: "#d4c5e0" }}>
+        <h2
+          className="text-4xl font-bold mb-2 font-heading"
+          style={{ color: "#d4c5e0" }}
+        >
           Get in Touch
         </h2>
-        <p className="text-lg font-body" style={{ color: "#d4c5e0", opacity: 0.8 }}>
+        <p
+          className="text-lg font-body"
+          style={{ color: "#d4c5e0", opacity: 0.8 }}
+        >
           Feel free to reach out for collaborations or opportunities.
         </p>
       </div>
@@ -105,7 +111,10 @@ export default function ContactTab() {
         {/* Contact Information Card */}
         <Card className="bg-black/30 backdrop-blur-sm border-white/10">
           <CardHeader>
-            <CardTitle className="text-2xl font-heading" style={{ color: "#d4c5e0" }}>
+            <CardTitle
+              className="text-2xl font-heading"
+              style={{ color: "#d4c5e0" }}
+            >
               Contact Information
             </CardTitle>
           </CardHeader>
@@ -155,7 +164,10 @@ export default function ContactTab() {
         {/* Social Links Card */}
         <Card className="bg-black/30 backdrop-blur-sm border-white/10">
           <CardHeader>
-            <CardTitle className="text-2xl font-heading" style={{ color: "#d4c5e0" }}>
+            <CardTitle
+              className="text-2xl font-heading"
+              style={{ color: "#d4c5e0" }}
+            >
               Connect With Me
             </CardTitle>
           </CardHeader>
