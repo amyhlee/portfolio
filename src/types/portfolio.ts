@@ -57,8 +57,14 @@ export interface Contact {
   socialLinks: SocialLink[];
 }
 
+export interface SiteContent {
+  url: string;
+  name: string;
+  title: string;
+  description: string;
+}
+
 export interface HeroContent {
-  label: string;
   headline: string;
   summary: string;
   email: string;

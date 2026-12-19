@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { contactData, siteData } from "@/lib/portfolio-data";
 
 const links = [
   { href: "/#about", label: "About" },
@@ -19,7 +20,10 @@ export default function Navigation() {
           href="/"
           className="font-heading text-2xl font-semibold text-white"
         >
-          Amy Lee
+          {siteData.name}{" "}
+          <span className="hidden font-normal text-white/70 sm:inline">
+            · {contactData.location}
+          </span>
         </Link>
         <div className="flex items-center gap-8">
           <ul className="hidden items-center gap-8 md:flex">

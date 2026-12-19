@@ -68,7 +68,7 @@ export function FloatingChatWidget() {
           type="button"
           onClick={handleOpenChat}
           className="fixed bottom-6 right-6 z-50 group"
-          aria-label="Open AI chat assistant"
+          aria-label="Interview me! Open AI chat assistant"
         >
           <div className="relative">
             {/* Main button */}

@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import Footer from "@/components/Footer";
 import Navigation from "@/components/Navigation";
 import { ProjectVisual } from "@/components/ProjectVisual";
-import { findProject, projectsData } from "@/lib/portfolio-data";
+import { findProject, projectsData, siteData } from "@/lib/portfolio-data";
 
 interface CaseStudyProps {
   params: Promise<{ slug: string }>;
@@ -24,9 +24,25 @@ export async function generateMetadata({
   const project = findProject((await params).slug);
   if (!project) return {};
 
+  const title = `${project.title} | ${siteData.name}`;
+  const path = `/work/${project.id}`;
+
   return {
-    title: `${project.title} | Amy Lee`,
+    title,
     description: project.summary,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "article",
+      url: path,
+      siteName: siteData.name,
+      title,
+      description: project.summary,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: project.summary,
+    },
   };
 }
 
@@ -53,7 +69,7 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
   return (
     <main className="min-h-screen">
       <Navigation />
-      <header className="relative z-20 rounded-b-[2.5rem] bg-ink text-white sm:rounded-b-[3.5rem]">
+      <header data-theme="dark" className="text-white">
         <div className="mx-auto max-w-5xl px-6 pt-32 pb-16 sm:pt-36">
           <Link
             href="/#work"
@@ -78,7 +94,7 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
         </div>
       </header>
 
-      <article className="relative z-10 -mt-14 rounded-b-[2.5rem] bg-background pt-14 text-foreground sm:rounded-b-[3.5rem]">
+      <article data-theme="light">
         <div className="mx-auto max-w-5xl px-6 py-16">
           <Block title="Overview">
             <p>{project.description}</p>
@@ -129,7 +145,7 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
         </div>
       </article>
 
-      <div className="dark -mt-14 bg-ink pt-14 text-foreground">
+      <div data-theme="dark">
         <Footer />
       </div>
     </main>

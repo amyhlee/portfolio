@@ -15,7 +15,9 @@ describe("FloatingChatWidget", () => {
     usePathname.mockReturnValue("/");
     render(<FloatingChatWidget />);
     expect(
-      screen.queryByRole("button", { name: /open ai chat assistant/i }),
+      screen.queryByRole("button", {
+        name: /interview me! open ai chat assistant/i,
+      }),
     ).not.toBeInTheDocument();
   });
 
@@ -23,7 +25,9 @@ describe("FloatingChatWidget", () => {
     usePathname.mockReturnValue("/work/payload-migration");
     render(<FloatingChatWidget />);
     expect(
-      screen.getByRole("button", { name: /open ai chat assistant/i }),
+      screen.getByRole("button", {
+        name: /interview me! open ai chat assistant/i,
+      }),
     ).toBeInTheDocument();
   });
 });

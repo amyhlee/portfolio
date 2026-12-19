@@ -58,6 +58,8 @@ Status: done except the RAG card (item 5) and real screenshots. Cards use icon-o
 
 ## Phase 5: server components and performance
 
+Status: done. Lighthouse accessibility, best practices, and SEO 100 and performance 96 to 100 on home and a case study, desktop and mobile. No `next/image` needed yet because the site has no raster images.
+
 1. Remove `"use client"` from `page.tsx`. Static sections render on the server. Only the dot canvas, chat, and theme-transition logic stay client-side.
 2. Fonts and images optimized with `next/font` and `next/image`.
 3. Metadata: per-page titles and descriptions, canonical URL, Open Graph and Twitter images, `sitemap` and `robots`.

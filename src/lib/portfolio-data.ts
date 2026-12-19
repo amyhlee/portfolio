@@ -4,9 +4,18 @@ import type {
   HeroContent,
   PortfolioData,
   Project,
+  SiteContent,
   Skills,
 } from "@/types/portfolio";
 import { resumeKnowledge, yearsOfExperience } from "./resume-knowledge";
+
+export const siteData: SiteContent = {
+  url: "https://amylee.vercel.app",
+  name: resumeKnowledge.personalInfo.name,
+  title: "Amy Lee | Senior Full-stack / Front-end Engineer",
+  description:
+    "Senior full-stack and frontend engineer in New York. React, TypeScript, Next.js, and Node.js across media, health tech, and fintech.",
+};
 
 export const aboutData: About = {
   mission:
@@ -155,7 +164,6 @@ export const contactData: Contact = {
 };
 
 export const heroData: HeroContent = {
-  label: "Based in New York, NY",
   headline: "Senior Full-stack / Front-end Engineer",
   summary:
     "Full-stack engineer with a frontend focus. I take products from 0 to 1, from APIs to user-intuitive interfaces, across media, health tech, and fintech.",

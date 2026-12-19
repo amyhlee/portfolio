@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { FloatingChatWidget } from "@/components/FloatingChatWidget";
+import { ThemeObserver } from "@/components/ThemeObserver";
+import { siteData } from "@/lib/portfolio-data";
 import "./globals.css";
 
 const geist = Geist({
@@ -14,9 +16,22 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Amy Lee | Full-Stack & Frontend Engineer",
-  description:
-    "Senior full-stack and frontend engineer in New York. React, TypeScript, Next.js, and Node.js across media, health tech, and fintech.",
+  metadataBase: new URL(siteData.url),
+  title: siteData.title,
+  description: siteData.description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: siteData.name,
+    title: siteData.title,
+    description: siteData.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteData.title,
+    description: siteData.description,
+  },
 };
 
 export default function RootLayout({
@@ -25,9 +40,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark" data-theme="dark" suppressHydrationWarning>
       <body className={`${geist.variable} ${geistMono.variable} antialiased`}>
         {children}
+        <ThemeObserver />
         <FloatingChatWidget />
       </body>
     </html>

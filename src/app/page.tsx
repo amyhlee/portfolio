@@ -12,13 +12,13 @@ export default function Home() {
     <main className="min-h-screen">
       <Hero />
 
-      <div className="relative isolate z-10 -mt-14 rounded-b-[2.5rem] bg-background pt-14 text-foreground sm:rounded-b-[3.5rem]">
+      <div data-theme="light" className="relative isolate">
         <DotField className="absolute inset-x-0 top-0 -z-10 h-[80vh] text-dot-dark [mask-image:linear-gradient(to_bottom,black,transparent)]" />
         <AboutSection />
         <WorkSection />
       </div>
 
-      <div className="dark -mt-14 bg-ink pt-14 text-foreground">
+      <div data-theme="dark">
         <SkillsSection />
         <ExperienceSection />
         <ContactSection />

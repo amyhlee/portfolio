@@ -18,11 +18,8 @@ describe("AboutSection", () => {
   it("renders every stat with its label", () => {
     render(<AboutSection />);
     for (const stat of aboutData.stats) {
-      const term = screen.getByText(stat.label);
-      expect(term.tagName).toBe("DT");
-      expect(
-        within(term.parentElement as HTMLElement).getByText(stat.value),
-      ).toBeInTheDocument();
+      const item = screen.getByText(stat.label).closest("li") as HTMLElement;
+      expect(within(item).getByText(stat.value)).toBeInTheDocument();
     }
   });
 

@@ -55,17 +55,23 @@ Done in Phases 1 and 2:
 
 Done in Phase 3:
 - Tabs removed. Single page with anchored sections: About and Work (white), then Skills, Experience, and Contact (dark). Components live in `src/components/sections/` and share a `Section` wrapper.
-- Hero ends with a rounded bottom edge over the white section. A second `DotField` with the `dot-dark` token carries the dots into the white section.
-- Light sections use the default shadcn tokens; the dark section applies `.dark`. Navigation is anchor links with no client JS.
+- Sections have straight edges. A second `DotField` with the `dot-dark` token carries the dots into the white section.
+- Sections mark themselves with `data-theme`. `ThemeObserver` watches which one crosses the viewport midline and sets `data-theme` and the `dark` class on `<html>`, so background and text tokens fade together (700ms, instant under reduced motion). Server render defaults to dark so the page is readable without JS.
 - Experience comes from `experienceData`, which is `resumeKnowledge.workExperience`.
-- `page.tsx` is a server component. Hero label reads "Based in New York, NY".
+- `page.tsx` is a server component. The nav shows "Amy Lee · New York, NY"; the hero has no label above the headline.
 
 Done in Phase 4:
 - Work section: employers row from `employers`, then a card grid linking to `/work/[slug]`. Each project has a one-line `summary`.
 - Case-study pages are statically generated from `projectsData` with per-page metadata. Unknown slugs 404.
 - Navigation uses `/#section` links so it works from case-study pages.
 
-Not done (see PLAN.md): repo settings and issue #1 (manual), problem statements and screenshots for case studies, OG image.
+Done in Phase 5:
+- Site metadata from `siteData`: `metadataBase`, canonical URLs, Open Graph and Twitter tags. Case studies have their own.
+- Generated share images (`opengraph-image.tsx`) for the site and each case study via `src/lib/og-image.tsx`.
+- `sitemap.ts` and `robots.ts`. Unused create-next-app SVGs removed.
+- Lighthouse: accessibility, best practices, and SEO 100; performance 96 to 100 on desktop and mobile.
+
+Not done (see PLAN.md): repo settings and issue #1 (manual), problem statements and screenshots for case studies.
 
 ## Design direction for the redesign
 

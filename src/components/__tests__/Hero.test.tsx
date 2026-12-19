@@ -21,9 +21,8 @@ describe("Hero", () => {
     expect(headings[0]).toHaveTextContent(heroData.headline);
   });
 
-  it("renders the label and summary", () => {
+  it("renders the summary", () => {
     render(<Hero />);
-    expect(screen.getByText(heroData.label)).toBeInTheDocument();
     expect(screen.getByText(heroData.summary)).toBeInTheDocument();
   });
 

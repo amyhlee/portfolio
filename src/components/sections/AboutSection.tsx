@@ -27,18 +27,20 @@ export function AboutSection() {
           </div>
         </div>
 
-        <dl className="grid gap-6 sm:grid-cols-3">
+        <ul className="grid gap-6 sm:grid-cols-3">
           {aboutData.stats.map((stat) => (
-            <Card key={stat.label} className="text-center">
-              <CardContent className="flex flex-col-reverse gap-2">
-                <dt className="text-muted-foreground">{stat.label}</dt>
-                <dd className="font-heading text-5xl font-medium">
-                  {stat.value}
-                </dd>
-              </CardContent>
-            </Card>
+            <li key={stat.label}>
+              <Card className="h-full text-center">
+                <CardContent className="space-y-2">
+                  <p className="font-heading text-5xl font-medium">
+                    {stat.value}
+                  </p>
+                  <p className="text-muted-foreground">{stat.label}</p>
+                </CardContent>
+              </Card>
+            </li>
           ))}
-        </dl>
+        </ul>
 
         <div>
           <h3 className="mb-6 font-heading text-3xl font-medium">
