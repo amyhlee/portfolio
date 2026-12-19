@@ -189,20 +189,20 @@ export function ChatBot({ className }: ChatBotProps) {
         <div className="flex gap-2">
           <Button
             variant="outline"
-            size="sm"
+            size="lg"
             onClick={handleExportTranscript}
-            className="text-xs gap-1.5"
+            className="text-base gap-2"
           >
-            <Download className="w-3.5 h-3.5" />
+            <Download className="size-5" />
             Export
           </Button>
           <Button
             variant="outline"
-            size="sm"
+            size="lg"
             onClick={handleEmailTranscript}
-            className="text-xs gap-1.5"
+            className="text-base gap-2"
           >
-            <Mail className="w-3.5 h-3.5" />
+            <Mail className="size-5" />
             Email
           </Button>
         </div>
@@ -211,7 +211,7 @@ export function ChatBot({ className }: ChatBotProps) {
       {/* Error Display */}
       {state.error && (
         <div
-          className="p-3 bg-destructive/10 border border-destructive/40 rounded-lg text-destructive text-sm"
+          className="p-3 bg-destructive/10 border border-destructive/40 rounded-lg text-destructive text-lg"
           role="alert"
           aria-live="assertive"
         >
@@ -222,14 +222,14 @@ export function ChatBot({ className }: ChatBotProps) {
       {/* Suggested Questions */}
       {state.suggestedQuestions.length > 0 && state.messages.length === 0 && (
         <div className="space-y-2">
-          <p className="text-sm text-muted-foreground">Try asking</p>
-          <div className="flex flex-wrap gap-2">
+          <p className="text-lg text-muted-foreground">Try asking</p>
+          <div className="grid gap-2 xl:grid-cols-2">
             {state.suggestedQuestions.map((question) => (
               <button
                 type="button"
                 key={question.id}
                 onClick={() => handleSendMessage(question.text)}
-                className="rounded-full border border-border dark:border-white/25 px-3 py-1.5 text-left text-sm text-foreground/90 transition-colors hover:border-lavender hover:bg-lavender/10"
+                className="rounded-full border border-border dark:border-white/25 px-4 py-2 text-left text-base text-foreground/90 transition-colors hover:border-lavender hover:bg-lavender/10"
               >
                 {question.text}
               </button>

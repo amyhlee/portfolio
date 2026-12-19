@@ -21,14 +21,14 @@ export function MessageList({ messages, isLoading = false }: MessageListProps) {
   if (messages.length === 0) return null;
 
   return (
-    <div className="h-[300px] overflow-y-auto rounded-lg border border-border dark:border-white/25 bg-muted/40 p-4 space-y-4">
+    <div className="h-[440px] overflow-y-auto rounded-lg border border-border dark:border-white/25 bg-muted/40 p-4 space-y-4">
       {messages.map((message) => (
         <MessageBubble key={message.id} message={message} />
       ))}
 
       {isLoading && (
         <div className="flex items-start gap-3">
-          <div className="flex-shrink-0 w-8 h-8 rounded-full bg-lavender flex items-center justify-center text-white text-sm font-medium">
+          <div className="flex-shrink-0 w-12 h-12 rounded-full bg-lavender flex items-center justify-center text-white text-lg font-medium">
             AI
           </div>
           <Card className="flex-1 p-3 bg-card">
@@ -38,7 +38,7 @@ export function MessageList({ messages, isLoading = false }: MessageListProps) {
                 <span className="w-2 h-2 bg-muted-foreground rounded-full animate-bounce [animation-delay:-0.15s]" />
                 <span className="w-2 h-2 bg-muted-foreground rounded-full animate-bounce" />
               </div>
-              <span className="text-sm text-muted-foreground">Thinking...</span>
+              <span className="text-lg text-muted-foreground">Thinking...</span>
             </div>
           </Card>
         </div>
@@ -63,7 +63,7 @@ function MessageBubble({ message }: MessageBubbleProps) {
     >
       {/* Avatar */}
       <div
-        className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-medium ${
+        className={`flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-white text-lg font-medium ${
           isUser ? "bg-sage-green" : "bg-lavender"
         }`}
         aria-hidden="true"
@@ -76,11 +76,11 @@ function MessageBubble({ message }: MessageBubbleProps) {
         className={`flex-1 p-3 ${isUser ? "bg-sage-green/10" : "bg-card"}`}
         data-slot="message"
       >
-        <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+        <p className="text-lg whitespace-pre-wrap">{message.content}</p>
 
         {/* Timestamp */}
         <time
-          className="text-xs text-muted-foreground mt-2 block"
+          className="text-base text-muted-foreground mt-2 block"
           dateTime={message.timestamp.toISOString()}
         >
           {message.timestamp.toLocaleTimeString([], {
@@ -93,7 +93,7 @@ function MessageBubble({ message }: MessageBubbleProps) {
         {message.isStreaming && (
           <div className="flex items-center gap-1 mt-2">
             <div className="w-1 h-1 bg-lavender rounded-full animate-pulse" />
-            <span className="text-xs text-lavender">Receiving...</span>
+            <span className="text-base text-lavender">Receiving...</span>
           </div>
         )}
       </Card>

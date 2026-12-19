@@ -74,8 +74,8 @@ export function ChatInput({
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
           disabled={isLoading}
-          rows={2}
-          className={`w-full px-4 py-3 border rounded-lg resize-none bg-transparent text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 transition-colors ${
+          rows={4}
+          className={`w-full px-4 py-3 text-xl border rounded-lg resize-none bg-transparent text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 transition-colors ${
             isOverLimit
               ? "border-destructive focus:ring-destructive"
               : "border-input dark:border-white/25 focus:ring-lavender"
@@ -91,7 +91,7 @@ export function ChatInput({
         {isNearLimit && (
           <div
             id="char-count"
-            className={`absolute bottom-2 right-2 text-xs ${
+            className={`absolute bottom-2 right-2 text-base ${
               isOverLimit
                 ? "text-destructive font-semibold"
                 : "text-muted-foreground"
@@ -107,7 +107,7 @@ export function ChatInput({
       {error && (
         <div
           id="input-error"
-          className="text-sm text-destructive"
+          className="text-lg text-destructive"
           role="alert"
           aria-live="assertive"
         >
@@ -117,13 +117,13 @@ export function ChatInput({
 
       {/* Submit button and hint */}
       <div className="flex items-center justify-end sm:justify-between">
-        <p className="hidden text-xs text-muted-foreground sm:block">
+        <p className="hidden text-base text-muted-foreground sm:block">
           Press{" "}
-          <kbd className="px-1.5 py-0.5 bg-muted border border-border dark:border-white/25 rounded text-xs">
+          <kbd className="px-1.5 py-0.5 bg-muted border border-border dark:border-white/25 rounded text-base">
             Enter
           </kbd>{" "}
           to send,{" "}
-          <kbd className="px-1.5 py-0.5 bg-muted border border-border dark:border-white/25 rounded text-xs">
+          <kbd className="px-1.5 py-0.5 bg-muted border border-border dark:border-white/25 rounded text-base">
             Shift+Enter
           </kbd>{" "}
           for new line
@@ -131,6 +131,8 @@ export function ChatInput({
 
         <Button
           type="submit"
+          size="lg"
+          className="h-12 px-6 text-lg"
           disabled={isLoading || !message.trim() || isOverLimit}
           aria-label={isLoading ? "Sending message..." : "Send message"}
         >
