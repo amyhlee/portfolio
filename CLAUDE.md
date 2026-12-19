@@ -53,7 +53,7 @@ Done in Phases 1 and 2:
 - `FloatingChatWidget` hidden on `/`. The Chat tab is removed.
 - Color tokens `ink`, `panel`, `dot` added in `globals.css`.
 
-Not done (see PLAN.md): repo settings and issue #1 (manual), resume PDF in `public/` (awaiting Amy), the scroll transition and single-page layout, server-component refactor, case-study routes, OG image.
+Not done (see PLAN.md): repo settings and issue #1 (manual), the scroll transition and single-page layout, server-component refactor, case-study routes, OG image.
 
 ## Design direction for the redesign
 

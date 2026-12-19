@@ -18,7 +18,7 @@ Status: items 1 to 3 done. Item 4 must be done manually in GitHub settings, beca
 
 ## Phase 1: hero with dot field
 
-Status: done, except the resume PDF, which is awaiting Amy's approval to publish.
+Status: done. The resume PDF in `public/` has the phone number removed.
 
 1. Build a client component for the dot field: canvas behind the hero, particle count scaled to viewport area and device pixel ratio capped at 2, pointer repulsion and swirl with distance falloff, spring back to home position with damping, requestAnimationFrame loop, pause on hidden tab and when the hero is off-screen, static render when `prefers-reduced-motion` is set.
    - Done when: smooth 60fps on a mid-range laptop, no layout shift, no console errors, reduced-motion shows static dots.
