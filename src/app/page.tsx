@@ -1,6 +1,5 @@
 "use client";
 
-import { ChatBot } from "@/components/ChatBot";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import { AboutTab } from "@/components/TabContent/AboutTab";
@@ -16,7 +15,10 @@ export default function Home() {
       <Hero />
 
       {/* Main Content with Tabs */}
-      <section className="container mx-auto px-4 py-16 max-w-7xl">
+      <section
+        id="work"
+        className="container mx-auto px-4 py-16 max-w-7xl scroll-mt-20"
+      >
         <Tabs defaultValue="about" className="w-full">
           {/* Tab Navigation */}
           <div className="flex justify-center mb-12">
@@ -44,12 +46,6 @@ export default function Home() {
                 className="text-lg font-medium font-body px-6 py-3 data-[state=active]:text-light-lavender"
               >
                 Contact
-              </TabsTrigger>
-              <TabsTrigger
-                value="chat"
-                className="text-lg font-medium font-body px-6 py-3 data-[state=active]:text-light-lavender"
-              >
-                Chat
               </TabsTrigger>
             </TabsList>
           </div>
@@ -81,15 +77,6 @@ export default function Home() {
             className="animate-in fade-in-50 duration-500"
           >
             <ContactTab />
-          </TabsContent>
-
-          <TabsContent
-            value="chat"
-            className="animate-in fade-in-50 duration-500"
-          >
-            <div className="flex justify-center">
-              <ChatBot />
-            </div>
           </TabsContent>
         </Tabs>
       </section>

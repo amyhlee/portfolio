@@ -202,8 +202,8 @@ describe("Tab Navigation Integration Tests", () => {
     it("should wrap to first tab when pressing Arrow Right on last tab", async () => {
       const user = userEvent.setup();
 
-      const chatTab = screen.getByRole("tab", { name: /chat/i });
-      chatTab.focus();
+      const contactTab = screen.getByRole("tab", { name: /contact/i });
+      contactTab.focus();
 
       await user.keyboard("{ArrowRight}");
       const aboutTab = screen.getByRole("tab", { name: /about/i });
@@ -221,10 +221,10 @@ describe("Tab Navigation Integration Tests", () => {
       aboutTab.focus();
 
       await user.keyboard("{ArrowLeft}");
-      const chatTab = screen.getByRole("tab", { name: /chat/i });
+      const contactTab = screen.getByRole("tab", { name: /contact/i });
 
       await waitFor(() => {
-        expect(chatTab).toHaveFocus();
+        expect(contactTab).toHaveFocus();
       });
     });
   });
@@ -235,7 +235,7 @@ describe("Tab Navigation Integration Tests", () => {
       expect(tablist).toBeInTheDocument();
 
       const tabs = screen.getAllByRole("tab");
-      expect(tabs).toHaveLength(5);
+      expect(tabs).toHaveLength(4);
 
       tabs.forEach((tab) => {
         expect(tab).toHaveAttribute("role", "tab");

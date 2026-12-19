@@ -46,7 +46,14 @@ Done in Phase 0:
 - Test suite, `tsc --noEmit`, and `biome check` all pass. Brittle Tailwind-class assertions and the obsolete spotlight and responsive hero tests were removed. Tests assert content and behavior.
 - README rewritten.
 
-Not done (see PLAN.md): repo settings and issue #1 (manual), the visual redesign, server-component refactor, case-study routes, resume download, OG image.
+Done in Phases 1 and 2:
+- `DotField` canvas hero: pointer repel and swirl with spring back, capped count, lower mobile density, DPR capped at 2, pauses off-screen and on hidden tab, static under reduced motion.
+- New hero copy from `heroData` in `portfolio-data.ts`, with View work, Download resume, and email links.
+- `HeroChat`: black rounded panel with the existing `ChatBot` and suggested-question chips. Chat components use theme tokens, and the panel applies the `dark` token set.
+- `FloatingChatWidget` hidden on `/`. The Chat tab is removed.
+- Color tokens `ink`, `panel`, `dot` added in `globals.css`.
+
+Not done (see PLAN.md): repo settings and issue #1 (manual), resume PDF in `public/` (awaiting Amy), the scroll transition and single-page layout, server-component refactor, case-study routes, OG image.
 
 ## Design direction for the redesign
 

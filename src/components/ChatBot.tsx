@@ -4,17 +4,13 @@ import { Download, Mail } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ChatInput } from "@/components/ChatInput";
 import { MessageList } from "@/components/MessageList";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getRandomSuggestedQuestions } from "@/lib/suggested-questions";
+import { cn } from "@/lib/utils";
 import type { ChatResponse, ChatState, Message } from "@/types/chat";
 
 interface ChatBotProps {
-  /**
-   * Compact mode removes the Card wrapper for use in modals/overlays
-   */
-  compact?: boolean;
+  className?: string;
 }
 
 /**
@@ -23,7 +19,7 @@ interface ChatBotProps {
  * This component provides an interactive Q&A interface powered by AI, with strict
  * guardrails to only answer questions based on Amy's documented experience.
  */
-export function ChatBot({ compact = false }: ChatBotProps) {
+export function ChatBot({ className }: ChatBotProps) {
   const [state, setState] = useState<ChatState>({
     messages: [],
     isLoading: false,
@@ -176,8 +172,8 @@ export function ChatBot({ compact = false }: ChatBotProps) {
     }
   };
 
-  const content = (
-    <div className="space-y-4 h-full flex flex-col">
+  return (
+    <div className={cn("flex flex-col gap-4 text-foreground", className)}>
       {/* Message List */}
       <MessageList messages={state.messages} isLoading={state.isLoading} />
 
@@ -215,7 +211,7 @@ export function ChatBot({ compact = false }: ChatBotProps) {
       {/* Error Display */}
       {state.error && (
         <div
-          className="p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm"
+          className="p-3 bg-destructive/10 border border-destructive/40 rounded-lg text-destructive text-sm"
           role="alert"
           aria-live="assertive"
         >
@@ -226,47 +222,21 @@ export function ChatBot({ compact = false }: ChatBotProps) {
       {/* Suggested Questions */}
       {state.suggestedQuestions.length > 0 && state.messages.length === 0 && (
         <div className="space-y-2">
-          <p className="text-sm font-medium text-gray-700">
-            Suggested questions:
-          </p>
+          <p className="text-sm text-muted-foreground">Try asking</p>
           <div className="flex flex-wrap gap-2">
             {state.suggestedQuestions.map((question) => (
               <button
                 type="button"
                 key={question.id}
                 onClick={() => handleSendMessage(question.text)}
-                className="group flex items-center gap-2 px-3 py-2 text-xs bg-white border border-gray-200 rounded-lg hover:border-lavender hover:bg-lavender/5 transition-colors text-left"
+                className="rounded-full border border-border px-3 py-1.5 text-left text-sm text-foreground/90 transition-colors hover:border-lavender hover:bg-lavender/10"
               >
-                <Badge variant="outline" className="text-xs capitalize">
-                  {question.category}
-                </Badge>
-                <span className="group-hover:text-lavender">
-                  {question.text}
-                </span>
+                {question.text}
               </button>
             ))}
           </div>
         </div>
       )}
     </div>
-  );
-
-  // Compact mode: no Card wrapper
-  if (compact) {
-    return <div className="p-4 h-full">{content}</div>;
-  }
-
-  // Full mode: with Card wrapper
-  return (
-    <Card className="w-full max-w-2xl mx-auto" data-slot="chatbot">
-      <CardHeader>
-        <CardTitle>Ask About My Experience</CardTitle>
-        <p className="text-sm text-gray-600">
-          I'm an AI assistant that can answer questions about Amy's professional
-          background, skills, and experience.
-        </p>
-      </CardHeader>
-      <CardContent>{content}</CardContent>
-    </Card>
   );
 }

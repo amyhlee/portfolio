@@ -56,6 +56,15 @@ export interface Contact {
   socialLinks: SocialLink[];
 }
 
+export interface HeroContent {
+  name: string;
+  headline: string;
+  summary: string;
+  location: string;
+  email: string;
+  resumeUrl: string;
+}
+
 export interface PortfolioData {
   about: About;
   projects: Project[];

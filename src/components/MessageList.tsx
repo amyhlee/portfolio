@@ -18,18 +18,10 @@ export function MessageList({ messages, isLoading = false }: MessageListProps) {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
-  if (messages.length === 0) {
-    return (
-      <div className="h-[300px] flex items-center justify-center border rounded-lg p-4 bg-gray-50">
-        <p className="text-gray-500 text-center">
-          Ask me anything about Amy's experience, skills, or projects!
-        </p>
-      </div>
-    );
-  }
+  if (messages.length === 0) return null;
 
   return (
-    <div className="h-[300px] overflow-y-auto border rounded-lg p-4 bg-gray-50 space-y-4">
+    <div className="h-[300px] overflow-y-auto rounded-lg border border-border bg-muted/40 p-4 space-y-4">
       {messages.map((message) => (
         <MessageBubble key={message.id} message={message} />
       ))}
@@ -39,14 +31,14 @@ export function MessageList({ messages, isLoading = false }: MessageListProps) {
           <div className="flex-shrink-0 w-8 h-8 rounded-full bg-lavender flex items-center justify-center text-white text-sm font-medium">
             AI
           </div>
-          <Card className="flex-1 p-3 bg-white">
+          <Card className="flex-1 p-3 bg-card">
             <div className="flex items-center gap-2">
               <div className="flex gap-1">
-                <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce [animation-delay:-0.3s]" />
-                <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce [animation-delay:-0.15s]" />
-                <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" />
+                <span className="w-2 h-2 bg-muted-foreground rounded-full animate-bounce [animation-delay:-0.3s]" />
+                <span className="w-2 h-2 bg-muted-foreground rounded-full animate-bounce [animation-delay:-0.15s]" />
+                <span className="w-2 h-2 bg-muted-foreground rounded-full animate-bounce" />
               </div>
-              <span className="text-sm text-gray-500">Thinking...</span>
+              <span className="text-sm text-muted-foreground">Thinking...</span>
             </div>
           </Card>
         </div>
@@ -81,14 +73,14 @@ function MessageBubble({ message }: MessageBubbleProps) {
 
       {/* Message Content */}
       <Card
-        className={`flex-1 p-3 ${isUser ? "bg-sage-green/10" : "bg-white"}`}
+        className={`flex-1 p-3 ${isUser ? "bg-sage-green/10" : "bg-card"}`}
         data-slot="message"
       >
         <p className="text-sm whitespace-pre-wrap">{message.content}</p>
 
         {/* Timestamp */}
         <time
-          className="text-xs text-gray-500 mt-2 block"
+          className="text-xs text-muted-foreground mt-2 block"
           dateTime={message.timestamp.toISOString()}
         >
           {message.timestamp.toLocaleTimeString([], {

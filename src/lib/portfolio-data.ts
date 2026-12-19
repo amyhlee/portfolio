@@ -1,6 +1,7 @@
 import type {
   About,
   Contact,
+  HeroContent,
   PortfolioData,
   Project,
   Skills,
@@ -138,6 +139,16 @@ export const contactData: Contact = {
       url: "mailto:lee.asl@gmail.com",
     },
   ],
+};
+
+export const heroData: HeroContent = {
+  name: resumeKnowledge.personalInfo.name,
+  headline: "Senior full-stack and frontend engineer",
+  summary:
+    "I lead frontend architecture and ship 0 to 1 products end to end, with experience across media, health tech, and fintech.",
+  location: contactData.location,
+  email: contactData.email,
+  resumeUrl: "/AmyLee_Resume.pdf",
 };
 
 export const portfolioData: PortfolioData = {

@@ -1,6 +1,7 @@
 "use client";
 
 import { Bot, X } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ChatBot } from "./ChatBot";
 import { Button } from "./ui/button";
@@ -12,6 +13,7 @@ import { Button } from "./ui/button";
  * the chatbot in an overlay/modal when clicked.
  */
 export function FloatingChatWidget() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [showPrompt, setShowPrompt] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
@@ -49,6 +51,8 @@ export function FloatingChatWidget() {
       window.removeEventListener("scroll", handleScroll);
     };
   }, [hasInteracted, isOpen]);
+
+  if (pathname === "/") return null;
 
   const handleOpenChat = () => {
     setIsOpen(true);
@@ -134,7 +138,7 @@ export function FloatingChatWidget() {
 
               {/* Chat Content */}
               <div className="flex-1 overflow-hidden">
-                <ChatBot compact />
+                <ChatBot className="h-full p-4" />
               </div>
             </div>
           </div>

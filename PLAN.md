@@ -18,6 +18,8 @@ Status: items 1 to 3 done. Item 4 must be done manually in GitHub settings, beca
 
 ## Phase 1: hero with dot field
 
+Status: done, except the resume PDF, which is awaiting Amy's approval to publish.
+
 1. Build a client component for the dot field: canvas behind the hero, particle count scaled to viewport area and device pixel ratio capped at 2, pointer repulsion and swirl with distance falloff, spring back to home position with damping, requestAnimationFrame loop, pause on hidden tab and when the hero is off-screen, static render when `prefers-reduced-motion` is set.
    - Done when: smooth 60fps on a mid-range laptop, no layout shift, no console errors, reduced-motion shows static dots.
 2. Replace the spotlight effect in `Hero.tsx` and drop the mouse listener.
@@ -25,6 +27,8 @@ Status: items 1 to 3 done. Item 4 must be done manually in GitHub settings, beca
    - Update `Hero.test.tsx`, which asserts the "Engineer" heading and the spotlight behavior.
 
 ## Phase 2: chat panel in the hero
+
+Status: done. The optional scripted exchange was skipped. Confirm the spend cap on the API key.
 
 1. Solid black rounded panel below the hero text, no dots, containing the existing `ChatBot` with streaming, loading and error states.
 2. Empty state with suggested-question chips from `src/lib/suggested-questions.ts`. Optional: a short scripted exchange that plays once and stops when the user focuses the input.

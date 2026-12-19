@@ -1,60 +1,65 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { render, screen, within } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { heroData } from "@/lib/portfolio-data";
+import { suggestedQuestions } from "@/lib/suggested-questions";
 import Hero from "../Hero";
 
 vi.mock("../Navigation", () => ({
   default: () => <nav data-testid="navigation">Navigation</nav>,
 }));
 
-const getSpotlight = (container: HTMLElement) =>
-  container.querySelector<HTMLElement>(".spotlight");
-
 describe("Hero", () => {
-  afterEach(() => {
-    vi.restoreAllMocks();
-  });
-
   it("renders the navigation", () => {
     render(<Hero />);
     expect(screen.getByTestId("navigation")).toBeInTheDocument();
   });
 
-  it("renders a single level-one heading", () => {
+  it("renders the headline as the only level-one heading", () => {
     render(<Hero />);
-    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      /Engineer/,
+    const headings = screen.getAllByRole("heading", { level: 1 });
+    expect(headings).toHaveLength(1);
+    expect(headings[0]).toHaveTextContent(heroData.headline);
+  });
+
+  it("renders the name and summary", () => {
+    render(<Hero />);
+    expect(screen.getByText(new RegExp(heroData.name))).toBeInTheDocument();
+    expect(screen.getByText(heroData.summary)).toBeInTheDocument();
+  });
+
+  it("links to the work section, resume, and email", () => {
+    render(<Hero />);
+    expect(screen.getByRole("link", { name: /view work/i })).toHaveAttribute(
+      "href",
+      "#work",
+    );
+    expect(
+      screen.getByRole("link", { name: /download resume/i }),
+    ).toHaveAttribute("href", heroData.resumeUrl);
+    expect(screen.getByRole("link", { name: heroData.email })).toHaveAttribute(
+      "href",
+      `mailto:${heroData.email}`,
     );
   });
 
-  it("renders the subtitle", () => {
+  it("renders a decorative dot field hidden from assistive technology", () => {
+    const { container } = render(<Hero />);
+    expect(
+      container.querySelector('[aria-hidden="true"] > canvas'),
+    ).toBeInTheDocument();
+  });
+
+  it("renders the chat panel with an input and suggested questions", () => {
     render(<Hero />);
-    expect(screen.getByText(/intuitive user experiences/i)).toBeInTheDocument();
-  });
+    const panel = screen.getByRole("region", { name: /interview me/i });
+    const questionTexts = suggestedQuestions.map((q) => q.text);
+    const chips = within(panel)
+      .getAllByRole("button")
+      .filter((button) => questionTexts.includes(button.textContent ?? ""));
 
-  it("keeps the spotlight out of pointer interactions", () => {
-    const { container } = render(<Hero />);
-    expect(getSpotlight(container)).toHaveClass("pointer-events-none");
-  });
-
-  it("moves the spotlight with the pointer", () => {
-    const { container } = render(<Hero />);
-    vi.spyOn(window, "innerWidth", "get").mockReturnValue(1000);
-    vi.spyOn(window, "innerHeight", "get").mockReturnValue(500);
-
-    fireEvent.mouseMove(document, { clientX: 250, clientY: 100 });
-
-    const spotlight = getSpotlight(container);
-    expect(spotlight?.style.getPropertyValue("--x")).toBe("25%");
-    expect(spotlight?.style.getPropertyValue("--y")).toBe("20%");
-  });
-
-  it("removes the pointer listener on unmount", () => {
-    const removeSpy = vi.spyOn(document, "removeEventListener");
-    const { unmount } = render(<Hero />);
-
-    unmount();
-
-    expect(removeSpy).toHaveBeenCalledWith("mousemove", expect.any(Function));
+    expect(
+      within(panel).getByRole("textbox", { name: /chat message input/i }),
+    ).toBeInTheDocument();
+    expect(chips).toHaveLength(4);
   });
 });

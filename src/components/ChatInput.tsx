@@ -75,10 +75,10 @@ export function ChatInput({
           placeholder={placeholder}
           disabled={isLoading}
           rows={2}
-          className={`w-full px-4 py-3 border rounded-lg resize-none focus:outline-none focus:ring-2 transition-colors ${
+          className={`w-full px-4 py-3 border rounded-lg resize-none bg-transparent text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 transition-colors ${
             isOverLimit
-              ? "border-red-500 focus:ring-red-500"
-              : "border-gray-300 focus:ring-lavender"
+              ? "border-destructive focus:ring-destructive"
+              : "border-input focus:ring-lavender"
           } ${isLoading ? "opacity-50 cursor-not-allowed" : ""}`}
           aria-label="Chat message input"
           aria-invalid={!!error || isOverLimit}
@@ -92,7 +92,9 @@ export function ChatInput({
           <div
             id="char-count"
             className={`absolute bottom-2 right-2 text-xs ${
-              isOverLimit ? "text-red-600 font-semibold" : "text-gray-500"
+              isOverLimit
+                ? "text-destructive font-semibold"
+                : "text-muted-foreground"
             }`}
             aria-live="polite"
           >
@@ -105,7 +107,7 @@ export function ChatInput({
       {error && (
         <div
           id="input-error"
-          className="text-sm text-red-600"
+          className="text-sm text-destructive"
           role="alert"
           aria-live="assertive"
         >
@@ -114,14 +116,14 @@ export function ChatInput({
       )}
 
       {/* Submit button and hint */}
-      <div className="flex items-center justify-between">
-        <p className="text-xs text-gray-500">
+      <div className="flex items-center justify-end sm:justify-between">
+        <p className="hidden text-xs text-muted-foreground sm:block">
           Press{" "}
-          <kbd className="px-1.5 py-0.5 bg-gray-100 border rounded text-xs">
+          <kbd className="px-1.5 py-0.5 bg-muted border border-border rounded text-xs">
             Enter
           </kbd>{" "}
           to send,{" "}
-          <kbd className="px-1.5 py-0.5 bg-gray-100 border rounded text-xs">
+          <kbd className="px-1.5 py-0.5 bg-muted border border-border rounded text-xs">
             Shift+Enter
           </kbd>{" "}
           for new line

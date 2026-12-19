@@ -1,88 +1,68 @@
-"use client";
-
-import { useEffect } from "react";
-import Navigation from "./Navigation";
+import { ArrowDown, Download, Mail } from "lucide-react";
+import { DotField } from "@/components/DotField";
+import { HeroChat } from "@/components/HeroChat";
+import Navigation from "@/components/Navigation";
+import { Button } from "@/components/ui/button";
+import { heroData } from "@/lib/portfolio-data";
 
 export default function Hero() {
-  useEffect(() => {
-    // Global spotlight effect that follows the mouse across the entire page
-    const handleMouseMove = (e: MouseEvent) => {
-      const spotlight = document.querySelector(".spotlight") as HTMLElement;
-      if (spotlight) {
-        const x = (e.clientX / window.innerWidth) * 100;
-        const y = (e.clientY / window.innerHeight) * 100;
-        spotlight.style.setProperty("--x", `${x}%`);
-        spotlight.style.setProperty("--y", `${y}%`);
-      }
-    };
-
-    document.addEventListener("mousemove", handleMouseMove);
-
-    return () => {
-      document.removeEventListener("mousemove", handleMouseMove);
-    };
-  }, []);
-
   return (
     <>
-      {/* Global Spotlight Effect - Fixed position, covers entire viewport */}
-      <div
-        className="spotlight fixed inset-0 pointer-events-none z-[1] opacity-80 transition-opacity duration-300"
-        style={{
-          background:
-            "radial-gradient(circle 800px at var(--x, 50%) var(--y, 50%), rgba(180, 170, 200, 0.4), rgba(155, 143, 168, 0.2) 40%, transparent 70%)",
-        }}
-      />
-
       <Navigation />
-      <section className="relative min-h-screen flex flex-col justify-center items-start overflow-hidden px-8 sm:px-12 md:px-16 lg:px-28 py-32">
-        {/* Content */}
-        <div className="relative z-10 w-full max-w-full">
-          {/* Intro text */}
-          <p
-            className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light mb-0"
-            style={{
-              animation: "fadeIn 1s ease 0.2s forwards",
-              opacity: 0,
-            }}
-          >
-            I'm an
-          </p>
+      <header className="relative isolate overflow-hidden bg-ink text-white">
+        <DotField className="absolute inset-0 -z-10 h-full w-full" />
 
-          {/* Main title with offset "Designer" */}
-          <h1
-            className="font-heading font-light text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[12rem] leading-[0.85] mb-8 tracking-tight"
-            style={{
-              animation: "fadeIn 1s ease 0.4s forwards",
-              opacity: 0,
-              letterSpacing: "-0.02em",
-            }}
-          >
-            Engineer &<br />
-            <span
-              className="inline-block"
-              style={{
-                marginLeft: "clamp(10rem, 35vw, 40rem)",
-                marginTop: "-0.5rem",
-              }}
-            >
-              Designer
-            </span>
+        <div className="mx-auto max-w-4xl px-6 pt-32 pb-12 text-center sm:pt-36">
+          <p className="text-xs font-medium uppercase tracking-[0.25em] text-light-lavender">
+            {heroData.name} · {heroData.location}
+          </p>
+          <h1 className="mt-6 font-heading text-5xl font-light leading-[1.05] tracking-tight sm:text-6xl md:text-7xl">
+            {heroData.headline}
           </h1>
-
-          {/* Subtitle - right aligned */}
-          <p
-            className="font-heading text-xl sm:text-2xl md:text-3xl lg:text-4xl font-light opacity-90 w-full text-right"
-            style={{
-              animation: "fadeIn 1s ease 0.6s forwards",
-              opacity: 0,
-            }}
-          >
-            specializing in intuitive user experiences enhanced with seamless AI
-            integration
+          <p className="mx-auto mt-5 max-w-2xl text-lg text-white/80">
+            {heroData.summary}
           </p>
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <Button
+              asChild
+              size="lg"
+              className="bg-light-lavender text-ink hover:bg-lavender"
+            >
+              <a href="#work">
+                <ArrowDown aria-hidden="true" />
+                View work
+              </a>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white"
+            >
+              <a href={heroData.resumeUrl} download>
+                <Download aria-hidden="true" />
+                Download resume
+              </a>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="ghost"
+              className="text-white hover:bg-white/10 hover:text-white"
+            >
+              <a href={`mailto:${heroData.email}`}>
+                <Mail aria-hidden="true" />
+                {heroData.email}
+              </a>
+            </Button>
+          </div>
         </div>
-      </section>
+
+        <div className="mx-auto max-w-3xl px-4 pb-24 sm:px-6">
+          <HeroChat />
+        </div>
+      </header>
     </>
   );
 }

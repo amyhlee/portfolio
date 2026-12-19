@@ -11,19 +11,15 @@ export default function Navigation() {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-black/20 backdrop-blur-md border-b border-white/20">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-ink/70 backdrop-blur-md border-b border-white/10">
       <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-        <div
-          className="text-2xl font-heading font-semibold"
-          style={{ color: "#d4c5e0" }}
-        >
+        <div className="text-2xl font-heading font-semibold text-light-lavender">
           Amy Lee
         </div>
         <Button
           onClick={scrollToContact}
           variant="outline"
-          className="bg-white/20 border-white/30 hover:bg-white/30 backdrop-blur-sm transition-all duration-300 font-body"
-          style={{ color: "#d4c5e0" }}
+          className="bg-white/10 border-white/30 text-light-lavender hover:bg-white/20 hover:text-light-lavender backdrop-blur-sm transition-all duration-300 font-body"
         >
           Contact
         </Button>
