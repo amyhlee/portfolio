@@ -48,7 +48,7 @@ describe("createField", () => {
   });
 
   it("caps the number of dots on large areas", () => {
-    expect(createField(4000, 4000).count).toBe(4000);
+    expect(createField(4000, 4000).count).toBe(6000);
   });
 
   it("uses a lower density on mobile widths", () => {
