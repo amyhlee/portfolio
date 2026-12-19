@@ -20,7 +20,10 @@ export default function Hero() {
         />
 
         <div className="mx-auto max-w-4xl px-6 pt-32 pb-12 text-center sm:pt-36">
-          <h1 className="text-balance font-heading text-5xl font-medium leading-[1.05] tracking-tight sm:text-6xl md:text-7xl">
+          <p className="font-mono text-base font-semibold uppercase tracking-[0.2em] text-white">
+            {heroData.label}
+          </p>
+          <h1 className="mt-6 text-balance font-heading text-5xl font-medium leading-[1.05] tracking-tight sm:text-6xl md:text-7xl">
             {heroData.headline.split(" ").map((word) => (
               <Fragment key={word}>
                 <span className="whitespace-nowrap">{word}</span>{" "}

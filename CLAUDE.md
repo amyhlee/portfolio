@@ -58,7 +58,7 @@ Done in Phase 3:
 - Sections have straight edges. A second `DotField` with the `dot-dark` token carries the dots into the white section.
 - Sections mark themselves with `data-theme`. `ThemeObserver` watches which one crosses the viewport midline and sets `data-theme` and the `dark` class on `<html>`, so background and text tokens fade together (700ms, instant under reduced motion). Server render defaults to dark so the page is readable without JS.
 - Experience comes from `experienceData`, which is `resumeKnowledge.workExperience`.
-- `page.tsx` is a server component. The nav shows "Amy Lee · New York, NY"; the hero has no label above the headline.
+- `page.tsx` is a server component. The hero label above the headline reads "Based in NYC" (`heroData.label`).
 
 Done in Phase 4:
 - Work section: employers row from `employers`, then a card grid linking to `/work/[slug]`. Each project has a one-line `summary`.

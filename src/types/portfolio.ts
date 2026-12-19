@@ -66,6 +66,7 @@ export interface SiteContent {
 }
 
 export interface HeroContent {
+  label: string;
   headline: string;
   summary: string;
   email: string;

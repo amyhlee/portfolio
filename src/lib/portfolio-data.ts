@@ -165,6 +165,7 @@ export const contactData: Contact = {
 };
 
 export const heroData: HeroContent = {
+  label: "Based in NYC",
   headline: "Senior Full-stack / Front-end Engineer",
   summary:
     "Full-stack engineer with a frontend focus. I take products from 0 to 1, from APIs to user-intuitive interfaces, across media, health tech, and fintech.",

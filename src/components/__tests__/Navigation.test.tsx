@@ -1,14 +1,12 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { contactData, siteData } from "@/lib/portfolio-data";
+import { siteData } from "@/lib/portfolio-data";
 import Navigation from "../Navigation";
 
 describe("Navigation", () => {
-  it("shows the name and location as a link home", () => {
+  it("shows the name as a link home", () => {
     render(<Navigation />);
-    const home = screen.getByRole("link", {
-      name: `${siteData.name} · ${contactData.location}`,
-    });
+    const home = screen.getByRole("link", { name: siteData.name });
     expect(home).toHaveAttribute("href", "/");
   });
 
