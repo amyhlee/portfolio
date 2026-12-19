@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Amy Lee — Portfolio
 
-## Getting Started
+Personal site for Amy Lee, a senior full-stack and frontend engineer in New York. It presents selected work and includes an AI assistant that answers questions about her experience, grounded only in her documented background.
 
-First, run the development server:
+Live: [amylee.vercel.app](https://amylee.vercel.app)
+
+## Stack
+
+- Next.js 16 (App Router), React 19 with the React Compiler, TypeScript
+- Tailwind CSS 4, shadcn/ui (Radix)
+- Anthropic SDK for the chat assistant (Anthropic or OpenRouter keys)
+- Resend for emailed chat transcripts
+- Vitest and Testing Library, Biome for linting and formatting
+- Bun for package management, deployed on Vercel
+
+## Architecture
+
+### Single source of truth
+
+`src/lib/resume-knowledge.ts` holds roles, projects, skills, and education. Everything else reads from it:
+
+- `src/lib/portfolio-data.ts` derives site content (skills) and holds site-specific copy.
+- `src/lib/prompts.ts` builds the chat system prompt from the same data, with no hardcoded facts.
+
+The site and the assistant cannot drift apart, because they render the same records.
+
+### Chat flow
+
+`POST /api/chat` (`src/app/api/chat/route.ts`):
+
+1. Rate limit by client identifier (`src/lib/rate-limiter.ts`), returning `429` when exceeded.
+2. Validate the request body.
+3. Pre-filter the question for off-topic or unsafe input (`preFilterQuestion` in `src/lib/guardrails.ts`).
+4. Call the model with the generated system prompt.
+5. Post-filter the response before returning it (`postFilterResponse`).
+
+`POST /api/email-transcript` sends the conversation to a visitor's email through Resend.
+
+### Guardrails
+
+The system prompt limits answers to documented professional experience, refuses personal and general questions, forbids inventing metrics, dates, or technologies, and enforces an NDA rule for confidential roles. The pre- and post-filters add a second layer outside the model.
+
+### Rate limiting
+
+An in-memory, fixed-window limiter keyed by client. Defaults are 10 requests per 60 seconds, configurable through environment variables. It resets on cold starts, so pair it with a spend cap on the API key.
+
+## Running locally
+
+Requires Node 20+ and [Bun](https://bun.sh).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+cp .env.local.example .env.local
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Set `OPENROUTER_API_KEY` (an Anthropic key also works) and `RESEND_API_KEY` in `.env.local`, then start the dev server:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+bun run dev
+```
 
-## Learn More
+Open http://localhost:3000.
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Command | Purpose |
+| --- | --- |
+| `bun run dev` | Start the dev server |
+| `bun run build` | Production build |
+| `bun run start` | Serve the production build |
+| `bun run lint` | Biome lint and format check |
+| `bun run format` | Apply Biome formatting |
+| `bun run test` | Run Vitest in watch mode |
+| `bun run test:coverage` | Run tests with coverage |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Testing
 
-## Deploy on Vercel
+```bash
+bun run test --run
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+bunx tsc --noEmit
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Component tests live next to their components in `__tests__` folders and assert rendered content and behavior rather than styling classes.

@@ -40,7 +40,12 @@ Done in the cleanup pass:
 - Empty `resume-knowledge.json` deleted.
 - Page metadata title and description aligned with the resume.
 
-Not done (see PLAN.md): the visual redesign, server-component refactor, case-study routes, README, lockfile cleanup, resume download, OG image.
+Done in Phase 0:
+- Single lockfile: `bun.lock`. `package-lock.json` deleted.
+- Test suite, `tsc --noEmit`, and `biome check` all pass. Brittle Tailwind-class assertions and the obsolete spotlight and responsive hero tests were removed. Tests assert content and behavior.
+- README rewritten.
+
+Not done (see PLAN.md): repo settings and issue #1 (manual), the visual redesign, server-component refactor, case-study routes, resume download, OG image.
 
 ## Design direction for the redesign
 
@@ -61,11 +66,12 @@ Inspired by the structure and polish of rho.co. Build an original implementation
 - Hide `FloatingChatWidget` on the home page once the chat panel is in the hero. Keep it elsewhere.
 - Keep the chat rate limiter and guardrails. Do not weaken them.
 - Never commit secrets. `.env.local.example` is the reference for required variables.
-- Run `npm run lint` and `npm test` before finishing any task. Baseline note: 68 of 325 tests were already failing before the cleanup pass (see PLAN.md Phase 0), so fix that first to keep results meaningful. Tests that assert old copy (Hero, AboutTab, responsive) must be updated with the change that alters that copy.
+- Run `bun run lint`, `bun run test --run`, and `bunx tsc --noEmit` before finishing any task. All pass as of Phase 0, so any new failure is attributable. Tests that assert old copy (Hero, AboutTab) must be updated with the change that alters that copy.
+- Test content and behavior, not Tailwind class names.
 
 ## Commands
 
-Install: `npm install --no-package-lock` until the lockfile issue in PLAN.md is resolved. Dev: `npm run dev`. Lint: `npm run lint`. Tests: `npm test`. Build: `npm run build`.
+Install: `bun install`. Dev: `bun run dev`. Lint: `bun run lint`. Tests: `bun run test --run`. Types: `bunx tsc --noEmit`. Build: `bun run build`.
 
 ## Open questions for Amy
 

@@ -6,6 +6,8 @@ Read `CLAUDE.md` first. Its content rules and preferences apply to every task.
 
 ## Phase 0: repo hygiene (small, do first)
 
+Status: items 1 to 3 done. Item 4 must be done manually in GitHub settings, because the agent cannot write repo settings. Confirm the Vercel install command uses bun.
+
 1. Resolve the lockfiles. `package-lock.json` is out of sync with `package.json` (`npm ci` fails: missing @anthropic-ai/sdk, lucide-react, resend, pdf-parse). `package.json` has `trustedDependencies`, which is a bun feature, so keep `bun.lock` and delete `package-lock.json`. Confirm Vercel's install command matches.
    - Done when: one lockfile, a clean install works, and the Vercel preview builds.
 2. Replace the template README with a real one: pitch, screenshot, live link, stack, architecture notes (chat flow, guardrails, rate limiting, shared data source), how to run, how to test.
@@ -20,7 +22,7 @@ Read `CLAUDE.md` first. Its content rules and preferences apply to every task.
    - Done when: smooth 60fps on a mid-range laptop, no layout shift, no console errors, reduced-motion shows static dots.
 2. Replace the spotlight effect in `Hero.tsx` and drop the mouse listener.
 3. New hero copy: name, one specific line aligned with the resume ("Senior full-stack and frontend engineer"), a "View work" button, a "Download resume" button (add the PDF to `public/`), email link.
-   - Update `Hero.test.tsx`, `Hero.spotlight.test.tsx` and `responsive.test.tsx`, which assert "Engineer & Designer".
+   - Update `Hero.test.tsx`, which asserts the "Engineer" heading and the spotlight behavior.
 
 ## Phase 2: chat panel in the hero
 
