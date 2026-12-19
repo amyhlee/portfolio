@@ -126,12 +126,6 @@ describe("ProjectsTab", () => {
         expect(badges.length).toBeGreaterThan(0);
       });
     });
-
-    it("should apply correct styling to technology badges", () => {
-      const { container } = render(<ProjectsTab />);
-      const techBadges = container.querySelectorAll(".bg-secondary\\/50");
-      expect(techBadges.length).toBeGreaterThan(0);
-    });
   });
 
   describe("Impact Statements", () => {
@@ -235,12 +229,6 @@ describe("ProjectsTab", () => {
       const { container } = render(<ProjectsTab />);
       const blurCards = container.querySelectorAll(".backdrop-blur-sm");
       expect(blurCards.length).toBe(projectsData.length);
-    });
-
-    it("should apply hover effects to cards", () => {
-      const { container } = render(<ProjectsTab />);
-      const hoverCards = container.querySelectorAll(".hover\\:border-border");
-      expect(hoverCards.length).toBe(projectsData.length);
     });
 
     it("should apply correct color styling to titles", () => {

@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import Footer from "../Footer";
 
 describe("Footer Component", () => {
@@ -65,7 +65,7 @@ describe("Footer Component", () => {
       const linkedinLink = screen.getByLabelText("LinkedIn");
       expect(linkedinLink).toHaveAttribute(
         "href",
-        "https://linkedin.com/in/amyhlee",
+        "https://www.linkedin.com/in/leeeamy/",
       );
     });
 
@@ -124,7 +124,7 @@ describe("Footer Component", () => {
 
   describe("Icons", () => {
     it("renders GitHub icon", () => {
-      const { container } = render(<Footer />);
+      render(<Footer />);
       const githubLink = screen.getByLabelText("GitHub");
       const icon = githubLink.querySelector("svg");
 
@@ -134,7 +134,7 @@ describe("Footer Component", () => {
     });
 
     it("renders LinkedIn icon", () => {
-      const { container } = render(<Footer />);
+      render(<Footer />);
       const linkedinLink = screen.getByLabelText("LinkedIn");
       const icon = linkedinLink.querySelector("svg");
 
@@ -144,7 +144,7 @@ describe("Footer Component", () => {
     });
 
     it("renders Email icon", () => {
-      const { container } = render(<Footer />);
+      render(<Footer />);
       const emailLink = screen.getByLabelText("Email");
       const icon = emailLink.querySelector("svg");
 
@@ -154,7 +154,7 @@ describe("Footer Component", () => {
     });
 
     it("icons have correct fill/stroke attributes", () => {
-      const { container } = render(<Footer />);
+      render(<Footer />);
       const githubLink = screen.getByLabelText("GitHub");
       const emailLink = screen.getByLabelText("Email");
 

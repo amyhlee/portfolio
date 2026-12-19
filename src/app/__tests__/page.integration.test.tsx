@@ -202,11 +202,9 @@ describe("Tab Navigation Integration Tests", () => {
     it("should wrap to first tab when pressing Arrow Right on last tab", async () => {
       const user = userEvent.setup();
 
-      // Focus on Contact tab (last tab)
-      const contactTab = screen.getByRole("tab", { name: /contact/i });
-      contactTab.focus();
+      const chatTab = screen.getByRole("tab", { name: /chat/i });
+      chatTab.focus();
 
-      // Press Arrow Right to wrap to About (first tab)
       await user.keyboard("{ArrowRight}");
       const aboutTab = screen.getByRole("tab", { name: /about/i });
 
@@ -215,19 +213,18 @@ describe("Tab Navigation Integration Tests", () => {
       });
     });
 
-    it("should wrap to last tab when pressing Arrow Left on first tab", async () => {
+    it("should wrap to the last tab when pressing Arrow Left on the first tab", async () => {
       const user = userEvent.setup();
 
       // Focus on About tab (first tab)
       const aboutTab = screen.getByRole("tab", { name: /about/i });
       aboutTab.focus();
 
-      // Press Arrow Left to wrap to Contact (last tab)
       await user.keyboard("{ArrowLeft}");
-      const contactTab = screen.getByRole("tab", { name: /contact/i });
+      const chatTab = screen.getByRole("tab", { name: /chat/i });
 
       await waitFor(() => {
-        expect(contactTab).toHaveFocus();
+        expect(chatTab).toHaveFocus();
       });
     });
   });
@@ -238,7 +235,7 @@ describe("Tab Navigation Integration Tests", () => {
       expect(tablist).toBeInTheDocument();
 
       const tabs = screen.getAllByRole("tab");
-      expect(tabs).toHaveLength(4);
+      expect(tabs).toHaveLength(5);
 
       tabs.forEach((tab) => {
         expect(tab).toHaveAttribute("role", "tab");
@@ -266,8 +263,7 @@ describe("Tab Navigation Integration Tests", () => {
         const ariaControls = tab.getAttribute("aria-controls");
         // Radix UI sets aria-controls to connect tab to panel
         expect(ariaControls).toBeTruthy();
-        expect(typeof ariaControls).toBe("string");
-        expect(ariaControls.length).toBeGreaterThan(0);
+        expect(ariaControls).toMatch(/.+/);
       });
     });
 
@@ -278,8 +274,7 @@ describe("Tab Navigation Integration Tests", () => {
         const id = tab.getAttribute("id");
         // Radix UI generates unique IDs for accessibility
         expect(id).toBeTruthy();
-        expect(typeof id).toBe("string");
-        expect(id.length).toBeGreaterThan(0);
+        expect(id).toMatch(/.+/);
       });
     });
 

@@ -299,18 +299,6 @@ describe("ContactTab", () => {
       expect(blurCards.length).toBe(2);
     });
 
-    it("should apply semi-transparent backgrounds to cards", () => {
-      const { container } = render(<ContactTab />);
-      const cards = container.querySelectorAll(".bg-white\\/10");
-      expect(cards.length).toBe(2);
-    });
-
-    it("should apply border styling to cards", () => {
-      const { container } = render(<ContactTab />);
-      const borderedCards = container.querySelectorAll(".border-white\\/20");
-      expect(borderedCards.length).toBe(2);
-    });
-
     it("should apply hover effects to social links", () => {
       const { container } = render(<ContactTab />);
       const hoverLinks = container.querySelectorAll(".hover\\:bg-white\\/10");

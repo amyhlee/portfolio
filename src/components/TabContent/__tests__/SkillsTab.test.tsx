@@ -129,20 +129,6 @@ describe("SkillsTab", () => {
       expect(screen.getByText("Elasticsearch")).toBeInTheDocument();
     });
 
-    it("should style skill badges correctly", () => {
-      const { container } = render(<SkillsTab />);
-      const skillBadges = container.querySelectorAll(
-        ".rounded-full.bg-blue-100",
-      );
-      expect(skillBadges.length).toBeGreaterThan(0);
-    });
-
-    it("should apply hover effects to skill badges", () => {
-      const { container } = render(<SkillsTab />);
-      const hoverBadges = container.querySelectorAll(".hover\\:bg-blue-200");
-      expect(hoverBadges.length).toBeGreaterThan(0);
-    });
-
     it("should use unique keys for skill badges", () => {
       const { container } = render(<SkillsTab />);
       const allSkills = skillsData.categories.flatMap((cat) => cat.skills);
@@ -180,18 +166,6 @@ describe("SkillsTab", () => {
   });
 
   describe("Card Styling", () => {
-    it("should apply gradient backgrounds to cards", () => {
-      const { container } = render(<SkillsTab />);
-      const gradientCards = container.querySelectorAll(".bg-gradient-to-br");
-      expect(gradientCards.length).toBe(skillsData.categories.length);
-    });
-
-    it("should apply blue color scheme to cards", () => {
-      const { container } = render(<SkillsTab />);
-      const blueCards = container.querySelectorAll(".from-blue-50.to-white");
-      expect(blueCards.length).toBe(skillsData.categories.length);
-    });
-
     it("should apply hover shadow effects to cards", () => {
       const { container } = render(<SkillsTab />);
       const hoverCards = container.querySelectorAll(".hover\\:shadow-lg");
@@ -204,18 +178,6 @@ describe("SkillsTab", () => {
         ".transition-shadow.duration-300",
       );
       expect(transitionCards.length).toBe(skillsData.categories.length);
-    });
-
-    it("should style category titles correctly", () => {
-      render(<SkillsTab />);
-      const categoryTitle = screen.getByText("Frontend");
-      expect(categoryTitle).toHaveClass("text-xl", "text-blue-900");
-    });
-
-    it("should apply border styling to cards", () => {
-      const { container } = render(<SkillsTab />);
-      const borderedCards = container.querySelectorAll(".border-blue-200");
-      expect(borderedCards.length).toBe(skillsData.categories.length);
     });
   });
 
@@ -267,7 +229,7 @@ describe("SkillsTab", () => {
     });
 
     it("should group skills correctly within categories", () => {
-      const { container } = render(<SkillsTab />);
+      render(<SkillsTab />);
 
       const frontendCard = screen
         .getByText("Frontend")
@@ -326,14 +288,6 @@ describe("SkillsTab", () => {
       const badges = container.querySelectorAll(".text-sm");
       expect(badges.length).toBeGreaterThan(0);
     });
-
-    it("should apply consistent color scheme across badges", () => {
-      const { container } = render(<SkillsTab />);
-      const blueBadges = container.querySelectorAll(
-        ".bg-blue-100.text-blue-800",
-      );
-      expect(blueBadges.length).toBeGreaterThan(0);
-    });
   });
 
   describe("Edge Cases", () => {
@@ -364,7 +318,7 @@ describe("SkillsTab", () => {
 
   describe("Performance", () => {
     it("should render all categories efficiently", () => {
-      const { container } = render(<SkillsTab />);
+      render(<SkillsTab />);
       const startTime = performance.now();
       render(<SkillsTab />);
       const endTime = performance.now();

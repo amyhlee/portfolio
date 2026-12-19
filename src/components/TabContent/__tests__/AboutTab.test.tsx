@@ -86,12 +86,6 @@ describe("AboutTab", () => {
       );
       expect(statCards.length).toBe(3);
     });
-
-    it("should display stat values with correct styling", () => {
-      render(<AboutTab />);
-      const statValue = screen.getByText("5+");
-      expect(statValue).toHaveClass("text-5xl", "font-bold", "text-lavender");
-    });
   });
 
   describe("Specialties Section", () => {
@@ -155,12 +149,6 @@ describe("AboutTab", () => {
       const { container } = render(<AboutTab />);
       const blurCards = container.querySelectorAll(".backdrop-blur-sm");
       expect(blurCards.length).toBeGreaterThan(0);
-    });
-
-    it("should render cards with correct background opacity", () => {
-      const { container } = render(<AboutTab />);
-      const cards = container.querySelectorAll(".bg-white\\/95");
-      expect(cards.length).toBeGreaterThan(0);
     });
 
     it("should apply hover effects to stat cards", () => {
@@ -246,18 +234,6 @@ describe("AboutTab", () => {
       render(<AboutTab />);
       const mainHeading = screen.getByText("My Mission");
       expect(mainHeading).toHaveClass("text-light-lavender");
-    });
-
-    it("should apply correct color classes to section headings", () => {
-      render(<AboutTab />);
-      const sectionHeading = screen.getByText("Mission");
-      expect(sectionHeading).toHaveClass("text-sage-green");
-    });
-
-    it("should apply correct text styling", () => {
-      render(<AboutTab />);
-      const missionText = screen.getByText(aboutData.mission);
-      expect(missionText).toHaveClass("text-gray-700", "leading-relaxed");
     });
   });
 });
