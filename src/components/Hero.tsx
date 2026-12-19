@@ -16,7 +16,7 @@ export default function Hero() {
       >
         <DotField
           frameId="hero-chat"
-          className="absolute inset-0 -z-10 h-full w-full"
+          className="absolute inset-0 -z-10 h-full w-full [mask-image:linear-gradient(to_bottom,black_calc(100%-6rem),transparent)]"
         />
 
         <div className="mx-auto max-w-4xl px-6 pt-32 pb-12 text-center sm:pt-36">

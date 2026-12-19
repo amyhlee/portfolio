@@ -13,7 +13,7 @@ export default function Home() {
       <Hero />
 
       <div data-theme="light" className="relative isolate">
-        <DotField className="absolute inset-x-0 top-0 -z-10 h-[80vh] text-dot-dark [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+        <DotField className="absolute inset-x-0 top-0 -z-10 h-[80vh] text-dot-dark [mask-image:linear-gradient(to_bottom,transparent,black_25%,transparent)]" />
         <AboutSection />
         <WorkSection />
       </div>
