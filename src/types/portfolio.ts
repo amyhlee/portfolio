@@ -22,6 +22,7 @@ export interface About {
 export interface Project {
   id: string;
   title: string;
+  summary: string;
   description: string;
   longDescription?: string;
   technologies: string[];

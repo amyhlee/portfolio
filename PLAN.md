@@ -48,6 +48,8 @@ Status: done. Tabs replaced by anchored sections, rounded dark-to-white transiti
 
 ## Phase 4: selected work cards and case studies
 
+Status: done except the RAG card (item 5) and real screenshots. Cards use icon-on-dot-grid SVG visuals. Case studies show Overview, Approach, Stack, Outcome and Links from `projectsData`. A Problem section was not added because no problem statements are documented.
+
 1. Card grid in the white section: visual, title, one-line description, link. Data comes from `projectsData`.
 2. Employers row above the cards, text or logos for GNOMI, Refinery29, Axios, GetWell. The stealth startup appears as "Stealth AI fintech startup".
 3. Case-study pages at `/work/[slug]` using `generateStaticParams`. Each has problem, role, approach, stack, outcome. Use only documented facts and ask Amy for any missing detail instead of inventing it.

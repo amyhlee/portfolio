@@ -1,6 +1,6 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { projectsData } from "@/lib/portfolio-data";
+import { employers, projectsData } from "@/lib/portfolio-data";
 import { WorkSection } from "../WorkSection";
 
 describe("WorkSection", () => {
@@ -10,35 +10,26 @@ describe("WorkSection", () => {
     expect(section).toHaveAttribute("id", "work");
   });
 
-  it("renders each project's title and description", () => {
+  it("lists every employer from the resume", () => {
     render(<WorkSection />);
-    for (const project of projectsData) {
-      expect(screen.getByText(project.title)).toBeInTheDocument();
-      expect(screen.getByText(project.description)).toBeInTheDocument();
-    }
+    const heading = screen.getByRole("heading", {
+      name: "Teams I've built with",
+    });
+    const list = heading.nextElementSibling as HTMLElement;
+    const names = within(list)
+      .getAllByRole("listitem")
+      .map((item) => item.textContent);
+    expect(names).toEqual(employers);
+    expect(names).toContain("Stealth AI fintech startup");
   });
 
-  it("renders highlights and technologies", () => {
+  it("links each project card to its case study", () => {
     render(<WorkSection />);
     for (const project of projectsData) {
-      for (const highlight of project.highlights) {
-        expect(screen.getAllByText(highlight).length).toBeGreaterThan(0);
-      }
-      for (const tech of project.technologies) {
-        expect(screen.getAllByText(tech).length).toBeGreaterThan(0);
-      }
-    }
-  });
-
-  it("opens external project links in a new tab", () => {
-    render(<WorkSection />);
-    const external = [
-      ...screen.queryAllByRole("link", { name: /view repository/i }),
-      ...screen.queryAllByRole("link", { name: /live demo/i }),
-    ];
-    for (const link of external) {
-      expect(link).toHaveAttribute("target", "_blank");
-      expect(link).toHaveAttribute("rel", "noopener noreferrer");
+      const title = screen.getByRole("heading", { name: project.title });
+      const card = title.closest("a");
+      expect(card).toHaveAttribute("href", `/work/${project.id}`);
+      expect(card).toHaveTextContent(project.summary);
     }
   });
 });

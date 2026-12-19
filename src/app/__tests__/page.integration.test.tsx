@@ -10,7 +10,7 @@ describe("Home page", () => {
     const ids = [...document.querySelectorAll("main section[id]")]
       .filter((section) => !section.closest("header"))
       .map((section) => section.id);
-    expect(ids).toEqual(["about", "work", "experience", "skills", "contact"]);
+    expect(ids).toEqual(["about", "work", "skills", "experience", "contact"]);
   });
 
   it("has no tabs", () => {
@@ -21,8 +21,12 @@ describe("Home page", () => {
   it("points every navigation link at a section on the page", () => {
     render(<Home />);
     const nav = screen.getByRole("navigation", { name: "Main" });
-    for (const link of within(nav).getAllByRole("link")) {
-      const id = link.getAttribute("href")?.replace("#", "") ?? "";
+    const sectionLinks = within(nav)
+      .getAllByRole("link")
+      .filter((link) => link.getAttribute("href")?.startsWith("/#"));
+    expect(sectionLinks).toHaveLength(5);
+    for (const link of sectionLinks) {
+      const id = link.getAttribute("href")?.slice(2) ?? "";
       expect(document.getElementById(id)).toBeInTheDocument();
     }
   });

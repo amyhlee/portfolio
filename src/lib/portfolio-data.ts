@@ -44,6 +44,7 @@ export const projectsData: Project[] = [
   {
     id: "portfolio-assistant",
     title: "Portfolio AI assistant",
+    summary: "An interview-style chat grounded in my documented work.",
     description:
       "A chat assistant on this site that answers questions about my work, grounded only in documented experience.",
     technologies: ["Next.js", "TypeScript", "Anthropic API"],
@@ -58,8 +59,9 @@ export const projectsData: Project[] = [
   {
     id: "subscription-platform",
     title: "Subscription billing platform",
+    summary: "A Stripe subscription service shipped in 7 days.",
     description:
-      "A subscription-based web application with Stripe billing, delivered as a production-ready MVP under an aggressive timeline.",
+      "A subscription-based web application with Stripe billing, delivered as a production-ready MVP under an aggressive timeline. The employer is under NDA, so product details are not shared.",
     technologies: ["Stripe", "Redis", "Microservices"],
     highlights: [
       "Stripe subscription service built in 7 days",
@@ -67,11 +69,13 @@ export const projectsData: Project[] = [
       "Core data models and APIs designed end to end",
     ],
     role: "Senior Software Engineer, stealth AI fintech startup",
-    impact: "Employer is under NDA, so product details are not shared.",
+    impact:
+      "A production-ready full-stack MVP delivered under an aggressive timeline.",
   },
   {
     id: "payload-migration",
     title: "WordPress to Payload CMS migration",
+    summary: "Refinery29 moved to Payload CMS with zero data loss.",
     description:
       "Content migration infrastructure that moved Refinery29 from WordPress to Payload CMS.",
     technologies: ["Payload CMS", "WordPress", "ETL"],
@@ -86,6 +90,7 @@ export const projectsData: Project[] = [
   {
     id: "axios-seo-search",
     title: "Search, SEO, and redesign at Axios",
+    summary: "Local homepage search, SEO systems, and an A/B-tested redesign.",
     description:
       "Led search improvements on local homepages, SEO systems, and a frontend redesign backed by A/B testing.",
     technologies: ["Elasticsearch", "A/B testing", "SEO"],
@@ -101,6 +106,7 @@ export const projectsData: Project[] = [
   {
     id: "getwell-patient-interfaces",
     title: "HIPAA-compliant patient interfaces",
+    summary: "Patient interfaces supporting 50 million interactions a year.",
     description:
       "Secure patient management interfaces designed with clinical teams.",
     technologies: ["HIPAA compliance", "User research"],
@@ -114,6 +120,11 @@ export const projectsData: Project[] = [
 ];
 
 export const experienceData = resumeKnowledge.workExperience;
+
+export const employers = experienceData.map((role) => role.company);
+
+export const findProject = (id: string) =>
+  projectsData.find((project) => project.id === id);
 
 export const skillsData: Skills = {
   categories: resumeKnowledge.technicalSkills.map(({ category, skills }) => ({
@@ -144,7 +155,7 @@ export const contactData: Contact = {
 };
 
 export const heroData: HeroContent = {
-  label: "Based in NYC",
+  label: "Based in New York, NY",
   headline: "Senior Full-stack / Front-end Engineer",
   summary:
     "Full-stack engineer with a frontend focus. I take products from 0 to 1, from APIs to user-intuitive interfaces, across media, health tech, and fintech.",
