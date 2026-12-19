@@ -10,7 +10,7 @@ export default function Hero() {
   return (
     <>
       <Navigation />
-      <header className="relative isolate overflow-hidden bg-ink text-white">
+      <header className="relative isolate z-20 overflow-hidden rounded-b-[2.5rem] bg-ink text-white sm:rounded-b-[3.5rem]">
         <DotField
           frameId="hero-chat"
           className="absolute inset-0 -z-10 h-full w-full"
@@ -18,7 +18,7 @@ export default function Hero() {
 
         <div className="mx-auto max-w-4xl px-6 pt-32 pb-12 text-center sm:pt-36">
           <p className="font-mono text-sm font-semibold uppercase tracking-[0.2em] text-white">
-            {heroData.name} · {heroData.location}
+            {heroData.label}
           </p>
           <h1 className="mt-6 text-balance font-heading text-5xl font-medium leading-[1.05] tracking-tight sm:text-6xl md:text-7xl">
             {heroData.headline.split(" ").map((word) => (

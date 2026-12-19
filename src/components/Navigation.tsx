@@ -1,28 +1,46 @@
-"use client";
-
 import { Button } from "@/components/ui/button";
 
-export default function Navigation() {
-  const scrollToContact = () => {
-    const contactSection = document.getElementById("contact");
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+const links = [
+  { href: "#about", label: "About" },
+  { href: "#work", label: "Work" },
+  { href: "#experience", label: "Experience" },
+  { href: "#skills", label: "Skills" },
+];
 
+export default function Navigation() {
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-ink/70 backdrop-blur-md border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-        <div className="text-2xl font-heading font-semibold text-white">
-          Amy Lee
-        </div>
-        <Button
-          onClick={scrollToContact}
-          variant="outline"
-          className="bg-white/10 border-white/30 text-white hover:bg-white/20 hover:text-white backdrop-blur-sm transition-all duration-300 font-body"
+    <nav
+      aria-label="Main"
+      className="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-ink/95 backdrop-blur-md"
+    >
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+        <a
+          href="#top"
+          className="font-heading text-2xl font-semibold text-white"
         >
-          Contact
-        </Button>
+          Amy Lee
+        </a>
+        <div className="flex items-center gap-8">
+          <ul className="hidden items-center gap-8 md:flex">
+            {links.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className="text-sm font-medium text-white/80 hover:text-white"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <Button
+            asChild
+            variant="outline"
+            className="border-white/30 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white"
+          >
+            <a href="#contact">Contact</a>
+          </Button>
+        </div>
       </div>
     </nav>
   );

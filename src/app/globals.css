@@ -8,6 +8,7 @@
   --color-ink: var(--ink);
   --color-panel: var(--panel);
   --color-dot: var(--dot);
+  --color-dot-dark: var(--dot-dark);
   --font-heading: var(--font-geist-sans);
   --font-body: var(--font-geist-sans);
   --font-sans: var(--font-geist-sans);
@@ -54,6 +55,7 @@
   --ink: oklch(0.16 0 0);
   --panel: oklch(0 0 0);
   --dot: oklch(1 0 0 / 0.8);
+  --dot-dark: oklch(0.16 0 0 / 0.3);
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -143,50 +145,7 @@
   }
 }
 
-/* ===========================
-   Custom Tab Styling
-   =========================== */
-
 @layer components {
-  /* Tab Triggers - Enhanced with portfolio colors */
-  [data-slot="tabs-trigger"] {
-    position: relative;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    color: rgb(255 255 255 / 0.6);
-
-    /* Touch-friendly minimum size */
-    min-height: 44px;
-    min-width: 44px;
-  }
-
-  [data-slot="tabs-trigger"]:hover {
-    color: rgb(255 255 255 / 0.9);
-    transform: translateY(-1px);
-  }
-
-  /* Active tab styling matching color palette */
-  [data-slot="tabs-trigger"][data-state="active"] {
-    color: var(--color-white);
-    font-weight: 600;
-  }
-
-  /* Tab indicator line - subtle but clear */
-  [data-slot="tabs-trigger"][data-state="active"]::after {
-    background: var(--color-white);
-  }
-
-  /* Tab Content - Fade-in animation */
-  [data-slot="tabs-content"] {
-    animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  /* Fade-in animation */
-  @keyframes fadeIn {
-    to {
-      opacity: 1;
-    }
-  }
-
   /* ===========================
      Interactive Elements
      =========================== */
@@ -240,22 +199,11 @@
 
   /* Increase touch target sizes on mobile */
   @media (max-width: 768px) {
-    [data-slot="tabs-trigger"] {
-      padding: 0.875rem 1.25rem;
-      font-size: 1rem;
-    }
-
     /* Prevent text selection on repeated taps */
-    [data-slot="tabs-trigger"],
     [data-slot="button"] {
       -webkit-tap-highlight-color: rgb(255 255 255 / 0.2);
       user-select: none;
       -webkit-user-select: none;
-    }
-
-    /* Subtle press effect for touch */
-    [data-slot="tabs-trigger"]:active {
-      transform: scale(0.98);
     }
   }
 
@@ -265,6 +213,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -290,9 +239,5 @@
     outline: 2px solid currentColor;
     outline-offset: 2px;
     border-radius: 4px;
-  }
-
-  [data-slot="tabs-trigger"]:focus-visible {
-    outline-color: currentColor;
   }
 }

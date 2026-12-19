@@ -320,8 +320,11 @@ export function DotField({ className, frameId }: DotFieldProps) {
   }, [frameId]);
 
   return (
-    <div aria-hidden="true" className={cn("pointer-events-none", className)}>
-      <canvas ref={canvasRef} className="block h-full w-full text-dot" />
+    <div
+      aria-hidden="true"
+      className={cn("pointer-events-none text-dot", className)}
+    >
+      <canvas ref={canvasRef} className="block h-full w-full" />
     </div>
   );
 }

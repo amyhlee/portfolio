@@ -113,6 +113,8 @@ export const projectsData: Project[] = [
   },
 ];
 
+export const experienceData = resumeKnowledge.workExperience;
+
 export const skillsData: Skills = {
   categories: resumeKnowledge.technicalSkills.map(({ category, skills }) => ({
     category,
@@ -142,11 +144,10 @@ export const contactData: Contact = {
 };
 
 export const heroData: HeroContent = {
-  name: resumeKnowledge.personalInfo.name,
+  label: "Based in NYC",
   headline: "Senior Full-stack / Front-end Engineer",
   summary:
     "Full-stack engineer with a frontend focus. I take products from 0 to 1, from APIs to user-intuitive interfaces, across media, health tech, and fintech.",
-  location: contactData.location,
   email: contactData.email,
   resumeUrl: "/AmyLee_Resume.pdf",
 };

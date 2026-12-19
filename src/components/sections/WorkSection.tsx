@@ -8,66 +8,46 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { projectsData } from "@/lib/portfolio-data";
+import { Section } from "./Section";
 
-export default function ProjectsTab() {
+export function WorkSection() {
   return (
-    <div className="space-y-8">
-      {/* Section Title */}
-      <div className="text-center">
-        <h2 className="text-3xl font-bold tracking-tight font-heading">
-          Selected Work
-        </h2>
-      </div>
-
-      {/* Project Cards Grid */}
+    <Section id="work" label="Work" title="Selected Work">
       <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-2">
         {projectsData.map((project, index) => (
-          <Card
-            key={project.id}
-            className="flex flex-col border-white/10 bg-black/30 backdrop-blur-sm hover:shadow-lg transition-all"
-          >
+          <Card key={project.id} className="flex flex-col">
             <CardHeader>
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1">
-                  {/* Project Number */}
                   <div className="mb-2">
-                    <span className="text-sm font-mono font-semibold">
+                    <span className="font-mono text-sm font-semibold text-muted-foreground">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
-
-                  {/* Project Title */}
                   <CardTitle className="text-2xl mb-2 font-heading">
                     {project.title}
                   </CardTitle>
-
-                  {/* Role Badge */}
                   {project.role && (
-                    <Badge variant="outline" className="mb-3 border-white/20">
+                    <Badge variant="outline" className="mb-3">
                       {project.role}
                     </Badge>
                   )}
                 </div>
               </div>
-
-              {/* Project Description */}
-              <CardDescription className="text-base leading-relaxed font-body opacity-90">
+              <CardDescription className="text-base leading-relaxed">
                 {project.description}
               </CardDescription>
             </CardHeader>
 
             <CardContent className="flex-1 space-y-4">
-              {/* Key Features/Highlights */}
               {project.highlights && project.highlights.length > 0 && (
                 <div>
-                  <h4 className="text-sm font-semibold mb-2 font-body">
-                    Key Features
-                  </h4>
+                  <h4 className="text-sm font-semibold mb-2">Key Features</h4>
                   <ul className="space-y-1">
                     {project.highlights.map((highlight) => (
                       <li
                         key={highlight}
-                        className="text-sm flex items-start gap-2 font-body opacity-85"
+                        className="text-sm flex items-start gap-2 text-muted-foreground"
                       >
                         <span>•</span>
                         <span>{highlight}</span>
@@ -76,31 +56,21 @@ export default function ProjectsTab() {
                   </ul>
                 </div>
               )}
-
-              {/* Tech Stack Badges */}
               {project.technologies && project.technologies.length > 0 && (
                 <div>
-                  <h4 className="text-sm font-semibold mb-2 font-body">
-                    Tech Stack
-                  </h4>
+                  <h4 className="text-sm font-semibold mb-2">Tech Stack</h4>
                   <div className="flex flex-wrap gap-2">
                     {project.technologies.map((tech) => (
-                      <Badge
-                        key={tech}
-                        variant="secondary"
-                        className="bg-white/10 border-white/10 hover:bg-white/20 transition-colors font-body"
-                      >
+                      <Badge key={tech} variant="secondary">
                         {tech}
                       </Badge>
                     ))}
                   </div>
                 </div>
               )}
-
-              {/* Impact Statement */}
               {project.impact && (
-                <div className="pt-2 border-t border-white/10">
-                  <p className="text-sm italic font-body opacity-90">
+                <div className="pt-2 border-t border-border">
+                  <p className="text-sm italic text-muted-foreground">
                     {project.impact}
                   </p>
                 </div>
@@ -108,7 +78,6 @@ export default function ProjectsTab() {
             </CardContent>
 
             <CardFooter className="flex gap-3">
-              {/* GitHub Link */}
               {project.githubUrl && (
                 <a
                   href={project.githubUrl}
@@ -131,8 +100,6 @@ export default function ProjectsTab() {
                   View Repository
                 </a>
               )}
-
-              {/* Live Demo Link */}
               {project.liveUrl && (
                 <a
                   href={project.liveUrl}
@@ -161,6 +128,6 @@ export default function ProjectsTab() {
           </Card>
         ))}
       </div>
-    </div>
+    </Section>
   );
 }

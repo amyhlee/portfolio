@@ -38,6 +38,8 @@ Status: done. The optional scripted exchange was skipped. Confirm the spend cap 
 
 ## Phase 3: scroll transition and layout
 
+Status: done. Tabs replaced by anchored sections, rounded dark-to-white transition with dark dots, dark Skills and Contact, tokens instead of inline colors. `page.tsx` is now a server component.
+
 1. Remove the tabs. Single page with anchored sections: Work, Experience, Skills, Contact. Update navigation to anchors.
 2. Black to white transition below the chat panel: rounded bottom edge on the dark section, white section below, dots switch to a dark color. Use an IntersectionObserver or scroll progress, not scroll event spam.
 3. Return to a dark section for skills and contact.

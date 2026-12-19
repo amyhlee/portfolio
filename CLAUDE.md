@@ -53,7 +53,14 @@ Done in Phases 1 and 2:
 - `FloatingChatWidget` hidden on `/`. The Chat tab is removed.
 - Color tokens `ink`, `panel`, `dot` added in `globals.css`.
 
-Not done (see PLAN.md): repo settings and issue #1 (manual), the scroll transition and single-page layout, server-component refactor, case-study routes, OG image.
+Done in Phase 3:
+- Tabs removed. Single page with anchored sections: About, Work, Experience (white), then Skills and Contact (dark). Components live in `src/components/sections/` and share a `Section` wrapper.
+- Hero ends with a rounded bottom edge over the white section. A second `DotField` with the `dot-dark` token carries the dots into the white section.
+- Light sections use the default shadcn tokens; the dark section applies `.dark`. Navigation is anchor links with no client JS.
+- Experience comes from `experienceData`, which is `resumeKnowledge.workExperience`.
+- `page.tsx` is a server component. Hero label reads "Based in NYC".
+
+Not done (see PLAN.md): repo settings and issue #1 (manual), case-study routes, OG image.
 
 ## Design direction for the redesign
 

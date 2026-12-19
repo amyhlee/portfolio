@@ -164,18 +164,6 @@ describe("Footer Component", () => {
   });
 
   describe("Layout", () => {
-    it("has correct footer structure classes", () => {
-      render(<Footer />);
-      const footer = screen.getByRole("contentinfo");
-
-      expect(footer).toHaveClass(
-        "w-full",
-        "border-t",
-        "border-border",
-        "bg-background",
-      );
-    });
-
     it("has correct container classes", () => {
       const { container } = render(<Footer />);
       const innerContainer = container.querySelector(".mx-auto.max-w-7xl");

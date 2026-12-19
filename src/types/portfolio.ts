@@ -57,10 +57,9 @@ export interface Contact {
 }
 
 export interface HeroContent {
-  name: string;
+  label: string;
   headline: string;
   summary: string;
-  location: string;
   email: string;
   resumeUrl: string;
 }
