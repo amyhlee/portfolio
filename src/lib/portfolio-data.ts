@@ -143,7 +143,7 @@ export const contactData: Contact = {
 
 export const heroData: HeroContent = {
   name: resumeKnowledge.personalInfo.name,
-  headline: "Senior full-stack and frontend engineer",
+  headline: "Full-stack / Front-end engineer",
   summary:
     "I lead frontend architecture and ship 0 to 1 products end to end, with experience across media, health tech, and fintech.",
   location: contactData.location,
