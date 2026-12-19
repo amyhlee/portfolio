@@ -78,7 +78,7 @@ export function ChatInput({
           className={`w-full px-4 py-3 border rounded-lg resize-none bg-transparent text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 transition-colors ${
             isOverLimit
               ? "border-destructive focus:ring-destructive"
-              : "border-input focus:ring-lavender"
+              : "border-input dark:border-white/25 focus:ring-lavender"
           } ${isLoading ? "opacity-50 cursor-not-allowed" : ""}`}
           aria-label="Chat message input"
           aria-invalid={!!error || isOverLimit}
@@ -119,11 +119,11 @@ export function ChatInput({
       <div className="flex items-center justify-end sm:justify-between">
         <p className="hidden text-xs text-muted-foreground sm:block">
           Press{" "}
-          <kbd className="px-1.5 py-0.5 bg-muted border border-border rounded text-xs">
+          <kbd className="px-1.5 py-0.5 bg-muted border border-border dark:border-white/25 rounded text-xs">
             Enter
           </kbd>{" "}
           to send,{" "}
-          <kbd className="px-1.5 py-0.5 bg-muted border border-border rounded text-xs">
+          <kbd className="px-1.5 py-0.5 bg-muted border border-border dark:border-white/25 rounded text-xs">
             Shift+Enter
           </kbd>{" "}
           for new line

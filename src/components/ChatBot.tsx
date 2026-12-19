@@ -229,7 +229,7 @@ export function ChatBot({ className }: ChatBotProps) {
                 type="button"
                 key={question.id}
                 onClick={() => handleSendMessage(question.text)}
-                className="rounded-full border border-border px-3 py-1.5 text-left text-sm text-foreground/90 transition-colors hover:border-lavender hover:bg-lavender/10"
+                className="rounded-full border border-border dark:border-white/25 px-3 py-1.5 text-left text-sm text-foreground/90 transition-colors hover:border-lavender hover:bg-lavender/10"
               >
                 {question.text}
               </button>

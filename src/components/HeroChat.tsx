@@ -1,3 +1,4 @@
+import { Bot } from "lucide-react";
 import { ChatBot } from "@/components/ChatBot";
 
 export function HeroChat() {
@@ -9,8 +10,9 @@ export function HeroChat() {
       <div className="mb-5">
         <h2
           id="hero-chat-title"
-          className="font-heading text-2xl font-light text-light-lavender sm:text-3xl"
+          className="flex items-center gap-3 font-heading text-2xl font-light text-light-lavender sm:text-3xl"
         >
+          <Bot aria-hidden="true" className="size-7 shrink-0 sm:size-8" />
           Interview me
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">

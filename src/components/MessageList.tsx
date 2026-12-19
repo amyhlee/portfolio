@@ -21,7 +21,7 @@ export function MessageList({ messages, isLoading = false }: MessageListProps) {
   if (messages.length === 0) return null;
 
   return (
-    <div className="h-[300px] overflow-y-auto rounded-lg border border-border bg-muted/40 p-4 space-y-4">
+    <div className="h-[300px] overflow-y-auto rounded-lg border border-border dark:border-white/25 bg-muted/40 p-4 space-y-4">
       {messages.map((message) => (
         <MessageBubble key={message.id} message={message} />
       ))}
