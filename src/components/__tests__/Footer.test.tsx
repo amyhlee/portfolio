@@ -113,13 +113,6 @@ describe("Footer Component", () => {
       );
       expect(emailLink).toHaveClass("transition-opacity", "hover:opacity-70");
     });
-
-    it("links have correct color styling", () => {
-      render(<Footer />);
-      const githubLink = screen.getByLabelText("GitHub");
-
-      expect(githubLink).toHaveStyle({ color: "#d4c5e0" });
-    });
   });
 
   describe("Icons", () => {
@@ -285,15 +278,6 @@ describe("Footer Component", () => {
   });
 
   describe("Visual Consistency", () => {
-    it("copyright and links use same color", () => {
-      const { container } = render(<Footer />);
-      const copyright = container.querySelector(".text-sm.font-medium");
-      const githubLink = screen.getByLabelText("GitHub");
-
-      expect(copyright).toHaveStyle({ color: "rgb(212, 197, 224)" });
-      expect(githubLink).toHaveStyle({ color: "rgb(212, 197, 224)" });
-    });
-
     it("all icons have consistent sizing", () => {
       const { container } = render(<Footer />);
       const icons = container.querySelectorAll("svg");

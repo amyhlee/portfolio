@@ -222,14 +222,14 @@ export function ChatBot({ className }: ChatBotProps) {
       {/* Suggested Questions */}
       {state.suggestedQuestions.length > 0 && state.messages.length === 0 && (
         <div className="space-y-2">
-          <p className="text-lg text-muted-foreground">Try asking</p>
+          <p className="text-lg">Try asking</p>
           <div className="grid gap-2 xl:grid-cols-2">
             {state.suggestedQuestions.map((question) => (
               <button
                 type="button"
                 key={question.id}
                 onClick={() => handleSendMessage(question.text)}
-                className="rounded-full border border-border dark:border-white/25 px-4 py-2 text-left text-base text-foreground/90 transition-colors hover:border-lavender hover:bg-lavender/10"
+                className="rounded-full border border-border dark:border-white/25 px-4 py-2 text-left text-base text-foreground transition-colors hover:border-foreground hover:bg-foreground/10"
               >
                 {question.text}
               </button>

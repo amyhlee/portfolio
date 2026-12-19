@@ -75,10 +75,10 @@ export function ChatInput({
           placeholder={placeholder}
           disabled={isLoading}
           rows={4}
-          className={`w-full px-4 py-3 text-xl border rounded-lg resize-none bg-transparent text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 transition-colors ${
+          className={`w-full px-4 py-3 text-xl border rounded-lg resize-none bg-transparent text-foreground placeholder:text-muted-foreground dark:placeholder:text-white/50 focus:outline-none focus:ring-2 transition-colors ${
             isOverLimit
               ? "border-destructive focus:ring-destructive"
-              : "border-input dark:border-white/25 focus:ring-lavender"
+              : "border-input dark:border-white/25 focus:ring-ring dark:focus:ring-white/60"
           } ${isLoading ? "opacity-50 cursor-not-allowed" : ""}`}
           aria-label="Chat message input"
           aria-invalid={!!error || isOverLimit}
@@ -117,7 +117,7 @@ export function ChatInput({
 
       {/* Submit button and hint */}
       <div className="flex items-center justify-end sm:justify-between">
-        <p className="hidden text-base text-muted-foreground sm:block">
+        <p className="hidden text-base text-foreground sm:block">
           Press{" "}
           <kbd className="px-1.5 py-0.5 bg-muted border border-border dark:border-white/25 rounded text-base">
             Enter

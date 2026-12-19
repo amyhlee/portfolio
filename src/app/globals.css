@@ -5,9 +5,6 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-sage-green: var(--sage-green);
-  --color-lavender: var(--lavender);
-  --color-light-lavender: var(--light-lavender);
   --color-ink: var(--ink);
   --color-panel: var(--panel);
   --color-dot: var(--dot);
@@ -54,9 +51,6 @@
 }
 
 :root {
-  --sage-green: #4a5543;
-  --lavender: #a395b3;
-  --light-lavender: #d4c5e0;
   --ink: oklch(0.16 0 0);
   --panel: oklch(0 0 0);
   --dot: oklch(1 0 0 / 0.8);
@@ -133,15 +127,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    background: linear-gradient(
-      135deg,
-      #3e4239 0%,
-      #4d534a 25%,
-      #5f635c 50%,
-      #7d7188 75%,
-      #a395b3 100%
-    );
-    background-attachment: fixed;
+    background: var(--ink);
     color: var(--color-white);
     font-family: var(--font-geist-sans), sans-serif;
     min-height: 100vh;
@@ -166,7 +152,7 @@
   [data-slot="tabs-trigger"] {
     position: relative;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    color: rgba(212, 197, 224, 0.6); /* light-lavender with opacity */
+    color: rgb(255 255 255 / 0.6);
 
     /* Touch-friendly minimum size */
     min-height: 44px;
@@ -174,25 +160,19 @@
   }
 
   [data-slot="tabs-trigger"]:hover {
-    color: rgba(212, 197, 224, 0.9);
+    color: rgb(255 255 255 / 0.9);
     transform: translateY(-1px);
   }
 
   /* Active tab styling matching color palette */
   [data-slot="tabs-trigger"][data-state="active"] {
-    color: var(--lavender);
+    color: var(--color-white);
     font-weight: 600;
   }
 
   /* Tab indicator line - subtle but clear */
   [data-slot="tabs-trigger"][data-state="active"]::after {
-    background: linear-gradient(
-      90deg,
-      var(--sage-green) 0%,
-      var(--lavender) 50%,
-      var(--light-lavender) 100%
-    );
-    box-shadow: 0 0 8px rgba(163, 149, 179, 0.4);
+    background: var(--color-white);
   }
 
   /* Tab Content - Fade-in animation */
@@ -225,14 +205,13 @@
   }
 
   a:not([data-slot="button"]):hover {
-    color: var(--lavender);
     transform: translateX(2px);
   }
 
   /* Button hover effects with color palette */
   [data-slot="button"]:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(163, 149, 179, 0.3);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.3);
   }
 
   [data-slot="button"]:active {
@@ -242,7 +221,7 @@
   /* Card hover effects */
   [data-slot="card"]:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(163, 149, 179, 0.2);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
@@ -269,7 +248,7 @@
     /* Prevent text selection on repeated taps */
     [data-slot="tabs-trigger"],
     [data-slot="button"] {
-      -webkit-tap-highlight-color: rgba(163, 149, 179, 0.2);
+      -webkit-tap-highlight-color: rgb(255 255 255 / 0.2);
       user-select: none;
       -webkit-user-select: none;
     }
@@ -308,13 +287,12 @@
 
   /* Enhanced focus for accessibility */
   *:focus-visible {
-    outline: 2px solid var(--lavender);
+    outline: 2px solid currentColor;
     outline-offset: 2px;
     border-radius: 4px;
   }
 
   [data-slot="tabs-trigger"]:focus-visible {
-    outline-color: var(--lavender);
-    box-shadow: 0 0 0 3px rgba(163, 149, 179, 0.2);
+    outline-color: currentColor;
   }
 }

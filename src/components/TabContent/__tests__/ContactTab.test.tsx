@@ -312,35 +312,6 @@ describe("ContactTab", () => {
     });
   });
 
-  describe("Color Scheme", () => {
-    it("should apply lavender color to main heading", () => {
-      render(<ContactTab />);
-      const heading = screen.getByText("Get in Touch");
-      expect(heading).toHaveStyle({ color: "#d4c5e0" });
-    });
-
-    it("should apply color styling to card titles", () => {
-      render(<ContactTab />);
-      const contactInfoTitle = screen.getByText("Contact Information");
-      expect(contactInfoTitle).toHaveStyle({ color: "#d4c5e0" });
-
-      const connectTitle = screen.getByText("Connect With Me");
-      expect(connectTitle).toHaveStyle({ color: "#d4c5e0" });
-    });
-
-    it("should apply color to email link", () => {
-      render(<ContactTab />);
-      const emailLink = screen.getByText(contactData.email);
-      expect(emailLink).toHaveStyle({ color: "#d4c5e0" });
-    });
-
-    it("should apply color to location text", () => {
-      render(<ContactTab />);
-      const locationText = screen.getByText(contactData.location);
-      expect(locationText).toHaveStyle({ color: "#d4c5e0" });
-    });
-  });
-
   describe("Data Integration", () => {
     it("should use email from contactData", () => {
       render(<ContactTab />);

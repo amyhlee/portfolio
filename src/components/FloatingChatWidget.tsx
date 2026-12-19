@@ -72,22 +72,22 @@ export function FloatingChatWidget() {
         >
           <div className="relative">
             {/* Main button */}
-            <div className="w-14 h-14 bg-gradient-to-br from-lavender to-light-lavender rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group-hover:scale-110 border-2 border-white">
+            <div className="w-14 h-14 bg-ink rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group-hover:scale-110 border-2 border-white">
               <Bot className="w-7 h-7 text-white" />
             </div>
 
             {/* Pulse animation ring */}
-            <div className="absolute inset-0 rounded-full border-2 border-lavender opacity-50 animate-ping" />
+            <div className="absolute inset-0 rounded-full border-2 border-ink opacity-50 animate-ping" />
 
             {/* Floating Prompt Text */}
             {showPrompt && !hasInteracted && (
               <div className="absolute bottom-full right-0 mb-4 animate-in fade-in slide-in-from-bottom-2 duration-500">
                 <div className="relative">
-                  <div className="px-4 py-2 bg-lavender text-white text-sm rounded-lg shadow-lg whitespace-nowrap">
+                  <div className="px-4 py-2 bg-ink text-white text-sm rounded-lg shadow-lg whitespace-nowrap">
                     Interview me!
                   </div>
                   {/* Arrow pointing down to button */}
-                  <div className="absolute top-full right-6 -mt-1 border-8 border-transparent border-t-lavender" />
+                  <div className="absolute top-full right-6 -mt-1 border-8 border-transparent border-t-ink" />
                 </div>
               </div>
             )}
@@ -109,7 +109,7 @@ export function FloatingChatWidget() {
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 animate-in zoom-in-95 duration-300">
             <div className="relative bg-white rounded-lg shadow-2xl w-full max-w-2xl h-[600px] flex flex-col">
               {/* Header */}
-              <div className="flex items-center justify-between p-4 border-b bg-gradient-to-r from-lavender to-light-lavender rounded-t-lg">
+              <div className="flex items-center justify-between p-4 border-b bg-ink rounded-t-lg">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 bg-white/20 backdrop-blur rounded-full flex items-center justify-center">
                     <Bot className="w-6 h-6 text-white" />

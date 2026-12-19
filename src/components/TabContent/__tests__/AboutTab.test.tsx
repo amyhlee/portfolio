@@ -228,12 +228,4 @@ describe("AboutTab", () => {
       expect(missionElement).toBeInTheDocument();
     });
   });
-
-  describe("Styling", () => {
-    it("should apply correct color classes to headings", () => {
-      render(<AboutTab />);
-      const mainHeading = screen.getByText("My Mission");
-      expect(mainHeading).toHaveClass("text-light-lavender");
-    });
-  });
 });

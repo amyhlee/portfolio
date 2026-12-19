@@ -25,25 +25,25 @@ export default function Home() {
             <TabsList variant="line" className="h-auto gap-4">
               <TabsTrigger
                 value="about"
-                className="text-lg font-medium font-body px-6 py-3 data-[state=active]:text-light-lavender"
+                className="text-lg font-medium font-body px-6 py-3 data-[state=active]:text-white"
               >
                 About
               </TabsTrigger>
               <TabsTrigger
                 value="projects"
-                className="text-lg font-medium font-body px-6 py-3 data-[state=active]:text-light-lavender"
+                className="text-lg font-medium font-body px-6 py-3 data-[state=active]:text-white"
               >
                 Projects
               </TabsTrigger>
               <TabsTrigger
                 value="skills"
-                className="text-lg font-medium font-body px-6 py-3 data-[state=active]:text-light-lavender"
+                className="text-lg font-medium font-body px-6 py-3 data-[state=active]:text-white"
               >
                 Skills
               </TabsTrigger>
               <TabsTrigger
                 value="contact"
-                className="text-lg font-medium font-body px-6 py-3 data-[state=active]:text-light-lavender"
+                className="text-lg font-medium font-body px-6 py-3 data-[state=active]:text-white"
               >
                 Contact
               </TabsTrigger>

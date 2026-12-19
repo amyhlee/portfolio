@@ -64,9 +64,9 @@ Inspired by the structure and polish of rho.co. Build an original implementation
 - Scrolling down, the page transitions from black to white. The dots carry over and switch to dark.
 - White section: employers row, then "Selected work" as a card grid. Each card has a short visual, a title, a one-line description, and links to a case-study page.
 - Later the page returns to black for skills and contact.
-- Keep the existing lavender palette as the accent instead of Rho's mint. Use design tokens, not inline hex.
+- Monochrome palette: black, white, and greys. No lavender or other accent color. Use design tokens, not inline hex.
 - Typography: Geist for headings and body, Geist Mono for small uppercase labels. Rho's fonts are commercial, so do not use them.
-- Text is white on dark sections and black on light sections. Lavender is for accents only (primary button, icons).
+- Text is white on dark sections and black on light sections. The primary button is white on dark sections.
 - Single scrolling page with anchored sections replaces the tabs.
 
 ## Engineering guardrails
