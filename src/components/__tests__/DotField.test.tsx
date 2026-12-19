@@ -1,6 +1,12 @@
 import { render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createField, DotField, stepField } from "../DotField";
+import {
+  createField,
+  DotField,
+  expansionFor,
+  type Frame,
+  stepField,
+} from "../DotField";
 
 const offscreen = { x: -10_000, y: -10_000 };
 
@@ -42,8 +48,8 @@ describe("createField", () => {
   it("places every dot inside the area", () => {
     const field = createField(800, 600);
     for (let i = 0; i < field.count; i++) {
-      expect(field.home[i * 2]).toBeLessThanOrEqual(800);
-      expect(field.home[i * 2 + 1]).toBeLessThanOrEqual(600);
+      expect(field.anchor[i * 2]).toBeLessThanOrEqual(800);
+      expect(field.anchor[i * 2 + 1]).toBeLessThanOrEqual(600);
     }
   });
 
@@ -59,16 +65,14 @@ describe("createField", () => {
 });
 
 describe("stepField", () => {
-  const singleDot = (x: number, y: number) => {
-    const field = createField(0, 0);
-    return {
-      ...field,
-      home: new Float32Array([x, y]),
-      position: new Float32Array([x, y]),
-      velocity: new Float32Array(2),
-      count: 1,
-    };
-  };
+  const singleDot = (x: number, y: number, nx = 0, ny = 0) => ({
+    anchor: new Float32Array([x, y]),
+    normal: new Float32Array([nx, ny]),
+    reach: new Float32Array([200]),
+    position: new Float32Array([x, y]),
+    velocity: new Float32Array(2),
+    count: 1,
+  });
 
   it("pushes a dot away from a nearby pointer", () => {
     const field = singleDot(100, 100);
@@ -88,6 +92,63 @@ describe("stepField", () => {
     const field = singleDot(100, 100);
     stepField(field, { x: 500, y: 500 });
     expect(field.position[0]).toBe(100);
+  });
+});
+
+describe("frame clustering", () => {
+  const frame: Frame = { x: 200, y: 400, width: 600, height: 400 };
+  const band = 48;
+
+  const nearEdge = (x: number, y: number) => {
+    const inOuter =
+      x > frame.x - band &&
+      x < frame.x + frame.width + band &&
+      y > frame.y - band &&
+      y < frame.y + frame.height + band;
+    return (
+      inOuter &&
+      !(
+        x > frame.x &&
+        x < frame.x + frame.width &&
+        y > frame.y &&
+        y < frame.y + frame.height
+      )
+    );
+  };
+
+  it("concentrates dots in a band around the frame", () => {
+    const width = 1000;
+    const height = 1200;
+    const field = createField(width, height, frame);
+    let near = 0;
+    for (let i = 0; i < field.count; i++) {
+      if (nearEdge(field.anchor[i * 2], field.anchor[i * 2 + 1])) near++;
+    }
+    const bandArea =
+      (frame.width + band * 2) * (frame.height + band * 2) -
+      frame.width * frame.height;
+    const evenShare = bandArea / (width * height);
+
+    expect(near / field.count).toBeGreaterThan(evenShare * 2);
+  });
+
+  it("moves framing dots outward as the page scrolls", () => {
+    const field = {
+      anchor: new Float32Array([500, 390]),
+      normal: new Float32Array([0, -1]),
+      reach: new Float32Array([200]),
+      position: new Float32Array([500, 390]),
+      velocity: new Float32Array(2),
+      count: 1,
+    };
+    for (let i = 0; i < 300; i++) stepField(field, offscreen, 1);
+    expect(field.position[1]).toBeCloseTo(190, 0);
+  });
+
+  it("expands from none at the top of the page to full after scrolling", () => {
+    expect(expansionFor(0)).toBe(0);
+    expect(expansionFor(-350)).toBeCloseTo(0.5);
+    expect(expansionFor(-2000)).toBe(1);
   });
 });
 

@@ -15,9 +15,17 @@ const SWIRL = 0.6;
 const SPRING = 0.02;
 const DAMPING = 0.88;
 const OFFSCREEN = -10_000;
+const FRAME_SHARE = 0.35;
+const FRAME_THICKNESS = 48;
+const MIN_REACH = 60;
+const MAX_REACH = 420;
+const EXPANSION_DISTANCE = 700;
+const PLACEMENT_ATTEMPTS = 6;
 
 interface Field {
-  home: Float32Array;
+  anchor: Float32Array;
+  normal: Float32Array;
+  reach: Float32Array;
   position: Float32Array;
   velocity: Float32Array;
   count: number;
@@ -28,33 +36,120 @@ interface Point {
   y: number;
 }
 
-export function createField(width: number, height: number): Field {
+export interface Frame {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+const isInside = (frame: Frame, x: number, y: number) =>
+  x > frame.x &&
+  x < frame.x + frame.width &&
+  y > frame.y &&
+  y < frame.y + frame.height;
+
+function scatteredPoint(width: number, height: number, frame?: Frame) {
+  let x = Math.random() * width;
+  let y = Math.random() * height;
+
+  for (
+    let attempt = 0;
+    frame && isInside(frame, x, y) && attempt < PLACEMENT_ATTEMPTS;
+    attempt++
+  ) {
+    x = Math.random() * width;
+    y = Math.random() * height;
+  }
+
+  return { x, y, nx: 0, ny: 0 };
+}
+
+function framePoint(frame: Frame) {
+  const { x, y, width, height } = frame;
+  const offset = Math.random() ** 2 * FRAME_THICKNESS;
+  const edges = [
+    {
+      length: width,
+      at: (t: number) => ({ x: x + t * width, y: y - offset, nx: 0, ny: -1 }),
+    },
+    {
+      length: width,
+      at: (t: number) => ({
+        x: x + t * width,
+        y: y + height + offset,
+        nx: 0,
+        ny: 1,
+      }),
+    },
+    {
+      length: height,
+      at: (t: number) => ({ x: x - offset, y: y + t * height, nx: -1, ny: 0 }),
+    },
+    {
+      length: height,
+      at: (t: number) => ({
+        x: x + width + offset,
+        y: y + t * height,
+        nx: 1,
+        ny: 0,
+      }),
+    },
+  ];
+  let pick = Math.random() * 2 * (width + height);
+  const edge = edges.find((candidate) => {
+    pick -= candidate.length;
+    return pick < 0;
+  });
+
+  return (edge ?? edges[3]).at(Math.random());
+}
+
+export function createField(
+  width: number,
+  height: number,
+  frame?: Frame,
+): Field {
   const spacing = width < MOBILE_BREAKPOINT ? MOBILE_SPACING : DESKTOP_SPACING;
   const count = Math.min(
     MAX_DOTS,
     Math.floor((width * height) / (spacing * spacing)),
   );
-  const home = new Float32Array(count * 2);
+  const frameCount = frame ? Math.floor(count * FRAME_SHARE) : 0;
+  const anchor = new Float32Array(count * 2);
+  const normal = new Float32Array(count * 2);
+  const reach = new Float32Array(count);
 
   for (let i = 0; i < count; i++) {
-    home[i * 2] = Math.random() * width;
-    home[i * 2 + 1] = Math.random() * height;
+    const point =
+      frame && i < frameCount
+        ? framePoint(frame)
+        : scatteredPoint(width, height, frame);
+    anchor[i * 2] = point.x;
+    anchor[i * 2 + 1] = point.y;
+    normal[i * 2] = point.nx;
+    normal[i * 2 + 1] = point.ny;
+    reach[i] = MIN_REACH + Math.random() * (MAX_REACH - MIN_REACH);
   }
 
   return {
-    home,
-    position: home.slice(),
+    anchor,
+    normal,
+    reach,
+    position: anchor.slice(),
     velocity: new Float32Array(count * 2),
     count,
   };
 }
 
-export function stepField(field: Field, pointer: Point) {
-  const { home, position, velocity, count } = field;
+export function stepField(field: Field, pointer: Point, expansion = 0) {
+  const { anchor, normal, reach, position, velocity, count } = field;
 
   for (let i = 0; i < count; i++) {
     const ix = i * 2;
     const iy = ix + 1;
+    const homeX = anchor[ix] + normal[ix] * reach[i] * expansion;
+    const homeY = anchor[iy] + normal[iy] * reach[i] * expansion;
     const dx = position[ix] - pointer.x;
     const dy = position[iy] - pointer.y;
     const distance = Math.hypot(dx, dy);
@@ -67,13 +162,31 @@ export function stepField(field: Field, pointer: Point) {
       velocity[iy] += (ny + nx * SWIRL) * force;
     }
 
-    velocity[ix] =
-      (velocity[ix] + (home[ix] - position[ix]) * SPRING) * DAMPING;
-    velocity[iy] =
-      (velocity[iy] + (home[iy] - position[iy]) * SPRING) * DAMPING;
+    velocity[ix] = (velocity[ix] + (homeX - position[ix]) * SPRING) * DAMPING;
+    velocity[iy] = (velocity[iy] + (homeY - position[iy]) * SPRING) * DAMPING;
     position[ix] += velocity[ix];
     position[iy] += velocity[iy];
   }
+}
+
+export function expansionFor(offsetTop: number) {
+  return Math.min(Math.max(-offsetTop / EXPANSION_DISTANCE, 0), 1);
+}
+
+function measureFrame(
+  canvasRect: DOMRect,
+  frameId?: string,
+): Frame | undefined {
+  const element = frameId ? document.getElementById(frameId) : null;
+  if (!element) return undefined;
+
+  const rect = element.getBoundingClientRect();
+  return {
+    x: rect.left - canvasRect.left,
+    y: rect.top - canvasRect.top,
+    width: rect.width,
+    height: rect.height,
+  };
 }
 
 function drawField(
@@ -96,7 +209,12 @@ function drawField(
   }
 }
 
-export function DotField({ className }: { className?: string }) {
+interface DotFieldProps {
+  className?: string;
+  frameId?: string;
+}
+
+export function DotField({ className, frameId }: DotFieldProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -118,7 +236,11 @@ export function DotField({ className }: { className?: string }) {
     const render = () => drawField(context, field, width, height, color);
 
     const tick = () => {
-      stepField(field, pointer);
+      stepField(
+        field,
+        pointer,
+        expansionFor(canvas.getBoundingClientRect().top),
+      );
       render();
       frame = requestAnimationFrame(tick);
     };
@@ -142,7 +264,7 @@ export function DotField({ className }: { className?: string }) {
       canvas.height = Math.round(height * ratio);
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
       color = getComputedStyle(canvas).color;
-      field = createField(width, height);
+      field = createField(width, height, measureFrame(rect, frameId));
       render();
     };
 
@@ -195,7 +317,7 @@ export function DotField({ className }: { className?: string }) {
       );
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
-  }, []);
+  }, [frameId]);
 
   return (
     <div aria-hidden="true" className={cn("pointer-events-none", className)}>

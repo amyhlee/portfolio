@@ -11,7 +11,10 @@ export default function Hero() {
     <>
       <Navigation />
       <header className="relative isolate overflow-hidden bg-ink text-white">
-        <DotField className="absolute inset-0 -z-10 h-full w-full" />
+        <DotField
+          frameId="hero-chat"
+          className="absolute inset-0 -z-10 h-full w-full"
+        />
 
         <div className="mx-auto max-w-4xl px-6 pt-32 pb-12 text-center sm:pt-36">
           <p className="font-mono text-sm font-semibold uppercase tracking-[0.2em] text-white">

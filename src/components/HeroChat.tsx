@@ -4,6 +4,7 @@ import { ChatBot } from "@/components/ChatBot";
 export function HeroChat() {
   return (
     <section
+      id="hero-chat"
       aria-labelledby="hero-chat-title"
       className="dark rounded-3xl bg-panel p-5 text-foreground shadow-2xl ring-1 ring-white/10 sm:p-8"
     >
