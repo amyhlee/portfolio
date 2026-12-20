@@ -69,6 +69,7 @@ export const resumeKnowledge: ResumeKnowledge = {
       responsibilities: [
         "Lead frontend strategy and architecture for the web platform",
         "Evolve the core product and deliver scalable 0 to 1 initiatives end to end",
+        "Created a design token library and refactored the codebase to use it, replacing hardcoded styles with shared tokens",
         "Use AI agents for prototyping and iteration while working closely with the founders on product direction",
         "Sole developer of a Safari Web Extension for iOS that extracts page content and sends it to a backend for LLM analysis and page summaries, with an ElevenLabs speech mode and a chat with file uploads",
         "Owned the extension end to end, including releases, bug triage, monitoring, and on-call for production issues",
