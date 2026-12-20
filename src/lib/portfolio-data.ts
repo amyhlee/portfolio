@@ -149,7 +149,7 @@ export const projectsData: Project[] = [
       "Built SEO optimization systems and performance monitoring tools",
       "Redesign informed by user research, feedback, and A/B tests",
     ],
-    role: "Software Engineer, Axios Media",
+    role: "Software Engineer, Axios",
     impact:
       "40% improvement in Google search rankings and 25% higher user engagement.",
   },
