@@ -1,24 +1,22 @@
 import {
-  ArrowRightLeft,
+  BookOpen,
+  Bot,
   Compass,
   CreditCard,
-  HeartPulse,
   Layers,
   type LucideIcon,
-  MessagesSquare,
   Search,
   Sparkles,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const icons: Record<string, LucideIcon> = {
+  "ai-agent-workflow": Bot,
   "safari-ai-extension": Compass,
-  "design-token-library": Layers,
-  "portfolio-assistant": MessagesSquare,
+  "mcp-docs-platform": BookOpen,
+  "design-systems": Layers,
   "subscription-platform": CreditCard,
-  "payload-migration": ArrowRightLeft,
-  "axios-seo-search": Search,
-  "getwell-patient-interfaces": HeartPulse,
+  "performance-seo-accessibility": Search,
 };
 
 interface ProjectVisualProps {
@@ -37,8 +35,8 @@ export function ProjectVisual({ projectId, className }: ProjectVisualProps) {
         className,
       )}
     >
-      <span className="rounded-2xl bg-ink p-5 ring-1 ring-white/15">
-        <Icon className="size-10" strokeWidth={1.5} />
+      <span className="rounded-xl bg-ink p-3 ring-1 ring-white/15">
+        <Icon className="size-6" strokeWidth={1.5} />
       </span>
     </div>
   );

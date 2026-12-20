@@ -4,7 +4,7 @@ import { Section } from "./Section";
 
 export function AboutSection() {
   return (
-    <Section id="about" label="About" title="My Mission">
+    <Section id="about" label="About" title="About" hideHeader>
       <div className="space-y-12">
         <div className="grid gap-10 md:grid-cols-2">
           <div>
@@ -21,7 +21,7 @@ export function AboutSection() {
           </div>
         </div>
 
-        <ul className="grid gap-6 sm:grid-cols-3">
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {aboutData.stats.map((stat) => (
             <li key={stat.label}>
               <Card className="h-full text-center">
@@ -42,7 +42,7 @@ export function AboutSection() {
           </h3>
           <div className="grid gap-6 md:grid-cols-2">
             {aboutData.specialties.map((specialty) => (
-              <Card key={specialty.title}>
+              <Card key={specialty.title} className="md:odd:last:col-span-2">
                 <CardHeader>
                   <h4 className="font-heading text-xl font-semibold leading-none">
                     {specialty.title}

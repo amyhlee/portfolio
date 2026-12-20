@@ -47,7 +47,7 @@ export function WorkSection() {
               href={`/work/${project.id}`}
               className="group flex h-full flex-col rounded-3xl border border-border bg-card p-3 text-card-foreground transition-shadow hover:shadow-xl"
             >
-              <ProjectVisual projectId={project.id} className="aspect-[4/3]" />
+              <ProjectVisual projectId={project.id} className="aspect-[4/1]" />
               <div className="flex flex-1 flex-col p-4">
                 <h3 className="font-heading text-xl font-medium">
                   {project.title}

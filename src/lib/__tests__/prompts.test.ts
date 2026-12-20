@@ -14,6 +14,7 @@ const notInBackground = [
   "GraphQL",
   "LangChain",
   "FastAPI",
+  "Pandas",
 ];
 
 describe("chat system prompt", () => {
@@ -51,7 +52,7 @@ describe("chat system prompt", () => {
   it("includes the NDA rule for the confidential employer", () => {
     expect(prompt).toContain("# CONFIDENTIALITY");
     expect(prompt).toContain(
-      "Work at Stealth AI fintech startup is covered by an NDA",
+      "Work at Stealth AI Fintech Startup is covered by an NDA",
     );
     expect(prompt).toContain("you signed an NDA and cannot disclose it");
   });
@@ -64,6 +65,21 @@ describe("chat system prompt", () => {
     for (const technology of notInBackground) {
       expect(knowledge).not.toMatch(new RegExp(`\\b${technology}\\b`));
     }
+  });
+});
+
+describe("resume corrections", () => {
+  const siteText = JSON.stringify(projectsData);
+
+  it("uses the 5x productivity claim, never 10x", () => {
+    expect(knowledge).toContain("5x");
+    expect(`${knowledge}${siteText}`).not.toMatch(/\b10x\b/i);
+  });
+
+  it("never describes building or training LLMs", () => {
+    expect(`${knowledge}${siteText}`).not.toMatch(
+      /\b(building|train(ing)?) (an )?LLMs?\b(?!-)/i,
+    );
   });
 });
 
@@ -90,17 +106,10 @@ describe("resume knowledge", () => {
     expect(roleAndProjectTechnologies).not.toContain("Docker");
   });
 
-  it("keeps site projects to employers from the resume", () => {
-    const companies = employers.map((company) => company.toLowerCase());
-    const projectEmployers = projectsData
-      .map((project) => project.role?.split(", ")[1]?.toLowerCase())
-      .filter((employer) => employer !== undefined);
-
-    expect(projectEmployers.length).toBeGreaterThan(0);
-    for (const employer of projectEmployers) {
-      expect(companies.some((company) => company.includes(employer))).toBe(
-        true,
-      );
+  it("keeps employer names off the project cards", () => {
+    const siteText = JSON.stringify(projectsData).toLowerCase();
+    for (const employer of employers) {
+      expect(siteText).not.toContain(employer.toLowerCase());
     }
   });
 });

@@ -25,6 +25,16 @@ Stack: Next.js 16 (App Router), React 19 with the React Compiler, TypeScript, Ta
 - Docker is light usage (maintaining Docker config files). Do not present it as a headline skill.
 - JWT is a skill, and Amy confirmed it for the GNOMI Safari extension (JWT-based auth). Never attach it to any other company or project.
 - If asked to name the stealth startup, the chat says Amy signed an NDA and cannot disclose it. This is a fixed answer in `guardrails.ts` and a rule in the prompt.
+- Productivity claim is 5x (5 days to 1). Never 10x.
+- Amy integrates LLMs into products. Never say she builds or trains LLMs.
+- Safari extension: Amy was the sole developer of the extension. She did not build the backend LLM API. She contributed to the web app's voice chat but was not its sole developer.
+- GetWell: contributing team member. Refinery29 migration: part of the team, not the lead. Sole engineer only on the Trinity Audio integration.
+- Amy did GEO at GNOMI. Present it as part of her performance and SEO work.
+- Project cards and case studies describe what Amy did without naming employers. Employer names appear only in the Experience section and the employer ticker.
+- Amy has done performance, SEO, and accessibility work in every role.
+- The AI agent workflow has been used at her last two companies, customized for each role.
+- Amy delivered the subscription MVP ahead of launch. No user or revenue numbers anywhere, and never frame it negatively (do not say it never launched or the company was pre-seed). Keep the focus on what she built.
+- Dates use a three-letter month and year (Mar 2026 – Present).
 - The only personal fact the chat shares is Amy's favorite food: croissants (`personalInfo.favoriteFood`). Other personal questions stay declined.
 - The site and the chat must never disagree. Both read from `src/lib/resume-knowledge.ts` where possible.
 
@@ -112,7 +122,5 @@ Install: `bun install`. Dev: `bun run dev`. Lint: `bun run lint`. Tests: `bun ru
 ## Open questions for Amy
 
 - Confirm the technology tags on each project card. They are conservative and based only on the resume.
-- Field of study for the SFSU degree.
-- Whether to add Tailwind, Redux, or other skills back to the list.
 - Screenshots or short recordings for any project cards.
 - Whether the docs assistant RAG project (see PLAN.md) will be added as a featured project.

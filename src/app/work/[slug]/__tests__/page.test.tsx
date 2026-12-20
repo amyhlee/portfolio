@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { projectsData } from "@/lib/portfolio-data";
 import CaseStudyPage, { generateMetadata, generateStaticParams } from "../page";
@@ -34,22 +34,21 @@ describe("Case study page", () => {
     }
   });
 
-  it("shows the outcome only when one is documented", async () => {
-    const withoutImpact = projectsData.find((project) => !project.impact);
-    const withImpact = projectsData.find((project) => project.impact);
+  it.each(projectsData)(
+    "shows the $id outcome only when one is documented",
+    async (project) => {
+      await renderCaseStudy(project.id);
+      const heading = screen.queryByRole("heading", { name: "Outcome" });
 
-    await renderCaseStudy(withImpact?.id ?? "");
-    expect(
-      screen.getByRole("heading", { name: "Outcome" }),
-    ).toBeInTheDocument();
-    expect(screen.getByText(withImpact?.impact ?? "")).toBeInTheDocument();
+      if (!project.impact) {
+        expect(heading).not.toBeInTheDocument();
+        return;
+      }
 
-    cleanup();
-    await renderCaseStudy(withoutImpact?.id ?? "");
-    expect(
-      screen.queryByRole("heading", { name: "Outcome" }),
-    ).not.toBeInTheDocument();
-  });
+      expect(heading).toBeInTheDocument();
+      expect(screen.getByText(project.impact)).toBeInTheDocument();
+    },
+  );
 
   it("links back to the work section", async () => {
     await renderCaseStudy(projectsData[0].id);
