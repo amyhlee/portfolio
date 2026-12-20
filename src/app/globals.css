@@ -9,6 +9,7 @@
   --color-panel: var(--panel);
   --color-dot: var(--dot);
   --color-dot-dark: var(--dot-dark);
+  --color-mint: var(--mint);
   --font-heading: var(--font-geist-sans);
   --font-body: var(--font-geist-sans);
   --font-sans: var(--font-geist-sans);
@@ -56,6 +57,7 @@
   --panel: oklch(0 0 0);
   --dot: oklch(1 0 0 / 0.8);
   --dot-dark: oklch(0.16 0 0 / 0.3);
+  --mint: rgb(106 243 217);
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
