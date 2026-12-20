@@ -59,24 +59,29 @@ export const resumeKnowledge: ResumeKnowledge = {
     yearsOfExperience,
     specialties: [
       {
-        title: "Frontend architecture and design systems",
+        title: "AI product engineering",
         description:
-          "Setting frontend strategy and architecture, and building token-based UI libraries that scale across applications.",
+          "Shipping LLM and voice AI features to production, from summaries and chat to real-time voice conversations.",
       },
       {
         title: "Full-stack product delivery",
         description:
-          "Taking products from 0 to 1, owning data models, APIs, billing, and interfaces end to end.",
+          "Taking products from 0 to 1 end to end, from the interface to the data models, APIs, and payments.",
       },
       {
-        title: "Performance, SEO, and GEO",
+        title: "Frontend architecture and design systems",
         description:
-          "Leading performance work with Core Web Vitals and Lighthouse, and making content discoverable in search and AI answer engines.",
+          "Scalable frontend architecture and token-based design systems that keep products consistent and fast to build on.",
       },
       {
-        title: "AI product features",
+        title: "Performance, SEO, and accessibility",
         description:
-          "Building LLM-powered experiences with summaries, voice, and chat, and using AI agents to prototype and iterate faster.",
+          "Fast, accessible products that rank in search and show up in AI answer engines.",
+      },
+      {
+        title: "AI-accelerated delivery",
+        description:
+          "Custom AI agent workflows that take features from ticket to tested code 5x faster, with my review on every architectural decision.",
       },
     ],
     favoriteFood: "croissants",
@@ -365,7 +370,7 @@ export const resumeKnowledge: ResumeKnowledge = {
       name: "Subscription MVP with Stripe billing",
       company: "Stealth AI Fintech Startup",
       description:
-        "A subscription web app specced directly with the founder and delivered in 7 days, with Amy as the sole engineer using her AI agent workflow. Stripe webhook events are routed through Google Pub/Sub with idempotent processing, so late, out-of-order, or duplicate events never charge someone incorrectly or double-count. It handles subscriptions, upgrades, cancellations, and failed payments. The company was pre-seed and had not launched, so there are no user or revenue numbers. The employer is under NDA, so no product details are shared.",
+        "A subscription web app specced directly with the founder and delivered in 7 days, with Amy as the sole engineer using her AI agent workflow. Stripe webhook events are routed through Google Pub/Sub with idempotent processing, so late, out-of-order, or duplicate events never charge someone incorrectly or double-count. It handles subscriptions, upgrades, cancellations, and failed payments. Amy decided what to build by focusing on the shortest path to a revenue-ready MVP: core data models, APIs, and Stripe billing with webhook-driven handling. She knew it was working because subscriptions moved through their lifecycle correctly in real time, with plans, upgrades, and cancellations reflected in the app without manual fixes. She delivered it ahead of launch. Never share user or revenue numbers, and never describe the product as unlaunched or the company as early or small; keep the focus on what Amy built. The employer is under NDA, so no product details are shared.",
       technologies: [
         "React",
         "Next.js",

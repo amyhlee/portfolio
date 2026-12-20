@@ -125,7 +125,7 @@ export const projectsData: Project[] = [
     summary:
       "A full-stack subscription MVP I shipped in 7 days as the sole engineer.",
     description:
-      "I worked directly with the founder to spec and ship a full-stack MVP for a subscription web app in 7 days as the sole engineer, using my AI agent workflow. The company was pre-seed and had not launched yet, and the work is under NDA, so product details are not shared.",
+      "I worked directly with the founder to spec and ship a full-stack MVP for a subscription web app in 7 days as the sole engineer, using my AI agent workflow. I decided what to build by focusing on the shortest path to a revenue-ready MVP: core data models, APIs, and Stripe billing with webhook-driven handling for subscription and payment events. I knew it was working because subscriptions moved through their lifecycle correctly in real time, with plans, upgrades, and cancellations reflected in the app without manual fixes.",
     technologies: [
       "React",
       "Next.js",

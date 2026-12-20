@@ -42,7 +42,7 @@ export function AboutSection() {
           </h3>
           <div className="grid gap-6 md:grid-cols-2">
             {aboutData.specialties.map((specialty) => (
-              <Card key={specialty.title}>
+              <Card key={specialty.title} className="md:odd:last:col-span-2">
                 <CardHeader>
                   <h4 className="font-heading text-xl font-semibold leading-none">
                     {specialty.title}

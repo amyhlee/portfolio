@@ -33,7 +33,7 @@ Stack: Next.js 16 (App Router), React 19 with the React Compiler, TypeScript, Ta
 - Project cards and case studies describe what Amy did without naming employers. Employer names appear only in the Experience section and the employer ticker.
 - Amy has done performance, SEO, and accessibility work in every role.
 - The AI agent workflow has been used at her last two companies, customized for each role.
-- The stealth startup was pre-seed and had not launched. No user or revenue numbers anywhere.
+- Amy delivered the subscription MVP ahead of launch. No user or revenue numbers anywhere, and never frame it negatively (do not say it never launched or the company was pre-seed). Keep the focus on what she built.
 - Dates use a three-letter month and year (Mar 2026 – Present).
 - The only personal fact the chat shares is Amy's favorite food: croissants (`personalInfo.favoriteFood`). Other personal questions stay declined.
 - The site and the chat must never disagree. Both read from `src/lib/resume-knowledge.ts` where possible.
