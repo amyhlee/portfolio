@@ -338,10 +338,10 @@ export const resumeKnowledge: ResumeKnowledge = {
       outcomes: [],
     },
     {
-      name: "MCP documentation platform",
+      name: "MCP developer documentation platform",
       company: "GNOMI",
       description:
-        "An MCP documentation site built and launched from 0 to 1 in 24 hours to support a partnership with an enterprise company.",
+        "A developer documentation platform for an MCP server with real-time research and Q&A, delivered from 0 to 1 in 24 hours so an enterprise partner could start building on it, unlocking the partnership. Amy built the documentation platform, not the MCP server itself. Do not name the company or link to the docs.",
       technologies: ["MCP"],
       outcomes: ["Unlocked an enterprise partnership"],
     },
