@@ -165,9 +165,11 @@ export const resumeKnowledge: ResumeKnowledge = {
         "Express",
         "Next.js API Routes",
         "PostgreSQL",
+        "Prisma",
         "MongoDB",
         "Redis",
         "Elasticsearch",
+        "Google Pub/Sub",
         "Stripe",
         "JWT",
         "Payload CMS",
@@ -175,7 +177,15 @@ export const resumeKnowledge: ResumeKnowledge = {
     },
     {
       category: "Infrastructure",
-      skills: ["AWS", "Docker", "Fastly CDN", "CircleCI", "Git", "GitHub"],
+      skills: [
+        "AWS",
+        "Pulumi",
+        "Docker",
+        "Fastly CDN",
+        "CircleCI",
+        "Git",
+        "GitHub",
+      ],
     },
     {
       category: "AI tools",
