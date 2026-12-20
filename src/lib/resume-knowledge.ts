@@ -168,7 +168,16 @@ export const resumeKnowledge: ResumeKnowledge = {
   technicalSkills: [
     {
       category: "Frontend",
-      skills: ["React", "TypeScript", "JavaScript", "Next.js"],
+      skills: [
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "Next.js",
+        "Tailwind CSS",
+        "Jotai",
+        "Zod",
+        "Webpack",
+      ],
     },
     {
       category: "Backend",
