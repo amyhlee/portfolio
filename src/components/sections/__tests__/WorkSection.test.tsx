@@ -15,8 +15,8 @@ describe("WorkSection", () => {
     const heading = screen.getByRole("heading", {
       name: "Teams I've built with",
     });
-    const list = heading.nextElementSibling as HTMLElement;
-    const names = within(list)
+    const ticker = heading.nextElementSibling as HTMLElement;
+    const names = within(ticker)
       .getAllByRole("listitem")
       .map((item) => item.textContent);
     expect(names).toEqual(employers);
