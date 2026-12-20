@@ -81,19 +81,6 @@ describe("resume corrections", () => {
       /\b(building|train(ing)?) (an )?LLMs?\b(?!-)/i,
     );
   });
-
-  it("keeps GEO off every role and project", () => {
-    const entries = [
-      ...resumeKnowledge.workExperience.flatMap(
-        (role) => role.responsibilities,
-      ),
-      ...resumeKnowledge.projects.map((project) => project.description),
-      siteText,
-    ];
-    for (const entry of entries) {
-      expect(entry).not.toMatch(/\bGEO\b/);
-    }
-  });
 });
 
 describe("resume knowledge", () => {
@@ -119,17 +106,10 @@ describe("resume knowledge", () => {
     expect(roleAndProjectTechnologies).not.toContain("Docker");
   });
 
-  it("keeps site projects to employers from the resume", () => {
-    const companies = employers.map((company) => company.toLowerCase());
-    const projectEmployers = projectsData
-      .map((project) => project.role?.split(", ")[1]?.toLowerCase())
-      .filter((employer) => employer !== undefined);
-
-    expect(projectEmployers.length).toBeGreaterThan(0);
-    for (const employer of projectEmployers) {
-      expect(companies.some((company) => company.includes(employer))).toBe(
-        true,
-      );
+  it("keeps employer names off the project cards", () => {
+    const siteText = JSON.stringify(projectsData).toLowerCase();
+    for (const employer of employers) {
+      expect(siteText).not.toContain(employer.toLowerCase());
     }
   });
 });

@@ -3,7 +3,7 @@ import type { SuggestedQuestion } from "@/types/chat";
 export const suggestedQuestions: SuggestedQuestion[] = [
   {
     id: "exp-1",
-    text: "What are you working on at GNOMI?",
+    text: "What are you working on now?",
     category: "experience",
   },
   {

@@ -29,7 +29,10 @@ Stack: Next.js 16 (App Router), React 19 with the React Compiler, TypeScript, Ta
 - Amy integrates LLMs into products. Never say she builds or trains LLMs.
 - Safari extension: Amy was the sole developer of the extension. She did not build the backend LLM API. She contributed to the web app's voice chat but was not its sole developer.
 - GetWell: contributing team member. Refinery29 migration: part of the team, not the lead. Sole engineer only on the Trinity Audio integration.
-- GEO stays a generic specialty. Never tie it to a company, role, or project.
+- Amy did GEO at GNOMI. Present it as part of her performance and SEO work.
+- Project cards and case studies describe what Amy did without naming employers. Employer names appear only in the Experience section and the employer ticker.
+- Amy has done performance, SEO, and accessibility work in every role.
+- The AI agent workflow has been used at her last two companies, customized for each role.
 - The stealth startup was pre-seed and had not launched. No user or revenue numbers anywhere.
 - Dates use a three-letter month and year (Mar 2026 – Present).
 - The only personal fact the chat shares is Amy's favorite food: croissants (`personalInfo.favoriteFood`). Other personal questions stay declined.

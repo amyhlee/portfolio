@@ -14,9 +14,9 @@ const icons: Record<string, LucideIcon> = {
   "ai-agent-workflow": Bot,
   "safari-ai-extension": Compass,
   "mcp-docs-platform": BookOpen,
-  "design-token-library": Layers,
+  "design-systems": Layers,
   "subscription-platform": CreditCard,
-  "axios-seo-search": Search,
+  "performance-seo-accessibility": Search,
 };
 
 interface ProjectVisualProps {

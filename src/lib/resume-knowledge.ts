@@ -237,20 +237,6 @@ export const resumeKnowledge: ResumeKnowledge = {
       ],
     },
     {
-      category: "AI",
-      skills: [
-        "LLM Integration",
-        "Voice AI",
-        "AI Agents",
-        "MCP",
-        "Anthropic API",
-        "ElevenLabs",
-        "Claude Code",
-        "Cursor",
-        "Codex",
-      ],
-    },
-    {
       category: "Infra, Testing & Integrations",
       skills: [
         "AWS",
@@ -268,13 +254,27 @@ export const resumeKnowledge: ResumeKnowledge = {
         "GitHub",
       ],
     },
+    {
+      category: "AI",
+      skills: [
+        "LLM Integration",
+        "Voice AI",
+        "AI Agents",
+        "MCP",
+        "Anthropic API",
+        "ElevenLabs",
+        "Claude Code",
+        "Cursor",
+        "Codex",
+      ],
+    },
   ],
   projects: [
     {
       name: "AI agent workflow",
       company: "GNOMI",
       description:
-        "A custom workflow of AI agents built around Claude Code, which Amy uses daily. It connects to Jira and Figma through MCP, so picking up a task pulls in the ticket and the matching designs automatically. It automates context gathering, scaffolding, implementation, tests, and iteration. Anything involving architecture, data models, or how a system fails is a hard stop that comes back to Amy for a decision before work continues. Agents do the repetitive work, and she keeps the judgment calls. She also used it to build the stealth startup's MVP in 7 days.",
+        "A custom workflow of AI agents built around Claude Code, which Amy uses daily. It connects to Jira and Figma through MCP, so picking up a task pulls in the ticket and the matching designs automatically. It automates context gathering, scaffolding, implementation, tests, and iteration. Anything involving architecture, data models, or how a system fails is a hard stop that comes back to Amy for a decision before work continues. Agents do the repetitive work, and she keeps the judgment calls. She has used it at her last two companies, customizing it for each role, and used it to build the stealth startup's MVP in 7 days.",
       technologies: ["Claude Code", "MCP", "Jira", "Figma"],
       outcomes: [
         "A feature that used to take 5 days now takes 1, a 5x faster delivery",
@@ -344,7 +344,7 @@ export const resumeKnowledge: ResumeKnowledge = {
       name: "Token-based design system",
       company: "GNOMI",
       description:
-        "A UI library built on design tokens, with 800 components migrated to it across all frontend apps, replacing hardcoded styles with shared tokens.",
+        "Amy architected a token-based design system as the sole developer and migrated 800 components to it across all frontend apps, replacing hardcoded styles with shared tokens. Earlier, at Axios, she shaped the shared design system and component library as a core member of the UI guild.",
       technologies: ["Design tokens", "Tailwind CSS", "React", "TypeScript"],
       outcomes: [
         "Migrated 800 components to the token-based design system",

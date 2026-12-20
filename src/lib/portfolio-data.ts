@@ -24,8 +24,11 @@ export const aboutData: About = {
   stats: [
     { value: "5x", label: "Faster delivery with my AI agent workflow" },
     { value: "7 days", label: "To a full-stack MVP as the sole engineer" },
-    { value: "30 → 90", label: "Lighthouse scores at Axios" },
-    { value: "50M+", label: "Patient interactions a year at GetWell" },
+    { value: "30 → 90", label: "Lighthouse scores on a national news site" },
+    {
+      value: "50M+",
+      label: "Patient interactions a year on hospital bedside dashboards",
+    },
   ],
   specialties: resumeKnowledge.personalInfo.specialties,
 };
@@ -35,18 +38,19 @@ export const projectsData: Project[] = [
     id: "ai-agent-workflow",
     title: "AI agent workflow",
     summary:
-      "A custom AI agent workflow I built that takes features from Jira ticket to tested code, making delivery 5x faster.",
+      "A custom AI agent workflow I built and tailor to each role, taking features from ticket to tested code 5x faster.",
     description:
-      "I built a custom workflow of AI agents around Claude Code that I use every day. It connects to Jira and Figma through MCP, so when I pick up a task it pulls in the ticket and the matching designs automatically, then handles context gathering, scaffolding, implementation, tests, and iteration. Decisions about architecture, data models, and how a system fails come back to me before work continues.",
+      "I built a custom workflow of AI agents around Claude Code and have run it at my last two companies, customizing it for each role. It connects to Jira and Figma through MCP, so when I pick up a task it pulls in the ticket and the matching designs automatically, then handles context gathering, scaffolding, implementation, tests, and iteration. Decisions about architecture, data models, and how a system fails come back to me before work continues.",
     technologies: ["Claude Code", "MCP", "Jira", "Figma"],
     highlights: [
       "Pulls the Jira ticket and matching Figma designs through MCP when I pick up a task",
       "Automates context gathering, scaffolding, implementation, tests, and iteration",
       "Hard stops for my review on architecture, data models, and failure handling",
+      "Customized for each role and used at my last two companies",
     ],
-    role: "Senior Software Engineer, GNOMI",
+    role: "Creator",
     impact:
-      "A feature that used to take 5 days now ships in 1. The agents handle the repetitive work and I keep the judgment calls. I also used the workflow to ship a full-stack MVP in 7 days as the sole engineer at a stealth AI fintech startup.",
+      "A feature that used to take 5 days now ships in 1. With it, I shipped a full-stack subscription MVP in 7 days as the sole engineer. The agents handle the repetitive work, and I keep the judgment calls.",
   },
   {
     id: "safari-ai-extension",
@@ -79,7 +83,7 @@ export const projectsData: Project[] = [
       "Tested with Vitest and React Testing Library, bundled with Webpack 5",
       "Monitored the full path from client to backend to third-party APIs: extraction breaking on unusual sites, LLM errors and latency, and speech or upload problems",
     ],
-    role: "Sole developer, GNOMI",
+    role: "Sole developer",
     impact:
       "I diagnosed and shipped fixes fast as the on-call engineer. Running it alone taught me to design for failure up front: pages that blocked extraction got fallbacks that still gave the LLM enough context for a useful summary, and every external dependency got clear error handling and monitoring.",
   },
@@ -89,29 +93,29 @@ export const projectsData: Project[] = [
     summary:
       "An MCP documentation platform I took from 0 to 1 in 24 hours to unlock an enterprise partnership.",
     description:
-      "To unlock an enterprise partnership at GNOMI, I built and launched an MCP documentation platform from 0 to 1 in 24 hours.",
+      "To unlock an enterprise partnership, I built and launched an MCP documentation platform from 0 to 1 in 24 hours.",
     technologies: ["MCP"],
     highlights: [
       "Built and launched from 0 to 1 in 24 hours",
       "Delivered to support a partnership with an enterprise company",
     ],
-    role: "Senior Software Engineer, GNOMI",
+    role: "Senior Software Engineer",
     impact: "Unlocked an enterprise partnership.",
   },
   {
-    id: "design-token-library",
-    title: "Token-based design system",
+    id: "design-systems",
+    title: "Design systems",
     summary:
-      "Architected a token-based design system and migrated 800 components across all of GNOMI's frontend apps.",
+      "Architected a token-based design system as the sole developer and migrated 800 components to it.",
     description:
-      "At GNOMI, I architected a token-based design system and migrated 800 components to it across all frontend apps, replacing hardcoded styles with shared tokens.",
+      "I architected a token-based design system as the sole developer and migrated 800 components to it across all frontend apps, replacing hardcoded styles with shared tokens. Earlier in my career, I shaped a shared design system and component library as a core member of a UI guild.",
     technologies: ["Design tokens", "Tailwind CSS", "React", "TypeScript"],
     highlights: [
-      "Created a UI library built on a token-based design system",
-      "Refactored components to use shared tokens instead of hardcoded styles",
-      "Migrated 800 components across all frontend apps",
+      "Architected a token-based design system as the sole developer",
+      "Migrated 800 components across all frontend apps, replacing hardcoded styles with shared tokens",
+      "Shaped a shared design system and component library as a core member of a UI guild",
     ],
-    role: "Senior Software Engineer, GNOMI",
+    role: "Sole developer",
     impact:
       "Consistent branding across every app, and faster iteration on new features.",
   },
@@ -121,7 +125,7 @@ export const projectsData: Project[] = [
     summary:
       "A full-stack subscription MVP I shipped in 7 days as the sole engineer.",
     description:
-      "At a stealth AI fintech startup, I worked directly with the founder to spec and ship a full-stack MVP for a subscription web app in 7 days as the sole engineer, using my AI agent workflow. The company was pre-seed and had not launched yet. The employer is under NDA, so product details are not shared.",
+      "I worked directly with the founder to spec and ship a full-stack MVP for a subscription web app in 7 days as the sole engineer, using my AI agent workflow. The company was pre-seed and had not launched yet, and the work is under NDA, so product details are not shared.",
     technologies: [
       "React",
       "Next.js",
@@ -140,21 +144,22 @@ export const projectsData: Project[] = [
       "Data models with Prisma on PostgreSQL, Redis, and infrastructure as code with Pulumi",
       "Re-architected the frontend into reusable hooks and services, with full responsiveness and accessibility support",
     ],
-    role: "Senior Software Engineer, Stealth AI Fintech Startup",
+    role: "Sole engineer",
     impact:
       "Payments stayed accurate in real time. Next time, I would design the event schema to support replaying past events, which makes debugging and backfills easier as the product grows.",
   },
   {
-    id: "axios-seo-search",
-    title: "Performance, SEO, and search at Axios",
-    summary:
-      "Led the performance team from Lighthouse 30 to 90 and drove a 40% gain in Google search rankings.",
+    id: "performance-seo-accessibility",
+    title: "Performance, SEO, and accessibility",
+    summary: `${yearsOfExperience}+ years making products fast, findable, and accessible, including Lighthouse scores from 30 to 90 and a 40% gain in Google rankings.`,
     description:
-      "At Axios, I led the performance team, engineered technical SEO infrastructure, led the replacement of Google site search with Elasticsearch, and led a redesign driven by A/B testing.",
+      "Performance, SEO, and accessibility have been part of every role I've had. I've led a performance team, engineered technical SEO infrastructure and performance monitoring, replaced site search with Elasticsearch, and led a redesign driven by A/B testing. Most recently I've added GEO, so content is discoverable in AI answer engines as well as search.",
     technologies: [
       "Core Web Vitals",
       "Lighthouse",
       "SEO",
+      "GEO",
+      "Accessibility",
       "Elasticsearch",
       "A/B testing",
       "Fastly CDN",
@@ -162,12 +167,13 @@ export const projectsData: Project[] = [
     ],
     highlights: [
       "Led a performance team of three, improving Core Web Vitals and raising Lighthouse performance scores from 30 to 90 on key pages",
-      "Engineered technical SEO infrastructure and performance monitoring, taking Axios from barely showing up in Google search to consistent rankings",
-      "Replaced Google site search with Elasticsearch on local homepages for faster, more relevant results and higher user interaction",
-      "Led a redesign driven by A/B testing, user research, and direct customer feedback",
-      "Core member of the UI guild and a major contributor to the shared design system and component library",
+      "Engineered technical SEO infrastructure and performance monitoring that took a national news site from barely showing up in Google search to consistent rankings",
+      "Replaced Google site search with Elasticsearch for faster, more relevant results",
+      "Led a redesign driven by A/B testing, user research, and direct customer feedback, increasing user engagement by 25%",
+      "Built accessibility into the products I shipped, from hospital bedside dashboards to full accessibility support in a subscription web app",
+      "GEO work that makes content discoverable in AI answer engines",
     ],
-    role: "Software Engineer, Axios",
+    role: "Across every role",
     impact:
       "Lighthouse scores from 30 to 90, a 40% improvement in Google search rankings, and 25% higher user engagement.",
   },
