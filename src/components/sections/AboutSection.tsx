@@ -4,7 +4,7 @@ import { Section } from "./Section";
 
 export function AboutSection() {
   return (
-    <Section id="about" label="About" title="My Mission">
+    <Section id="about" label="About" title="Who I Am">
       <div className="space-y-12">
         <div className="grid gap-10 md:grid-cols-2">
           <div>

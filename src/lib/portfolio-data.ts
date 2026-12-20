@@ -19,15 +19,15 @@ export const siteData: SiteContent = {
 
 export const aboutData: About = {
   mission:
-    "I'm a senior full-stack engineer with a frontend focus, with experience across media, health tech, and fintech. I lead frontend architecture, ship 0 to 1 products end to end, and use AI agents to prototype and iterate faster.",
-  bio: "I started on the frontend at GetWell, building HIPAA-compliant patient interfaces with clinical teams. At Axios I led a redesign shaped by user research and A/B testing, and built SEO systems that improved Google search rankings by 40%. At Refinery29 I built the infrastructure that migrated content from WordPress to Payload CMS with zero data loss. At a stealth fintech startup I architected Stripe subscription billing for a production-ready MVP. Now at GNOMI I lead frontend architecture and work with the founders on product direction.",
+    "I turn ideas into shipped AI products, from the first spec with founders to production, and I own them after launch.",
+  bio: `I'm a senior full-stack engineer with ${yearsOfExperience}+ years across healthcare, media, and fintech, most recently at early-stage AI startups. I build products end to end, from the interface to the data models, APIs, and payments behind it, and I ship LLM and voice AI features to production. I'm driven by real deadlines and see work through to the finish, from MVPs shipped in days to a platform delivered in 24 hours. I communicate clearly and thrive on cross-team collaboration, from founders to users.`,
   stats: [
-    { value: "5x", label: "Faster delivery with my AI agent workflow" },
     { value: "7 days", label: "To a full-stack MVP as the sole engineer" },
-    { value: "30 → 90", label: "Lighthouse scores on a national news site" },
+    { value: "30 → 90", label: "Lighthouse performance gain on key pages" },
+    { value: "50M+", label: "Patient interactions a year at GetWell" },
     {
-      value: "50M+",
-      label: "Patient interactions a year on hospital bedside dashboards",
+      value: "5x",
+      label: "Faster delivery with customized AI agent workflows",
     },
   ],
   specialties: resumeKnowledge.personalInfo.specialties,
