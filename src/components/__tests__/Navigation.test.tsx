@@ -4,10 +4,10 @@ import { siteData } from "@/lib/portfolio-data";
 import Navigation from "../Navigation";
 
 describe("Navigation", () => {
-  it("shows the name as a link home", () => {
+  it("links the name to the Interview me chat", () => {
     render(<Navigation />);
-    const home = screen.getByRole("link", { name: siteData.name });
-    expect(home).toHaveAttribute("href", "/");
+    const name = screen.getByRole("link", { name: siteData.name });
+    expect(name).toHaveAttribute("href", "/#hero-chat");
   });
 
   it("links to the contact section", () => {
