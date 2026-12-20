@@ -24,7 +24,7 @@ describe("Home page", () => {
     const sectionLinks = within(nav)
       .getAllByRole("link")
       .filter((link) => link.getAttribute("href")?.startsWith("/#"));
-    expect(sectionLinks).toHaveLength(5);
+    expect(sectionLinks).toHaveLength(6);
     for (const link of sectionLinks) {
       const id = link.getAttribute("href")?.slice(2) ?? "";
       expect(document.getElementById(id)).toBeInTheDocument();

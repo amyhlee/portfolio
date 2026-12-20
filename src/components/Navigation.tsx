@@ -17,7 +17,7 @@ export default function Navigation() {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <Link
-          href="/"
+          href="/#hero-chat"
           className="font-heading text-2xl font-semibold text-white"
         >
           {siteData.name}
