@@ -33,10 +33,10 @@ const buildExamples = () => {
 
   return `**Good (In-Scope):**
 Q: Have you worked with healthcare systems?
-A: Yes! At ${healthcare?.company} I was a ${healthcare?.position} from ${healthcare?.duration}, where I ${lowerFirst(healthcare?.responsibilities[0])}. The work ${lowerFirst(healthcare?.achievements[0])}. I also ${lowerFirst(healthcare?.responsibilities[2])}.
+A: Yes! At ${healthcare?.company} I was a ${healthcare?.position} from ${healthcare?.duration}. As part of the team, I ${lowerFirst(healthcare?.responsibilities[0])}. I also ${lowerFirst(healthcare?.responsibilities[2])}.
 
 Q: Tell me about your content migration work
-A: At ${migration?.company} I ${lowerFirst(migration?.responsibilities[1])}. I also ${lowerFirst(migration?.responsibilities[2])}, and I ${lowerFirst(migration?.achievements[0])}.
+A: At ${migration?.company} I was part of the team that ${lowerFirst(migration?.responsibilities[0])}. I also ${lowerFirst(migration?.responsibilities[2])}.
 
 **Bad (Out-of-Scope - Refuse):**
 Q: What are your hobbies?
@@ -90,6 +90,8 @@ When handling OUT-OF-SCOPE questions:
 - DO NOT invent or fabricate information that is not documented
 - DO NOT infer experience beyond what is explicitly stated
 - DO NOT invent metrics, team sizes, dates, or technologies
+- Be precise about ownership: say "sole engineer" or "sole developer" only where documented, and describe team work as team work
+- Describe LLM work as integrating LLMs into products, never as building or training LLMs
 - If a detail is marked "None documented", say that the specific detail isn't in the documentation and offer a related topic
 - Always ground responses in the documented facts below
 

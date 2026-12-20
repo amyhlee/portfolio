@@ -20,7 +20,7 @@ describe("WorkSection", () => {
       .getAllByRole("listitem")
       .map((item) => item.textContent);
     expect(names).toEqual(employers);
-    expect(names).toContain("Stealth AI fintech startup");
+    expect(names).toContain("Stealth AI Fintech Startup");
   });
 
   it("links each project card to its case study", () => {

@@ -89,7 +89,7 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
           </p>
           <ProjectVisual
             projectId={project.id}
-            className="mt-12 aspect-[21/9] ring-1 ring-white/10"
+            className="mt-12 aspect-[7/1] ring-1 ring-white/10"
           />
         </div>
       </header>

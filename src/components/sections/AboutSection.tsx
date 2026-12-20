@@ -21,7 +21,7 @@ export function AboutSection() {
           </div>
         </div>
 
-        <ul className="grid gap-6 sm:grid-cols-3">
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {aboutData.stats.map((stat) => (
             <li key={stat.label}>
               <Card className="h-full text-center">
