@@ -93,7 +93,7 @@ export const projectsData: Project[] = [
       "Created a UI library and migrated 800 components to a token-based design system.",
     description:
       "At GNOMI, I created a UI library built on design tokens and implemented the migration of 800 components to it across the frontend applications, replacing hardcoded styles with shared tokens.",
-    technologies: ["Design tokens", "React", "TypeScript"],
+    technologies: ["Design tokens", "Tailwind CSS", "React", "TypeScript"],
     highlights: [
       "Created a UI library built on a token-based design system",
       "Refactored the codebase so components use shared tokens instead of hardcoded styles",

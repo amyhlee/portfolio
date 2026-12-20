@@ -220,7 +220,7 @@ export const resumeKnowledge: ResumeKnowledge = {
       company: "GNOMI",
       description:
         "A UI library built on design tokens, with a migration of 800 components to the token-based design system across the frontend applications, replacing hardcoded styles with shared tokens.",
-      technologies: ["Design tokens", "React", "TypeScript"],
+      technologies: ["Design tokens", "Tailwind CSS", "React", "TypeScript"],
       outcomes: ["Migrated 800 components to the token-based design system"],
     },
     {
