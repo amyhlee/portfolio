@@ -70,7 +70,7 @@ export const resumeKnowledge: ResumeKnowledge = {
         "Lead frontend strategy and architecture for the web platform",
         "Evolve the core product and deliver scalable 0 to 1 initiatives end to end",
         "Use AI agents for prototyping and iteration while working closely with the founders on product direction",
-        "Sole developer of a Safari Web Extension for iOS that extracts page content and sends it to a backend for LLM analysis, with an ElevenLabs speech mode and a chat with file uploads",
+        "Sole developer of a Safari Web Extension for iOS that extracts page content and sends it to a backend for LLM analysis and page summaries, with an ElevenLabs speech mode and a chat with file uploads",
         "Owned the extension end to end, including releases, bug triage, monitoring, and on-call for production issues",
       ],
       technologies: [
@@ -218,7 +218,7 @@ export const resumeKnowledge: ResumeKnowledge = {
       name: "Safari AI extension",
       company: "GNOMI",
       description:
-        "Safari Web Extension for iOS, built alone. It extracts page content and sends it to a backend that analyzes it with an LLM, with a speech mode on ElevenLabs and a chat where users upload files or talk to the model. Built on Manifest V3 with a background service worker, content scripts, and a popup UI, shipped inside a native Swift wrapper app and translated into 19 languages.",
+        "Safari Web Extension for iOS, built alone. It extracts page content and sends it to a backend that analyzes and summarizes it with an LLM, with a speech mode on ElevenLabs and a chat where users upload files or talk to the model. Built on Manifest V3 with a background service worker, content scripts, and a popup UI, shipped inside a native Swift wrapper app and translated into 19 languages.",
       technologies: [
         "TypeScript",
         "React 19",
