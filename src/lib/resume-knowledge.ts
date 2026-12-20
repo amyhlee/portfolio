@@ -169,7 +169,7 @@ export const resumeKnowledge: ResumeKnowledge = {
       achievements: ["Migrated content to Payload CMS with zero data loss"],
     },
     {
-      company: "Axios Media",
+      company: "Axios",
       position: "Software Engineer",
       duration: "November 2022 - August 2024",
       location: "New York, NY",
@@ -342,7 +342,7 @@ export const resumeKnowledge: ResumeKnowledge = {
     },
     {
       name: "Local homepage search",
-      company: "Axios Media",
+      company: "Axios",
       description:
         "Led a project to improve search on Axios local homepages using Elasticsearch.",
       technologies: ["Elasticsearch"],
@@ -350,7 +350,7 @@ export const resumeKnowledge: ResumeKnowledge = {
     },
     {
       name: "SEO and performance systems",
-      company: "Axios Media",
+      company: "Axios",
       description:
         "Scalable SEO optimization systems and performance monitoring tools.",
       technologies: ["SEO", "Performance monitoring"],
@@ -358,7 +358,7 @@ export const resumeKnowledge: ResumeKnowledge = {
     },
     {
       name: "Frontend redesign",
-      company: "Axios Media",
+      company: "Axios",
       description:
         "Led frontend redesign initiatives driven by user research, feedback, and A/B testing.",
       technologies: ["A/B testing", "User research"],

@@ -10,6 +10,13 @@
   --color-dot: var(--dot);
   --color-dot-dark: var(--dot-dark);
   --color-mint: var(--mint);
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
   --font-heading: var(--font-geist-sans);
   --font-body: var(--font-geist-sans);
   --font-sans: var(--font-geist-sans);

@@ -2,7 +2,27 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import { employers, projectsData } from "@/lib/portfolio-data";
+import { cn } from "@/lib/utils";
 import { Section } from "./Section";
+
+const TICKER_COPIES = [0, 1, 2, 3];
+
+function EmployerList({ copy }: { copy: number }) {
+  const hidden = copy > 0;
+  return (
+    <ul
+      aria-hidden={hidden || undefined}
+      className={cn(
+        "flex shrink-0 items-center gap-x-16 pr-16 font-heading text-xl font-medium whitespace-nowrap motion-reduce:flex-wrap motion-reduce:gap-y-3 motion-reduce:whitespace-normal sm:text-2xl",
+        hidden && "motion-reduce:hidden",
+      )}
+    >
+      {employers.map((employer) => (
+        <li key={employer}>{employer}</li>
+      ))}
+    </ul>
+  );
+}
 
 export function WorkSection() {
   return (
@@ -11,11 +31,13 @@ export function WorkSection() {
         <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
           Teams I've built with
         </h3>
-        <ul className="mt-4 flex flex-wrap gap-x-10 gap-y-3 font-heading text-xl font-medium sm:text-2xl">
-          {employers.map((employer) => (
-            <li key={employer}>{employer}</li>
-          ))}
-        </ul>
+        <div className="mt-4 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] motion-reduce:[mask-image:none]">
+          <div className="flex w-max animate-marquee hover:[animation-play-state:paused] motion-reduce:w-auto motion-reduce:animate-none">
+            {TICKER_COPIES.map((copy) => (
+              <EmployerList key={copy} copy={copy} />
+            ))}
+          </div>
+        </div>
       </div>
 
       <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
