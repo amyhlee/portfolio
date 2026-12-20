@@ -15,6 +15,7 @@ export interface Specialty {
 
 export interface About {
   mission: string;
+  bio: string;
   stats: Stat[];
   specialties: Specialty[];
 }
@@ -22,6 +23,7 @@ export interface About {
 export interface Project {
   id: string;
   title: string;
+  summary: string;
   description: string;
   longDescription?: string;
   technologies: string[];
@@ -54,6 +56,21 @@ export interface Contact {
   github: string;
   linkedin: string;
   socialLinks: SocialLink[];
+}
+
+export interface SiteContent {
+  url: string;
+  name: string;
+  title: string;
+  description: string;
+}
+
+export interface HeroContent {
+  label: string;
+  headline: string;
+  summary: string;
+  email: string;
+  resumeUrl: string;
 }
 
 export interface PortfolioData {

@@ -7,25 +7,26 @@
  * - Enforces guardrails and rate limiting
  */
 
-import { NextRequest, NextResponse } from "next/server";
-import Anthropic from "@anthropic-ai/sdk";
+import Anthropic, { type ClientOptions } from "@anthropic-ai/sdk";
+import { type NextRequest, NextResponse } from "next/server";
 import { config, isUsingOpenRouter } from "@/lib/config";
-import { generateSystemPrompt } from "@/lib/prompts";
 import {
-  preFilterQuestion,
-  postFilterResponse,
-  logOutOfScopeQuestion,
+  findPresetAnswer,
   getRefusalMessage,
+  logOutOfScopeQuestion,
+  postFilterResponse,
+  preFilterQuestion,
 } from "@/lib/guardrails";
+import { generateSystemPrompt } from "@/lib/prompts";
 import { checkRateLimit, getClientIdentifier } from "@/lib/rate-limiter";
-import type { ChatRequest, ChatResponse } from "@/types/chat";
+import type { ChatRequest } from "@/types/chat";
 
 // Initialize Anthropic client
 let anthropic: Anthropic;
 
 function getAnthropicClient(): Anthropic {
   if (!anthropic) {
-    const clientConfig: any = {
+    const clientConfig: ClientOptions = {
       apiKey: config.anthropicApiKey,
     };
 
@@ -53,10 +54,11 @@ export async function POST(request: NextRequest): Promise<Response> {
           isComplete: false,
           error: {
             code: "API_KEY_NOT_CONFIGURED",
-            message: "API key not configured. Please set OPENROUTER_API_KEY in .env.local",
+            message:
+              "The chat is temporarily unavailable. Please reach out by email instead.",
           },
         },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
@@ -66,7 +68,7 @@ export async function POST(request: NextRequest): Promise<Response> {
 
     if (!rateLimit.allowed) {
       const retryAfter = Math.ceil(
-        (rateLimit.info.resetAt.getTime() - Date.now()) / 1000
+        (rateLimit.info.resetAt.getTime() - Date.now()) / 1000,
       );
 
       return NextResponse.json(
@@ -86,12 +88,12 @@ export async function POST(request: NextRequest): Promise<Response> {
             "X-RateLimit-Remaining": "0",
             "X-RateLimit-Reset": rateLimit.info.resetAt.toISOString(),
           },
-        }
+        },
       );
     }
 
     // Parse request body
-    const body = await request.json() as ChatRequest;
+    const body = (await request.json()) as ChatRequest;
     const { message, conversationHistory = [] } = body;
 
     // Validate input
@@ -105,7 +107,7 @@ export async function POST(request: NextRequest): Promise<Response> {
             message: "Message is required and must be a string",
           },
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -119,7 +121,7 @@ export async function POST(request: NextRequest): Promise<Response> {
             message: "Message cannot be empty",
           },
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -133,8 +135,13 @@ export async function POST(request: NextRequest): Promise<Response> {
             message: "Message must be 500 characters or less",
           },
         },
-        { status: 400 }
+        { status: 400 },
       );
+    }
+
+    const presetAnswer = findPresetAnswer(message);
+    if (presetAnswer) {
+      return NextResponse.json({ message: presetAnswer, isComplete: true });
     }
 
     // Apply guardrails - pre-filter question
@@ -143,7 +150,8 @@ export async function POST(request: NextRequest): Promise<Response> {
       logOutOfScopeQuestion(message, guardrailCheck.category || "unknown");
 
       const refusalMessage =
-        guardrailCheck.suggestedAlternative || getRefusalMessage(guardrailCheck.category);
+        guardrailCheck.suggestedAlternative ||
+        getRefusalMessage(guardrailCheck.category);
 
       return NextResponse.json({
         message: refusalMessage,
@@ -156,14 +164,17 @@ export async function POST(request: NextRequest): Promise<Response> {
 
     // Build messages array for Anthropic
     const messages: Anthropic.MessageParam[] = [
-      ...conversationHistory.slice(-5).map(msg => ({
-        role: msg.role === "user" ? "user" : "assistant",
-        content: msg.content
-      } as Anthropic.MessageParam)),
+      ...conversationHistory.slice(-5).map(
+        (msg) =>
+          ({
+            role: msg.role === "user" ? "user" : "assistant",
+            content: msg.content,
+          }) as Anthropic.MessageParam,
+      ),
       {
         role: "user",
-        content: message.trim()
-      }
+        content: message.trim(),
+      },
     ];
 
     // Check if using OpenRouter (needs different API format)
@@ -174,26 +185,29 @@ export async function POST(request: NextRequest): Promise<Response> {
           role: "system",
           content: systemPrompt,
         },
-        ...messages.map(msg => ({
+        ...messages.map((msg) => ({
           role: msg.role,
           content: msg.content,
         })),
       ];
 
-      const openRouterResponse = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          "Authorization": `Bearer ${config.anthropicApiKey}`,
-          "Content-Type": "application/json",
-          "HTTP-Referer": "https://amyhlee.com",
-          "X-Title": "Amy Lee Portfolio Chatbot",
+      const openRouterResponse = await fetch(
+        "https://openrouter.ai/api/v1/chat/completions",
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${config.anthropicApiKey}`,
+            "Content-Type": "application/json",
+            "HTTP-Referer": "https://amyhlee.com",
+            "X-Title": "Amy Lee Portfolio Chatbot",
+          },
+          body: JSON.stringify({
+            model: "anthropic/claude-sonnet-4.5:beta",
+            messages: openRouterMessages,
+            max_tokens: 1024,
+          }),
         },
-        body: JSON.stringify({
-          model: "anthropic/claude-sonnet-4.5:beta",
-          messages: openRouterMessages,
-          max_tokens: 1024,
-        }),
-      });
+      );
 
       if (!openRouterResponse.ok) {
         const errorText = await openRouterResponse.text();
@@ -241,7 +255,6 @@ export async function POST(request: NextRequest): Promise<Response> {
       message: responseText,
       isComplete: true,
     });
-
   } catch (error) {
     console.error("Chat API error:", error);
 
@@ -260,12 +273,13 @@ export async function POST(request: NextRequest): Promise<Response> {
             message: `API Error: ${error.message}`,
           },
         },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
     // Handle other errors
-    const errorMessage = error instanceof Error ? error.message : "Unknown error";
+    const errorMessage =
+      error instanceof Error ? error.message : "Unknown error";
     console.error("Internal error details:", errorMessage);
 
     return NextResponse.json(
@@ -277,7 +291,7 @@ export async function POST(request: NextRequest): Promise<Response> {
           message: `Error: ${errorMessage}`,
         },
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

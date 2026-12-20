@@ -11,14 +11,6 @@ interface Config {
   nodeEnv: string;
 }
 
-function getRequiredEnv(key: string): string {
-  const value = process.env[key];
-  if (!value) {
-    throw new Error(`Missing required environment variable: ${key}`);
-  }
-  return value;
-}
-
 function getOptionalEnv(key: string, defaultValue: string): string {
   return process.env[key] || defaultValue;
 }
@@ -26,10 +18,11 @@ function getOptionalEnv(key: string, defaultValue: string): string {
 // Helper to safely get API key with better error message
 function getApiKey(): string {
   // Try OPENROUTER_API_KEY first (preferred), then fall back to ANTHROPIC_API_KEY
-  const apiKey = process.env.OPENROUTER_API_KEY || process.env.ANTHROPIC_API_KEY;
+  const apiKey =
+    process.env.OPENROUTER_API_KEY || process.env.ANTHROPIC_API_KEY;
   if (!apiKey) {
     console.error(
-      "⚠️  OPENROUTER_API_KEY is not set. Please add it to your .env.local file."
+      "⚠️  OPENROUTER_API_KEY is not set. Please add it to your .env.local file.",
     );
     return ""; // Return empty string instead of throwing
   }
@@ -41,14 +34,14 @@ export const config: Config = {
   rateLimit: {
     requestsPerMinute: Number.parseInt(
       getOptionalEnv("RATE_LIMIT_REQUESTS_PER_MINUTE", "10"),
-      10
+      10,
     ),
     windowMs: Number.parseInt(
       getOptionalEnv("RATE_LIMIT_WINDOW_MS", "60000"),
-      10
-    )
+      10,
+    ),
   },
-  nodeEnv: getOptionalEnv("NODE_ENV", "development")
+  nodeEnv: getOptionalEnv("NODE_ENV", "development"),
 };
 
 /**

@@ -3,7 +3,7 @@
  * Sends conversation summary to user's email
  */
 
-import { NextRequest, NextResponse } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import type { Message } from "@/types/chat";
 
@@ -21,14 +21,17 @@ export async function POST(request: NextRequest) {
     if (!email || !messages || messages.length === 0) {
       return NextResponse.json(
         { error: "Email and messages are required" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     // Validate email format
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      return NextResponse.json({ error: "Invalid email address" }, { status: 400 });
+      return NextResponse.json(
+        { error: "Invalid email address" },
+        { status: 400 },
+      );
     }
 
     // Check for Resend API key
@@ -37,7 +40,7 @@ export async function POST(request: NextRequest) {
       console.error("RESEND_API_KEY not configured");
       return NextResponse.json(
         { error: "Email service not configured" },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
@@ -79,7 +82,7 @@ export async function POST(request: NextRequest) {
           <div style="max-width: 600px; margin: 0 auto; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
 
             <!-- Header -->
-            <div style="background: linear-gradient(135deg, #a395b3 0%, #d4c5e0 100%); padding: 30px; text-align: center;">
+            <div style="background: #141414; padding: 30px; text-align: center;">
               <h1 style="color: white; margin: 0; font-size: 24px; font-weight: 600;">
                 Your Conversation with Amy's AI Assistant
               </h1>
@@ -104,7 +107,7 @@ export async function POST(request: NextRequest) {
               <!-- Footer -->
               <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb;">
                 <p style="color: #9ca3af; font-size: 12px; margin: 0;">
-                  This conversation was exported from <a href="https://amyhlee.com" style="color: #a395b3; text-decoration: none;">amyhlee.com</a>
+                  This conversation was exported from <a href="https://amylee.vercel.app" style="color: #141414; text-decoration: underline;">amylee.vercel.app</a>
                 </p>
                 <p style="color: #9ca3af; font-size: 12px; margin: 5px 0 0 0;">
                   Want to learn more? Visit Amy's portfolio or start a new conversation!
@@ -126,7 +129,10 @@ export async function POST(request: NextRequest) {
 
     if (error) {
       console.error("Resend error:", error);
-      return NextResponse.json({ error: "Failed to send email" }, { status: 500 });
+      return NextResponse.json(
+        { error: "Failed to send email" },
+        { status: 500 },
+      );
     }
 
     return NextResponse.json({
@@ -138,7 +144,7 @@ export async function POST(request: NextRequest) {
     console.error("Email API error:", error);
     return NextResponse.json(
       { error: "Internal server error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

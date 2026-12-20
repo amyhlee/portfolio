@@ -1,7 +1,7 @@
 "use client";
 
+import { type FormEvent, type KeyboardEvent, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { useState, type FormEvent, type KeyboardEvent } from "react";
 
 interface ChatInputProps {
   onSubmit: (message: string) => void | Promise<void>;
@@ -43,7 +43,7 @@ export function ChatInput({
     // Call onSubmit
     try {
       await onSubmit(messageToSend);
-    } catch (err) {
+    } catch {
       setError("Failed to send message");
       // Restore message on error
       setMessage(messageToSend);
@@ -74,23 +74,27 @@ export function ChatInput({
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
           disabled={isLoading}
-          rows={2}
-          className={`w-full px-4 py-3 border rounded-lg resize-none focus:outline-none focus:ring-2 transition-colors ${
+          rows={4}
+          className={`w-full px-4 py-3 text-lg border rounded-lg resize-none bg-transparent text-foreground placeholder:text-muted-foreground dark:placeholder:text-white/50 focus:outline-none focus:ring-2 transition-colors ${
             isOverLimit
-              ? "border-red-500 focus:ring-red-500"
-              : "border-gray-300 focus:ring-lavender"
+              ? "border-destructive focus:ring-destructive"
+              : "border-input dark:border-white/25 focus:ring-ring dark:focus:ring-white/60"
           } ${isLoading ? "opacity-50 cursor-not-allowed" : ""}`}
           aria-label="Chat message input"
           aria-invalid={!!error || isOverLimit}
-          aria-describedby={error ? "input-error" : isNearLimit ? "char-count" : undefined}
+          aria-describedby={
+            error ? "input-error" : isNearLimit ? "char-count" : undefined
+          }
         />
 
         {/* Character counter */}
         {isNearLimit && (
           <div
             id="char-count"
-            className={`absolute bottom-2 right-2 text-xs ${
-              isOverLimit ? "text-red-600 font-semibold" : "text-gray-500"
+            className={`absolute bottom-2 right-2 text-base ${
+              isOverLimit
+                ? "text-destructive font-semibold"
+                : "text-muted-foreground"
             }`}
             aria-live="polite"
           >
@@ -103,7 +107,7 @@ export function ChatInput({
       {error && (
         <div
           id="input-error"
-          className="text-sm text-red-600"
+          className="text-lg text-destructive"
           role="alert"
           aria-live="assertive"
         >
@@ -112,15 +116,23 @@ export function ChatInput({
       )}
 
       {/* Submit button and hint */}
-      <div className="flex items-center justify-between">
-        <p className="text-xs text-gray-500">
-          Press <kbd className="px-1.5 py-0.5 bg-gray-100 border rounded text-xs">Enter</kbd> to
-          send, <kbd className="px-1.5 py-0.5 bg-gray-100 border rounded text-xs">Shift+Enter</kbd>{" "}
+      <div className="flex items-center justify-end sm:justify-between">
+        <p className="hidden text-sm text-foreground sm:block">
+          Press{" "}
+          <kbd className="px-1.5 py-0.5 bg-muted border border-border dark:border-white/25 rounded text-sm">
+            Enter
+          </kbd>{" "}
+          to send,{" "}
+          <kbd className="px-1.5 py-0.5 bg-muted border border-border dark:border-white/25 rounded text-sm">
+            Shift+Enter
+          </kbd>{" "}
           for new line
         </p>
 
         <Button
           type="submit"
+          size="lg"
+          className="h-12 bg-mint px-6 text-lg text-ink hover:bg-mint/90"
           disabled={isLoading || !message.trim() || isOverLimit}
           aria-label={isLoading ? "Sending message..." : "Send message"}
         >

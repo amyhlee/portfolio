@@ -6,6 +6,28 @@
 
 import type { GuardrailResult } from "@/types/chat";
 import { refusalTemplates } from "./prompts";
+import { resumeKnowledge } from "./resume-knowledge";
+
+const { favoriteFood } = resumeKnowledge.personalInfo;
+
+const presetAnswers = [
+  {
+    pattern:
+      /\b(name|called|which company|what company|who)\b.*\b(stealth|fintech)\b|\b(stealth|fintech)\b.*\b(name|called)\b/,
+    answer:
+      "I signed an NDA and cannot disclose the company's name. I'm happy to talk about the work itself, like the Stripe subscription billing I built for its MVP.",
+  },
+  {
+    pattern: /\bfavou?rite\b.*\bfood\b/,
+    answer: `${favoriteFood.charAt(0).toUpperCase()}${favoriteFood.slice(1)}! Happy to talk about my work too, so feel free to ask about my projects or experience.`,
+  },
+];
+
+export function findPresetAnswer(question: string): string | undefined {
+  const lowerQuestion = question.toLowerCase();
+  return presetAnswers.find(({ pattern }) => pattern.test(lowerQuestion))
+    ?.answer;
+}
 
 /**
  * Pre-filter: Check if question is appropriate before sending to LLM
@@ -36,7 +58,8 @@ export function preFilterQuestion(question: string): GuardrailResult {
         allowed: false,
         reason: "Question is too personal or inappropriate",
         category: "personal",
-        suggestedAlternative: "Ask about Amy's professional experience, technical skills, or projects instead.",
+        suggestedAlternative:
+          "Ask about Amy's professional experience, technical skills, or projects instead.",
       };
     }
   }
@@ -73,7 +96,8 @@ export function preFilterQuestion(question: string): GuardrailResult {
         allowed: false,
         reason: "Question is unrelated to professional topics",
         category: "out-of-scope",
-        suggestedAlternative: "Ask about Amy's work experience, skills, or technical projects!",
+        suggestedAlternative:
+          "Ask about Amy's work experience, skills, or technical projects!",
       };
     }
   }
@@ -117,9 +141,13 @@ export function postFilterResponse(response: string): GuardrailResult {
     "maybe",
   ];
 
-  const hasUncertainty = uncertaintyPhrases.some((phrase) => lowerResponse.includes(phrase));
+  const hasUncertainty = uncertaintyPhrases.some((phrase) =>
+    lowerResponse.includes(phrase),
+  );
   if (hasUncertainty) {
-    console.warn("Response contains uncertainty phrases, may be making up information");
+    console.warn(
+      "Response contains uncertainty phrases, may be making up information",
+    );
     // Still allow but log for monitoring
   }
 
@@ -132,11 +160,18 @@ export function postFilterResponse(response: string): GuardrailResult {
  *
  * Higher score = more confident the response is grounded in documented information
  */
-export function calculateConfidenceScore(question: string, response: string): number {
+export function calculateConfidenceScore(response: string): number {
   let score = 1.0;
 
   // Reduce score for uncertainty phrases
-  const uncertaintyPhrases = ["i think", "probably", "might", "assume", "guess", "maybe"];
+  const uncertaintyPhrases = [
+    "i think",
+    "probably",
+    "might",
+    "assume",
+    "guess",
+    "maybe",
+  ];
   const lowerResponse = response.toLowerCase();
 
   for (const phrase of uncertaintyPhrases) {
@@ -176,7 +211,10 @@ export function calculateConfidenceScore(question: string, response: string): nu
 /**
  * Log out-of-scope question for monitoring
  */
-export function logOutOfScopeQuestion(question: string, category: string): void {
+export function logOutOfScopeQuestion(
+  question: string,
+  category: string,
+): void {
   // In production, this would send to analytics/monitoring service
   console.log("[Guardrail] Out-of-scope question detected:", {
     question,

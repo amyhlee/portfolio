@@ -22,7 +22,7 @@ export default function Footer() {
     },
     {
       name: "LinkedIn",
-      href: "https://www.linkedin.com/in/leeeamy/",
+      href: "https://www.linkedin.com/in/alee29/",
       icon: (
         <svg
           className="h-5 w-5"
@@ -61,12 +61,12 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="w-full border-t border-border bg-background">
+    <footer className="w-full border-t border-border">
       <div className="mx-auto max-w-7xl px-6 py-8 md:py-12">
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
           {/* Copyright */}
           <div className="text-center md:text-left">
-            <p className="text-sm font-medium font-body" style={{ color: "#d4c5e0" }}>
+            <p className="text-sm font-medium font-body">
               &copy; {currentYear} Amy Lee. All rights reserved.
             </p>
           </div>
@@ -80,7 +80,6 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="transition-opacity hover:opacity-70"
-                style={{ color: "#d4c5e0" }}
                 aria-label={link.name}
               >
                 {link.icon}

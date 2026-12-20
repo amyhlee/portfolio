@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import Footer from "../Footer";
 
 describe("Footer Component", () => {
@@ -65,7 +65,7 @@ describe("Footer Component", () => {
       const linkedinLink = screen.getByLabelText("LinkedIn");
       expect(linkedinLink).toHaveAttribute(
         "href",
-        "https://linkedin.com/in/amyhlee",
+        "https://www.linkedin.com/in/alee29/",
       );
     });
 
@@ -113,18 +113,11 @@ describe("Footer Component", () => {
       );
       expect(emailLink).toHaveClass("transition-opacity", "hover:opacity-70");
     });
-
-    it("links have correct color styling", () => {
-      render(<Footer />);
-      const githubLink = screen.getByLabelText("GitHub");
-
-      expect(githubLink).toHaveStyle({ color: "#d4c5e0" });
-    });
   });
 
   describe("Icons", () => {
     it("renders GitHub icon", () => {
-      const { container } = render(<Footer />);
+      render(<Footer />);
       const githubLink = screen.getByLabelText("GitHub");
       const icon = githubLink.querySelector("svg");
 
@@ -134,7 +127,7 @@ describe("Footer Component", () => {
     });
 
     it("renders LinkedIn icon", () => {
-      const { container } = render(<Footer />);
+      render(<Footer />);
       const linkedinLink = screen.getByLabelText("LinkedIn");
       const icon = linkedinLink.querySelector("svg");
 
@@ -144,7 +137,7 @@ describe("Footer Component", () => {
     });
 
     it("renders Email icon", () => {
-      const { container } = render(<Footer />);
+      render(<Footer />);
       const emailLink = screen.getByLabelText("Email");
       const icon = emailLink.querySelector("svg");
 
@@ -154,7 +147,7 @@ describe("Footer Component", () => {
     });
 
     it("icons have correct fill/stroke attributes", () => {
-      const { container } = render(<Footer />);
+      render(<Footer />);
       const githubLink = screen.getByLabelText("GitHub");
       const emailLink = screen.getByLabelText("Email");
 
@@ -171,18 +164,6 @@ describe("Footer Component", () => {
   });
 
   describe("Layout", () => {
-    it("has correct footer structure classes", () => {
-      render(<Footer />);
-      const footer = screen.getByRole("contentinfo");
-
-      expect(footer).toHaveClass(
-        "w-full",
-        "border-t",
-        "border-border",
-        "bg-background",
-      );
-    });
-
     it("has correct container classes", () => {
       const { container } = render(<Footer />);
       const innerContainer = container.querySelector(".mx-auto.max-w-7xl");
@@ -285,15 +266,6 @@ describe("Footer Component", () => {
   });
 
   describe("Visual Consistency", () => {
-    it("copyright and links use same color", () => {
-      const { container } = render(<Footer />);
-      const copyright = container.querySelector(".text-sm.font-medium");
-      const githubLink = screen.getByLabelText("GitHub");
-
-      expect(copyright).toHaveStyle({ color: "rgb(212, 197, 224)" });
-      expect(githubLink).toHaveStyle({ color: "rgb(212, 197, 224)" });
-    });
-
     it("all icons have consistent sizing", () => {
       const { container } = render(<Footer />);
       const icons = container.querySelectorAll("svg");

@@ -1,23 +1,17 @@
-/**
- * Resume Knowledge Base
- *
- * Source documents:
- * - AmyLee_Resume.pdf
- * - AmyLee_CV.pdf
- * - Application answers.pdf
- *
- * This file contains structured information extracted from Amy Lee's professional documents
- * to be used by the AI chatbot for answering questions about her experience.
- */
-
 export interface WorkExperience {
   company: string;
   position: string;
   duration: string;
   location?: string;
+  confidential?: boolean;
   responsibilities: string[];
   technologies: string[];
   achievements: string[];
+}
+
+export interface Specialty {
+  title: string;
+  description: string;
 }
 
 export interface Education {
@@ -30,6 +24,7 @@ export interface Education {
 
 export interface Project {
   name: string;
+  company: string;
   description: string;
   technologies: string[];
   outcomes: string[];
@@ -45,260 +40,405 @@ export interface ResumeKnowledge {
     name: string;
     title: string;
     yearsOfExperience: number;
-    specialties: string[];
+    specialties: Specialty[];
+    favoriteFood: string;
   };
   workExperience: WorkExperience[];
   education: Education[];
   technicalSkills: TechnicalSkills[];
   projects: Project[];
-  certifications?: string[];
-  languages?: string[];
 }
 
-// Resume data extracted from PDF documents
-// NOTE: This should be populated with actual content from the PDF files
+const CAREER_START_YEAR = 2020;
+
+export const yearsOfExperience = new Date().getFullYear() - CAREER_START_YEAR;
+
 export const resumeKnowledge: ResumeKnowledge = {
   personalInfo: {
     name: "Amy Lee",
-    title: "Fullstack Engineer",
-    yearsOfExperience: 6,
+    title: "Senior Fullstack and Frontend Engineer",
+    yearsOfExperience,
     specialties: [
-      "React & TypeScript",
-      "Node.js & Backend Development",
-      "Healthcare & Compliance (HIPAA)",
-      "AI-Assisted Development",
-      "System Architecture"
-    ]
+      {
+        title: "Frontend architecture and design systems",
+        description:
+          "Setting frontend strategy and architecture, and building token-based UI libraries that scale across applications.",
+      },
+      {
+        title: "Full-stack product delivery",
+        description:
+          "Taking products from 0 to 1, owning data models, APIs, billing, and interfaces end to end.",
+      },
+      {
+        title: "Performance, SEO, and GEO",
+        description:
+          "Leading performance work with Core Web Vitals and Lighthouse, and making content discoverable in search and AI answer engines.",
+      },
+      {
+        title: "AI product features",
+        description:
+          "Building LLM-powered experiences with summaries, voice, and chat, and using AI agents to prototype and iterate faster.",
+      },
+    ],
+    favoriteFood: "croissants",
   },
   workExperience: [
     {
-      company: "GetWell",
-      position: "Fullstack Engineer",
-      duration: "May 2020 - November 2022",
-      location: "Remote",
+      company: "GNOMI",
+      position: "Senior Software Engineer",
+      duration: "March 2026 - present",
       responsibilities: [
-        "Built secure, HIPAA-compliant patient management interfaces",
-        "Integrated EHR systems and healthcare APIs",
-        "Developed features supporting 50 million patient interactions annually"
+        "Lead frontend strategy and architecture for the web platform",
+        "Evolve the core product and deliver scalable 0 to 1 initiatives end to end",
+        "Created a UI library and implemented the migration of 800 components to a token-based design system across the frontend applications",
+        "Use AI agents for prototyping and iteration while working closely with the founders on product direction",
+        "Built a multilingual (18 locales) AI news and finance web app with Next.js 16, React 19, and TypeScript, including Stripe payments, Plaid bank linking, ElevenLabs voice, and Highcharts data visualization",
+        "Tested the web app with Vitest, React Testing Library, and MSW, and deployed it on AWS Amplify",
+        "Sole developer of a Safari Web Extension for iOS that extracts page content and sends it to a backend for LLM analysis and page summaries, with an ElevenLabs speech mode and a chat with file uploads",
+        "Owned the extension end to end, including releases, bug triage, monitoring, and on-call for production issues",
       ],
       technologies: [
         "React",
         "TypeScript",
-        "Node.js",
-        "PostgreSQL",
-        "AWS",
-        "HIPAA compliance"
+        "Next.js",
+        "Tailwind CSS",
+        "shadcn/ui",
+        "Radix UI",
+        "TanStack Query",
+        "Jotai",
+        "React Hook Form",
+        "Zod",
+        "next-intl",
+        "Stripe",
+        "Plaid",
+        "Firebase",
+        "Highcharts",
+        "ElevenLabs",
+        "Amplitude",
+        "Vitest",
+        "React Testing Library",
+        "MSW",
+        "AWS Amplify",
+        "Manifest V3",
+        "Safari Web Extension",
+        "JWT",
       ],
-      achievements: [
-        "Supported 50 million patient interactions annually",
-        "Built HIPAA-compliant data workflows",
-        "Integrated EHR systems"
-      ]
+      achievements: [],
     },
     {
-      company: "Axios Media",
-      position: "Software Engineer",
-      duration: "Previous role",
-      location: "Remote",
+      company: "Stealth AI fintech startup",
+      position: "Senior Software Engineer",
+      duration: "October 2025 - January 2026",
+      confidential: true,
       responsibilities: [
-        "Developed media platform features",
-        "Worked on content management systems",
-        "Built scalable web applications"
+        "Built and shipped a subscription-based web application end to end",
+        "Decided what to build by focusing on the shortest path to a revenue-ready MVP",
+        "Architected core data models with Prisma on PostgreSQL, APIs, and Stripe billing workflows",
+        "Built webhook-driven handling for subscription and payment events",
+        "Deployed with Pulumi",
       ],
       technologies: [
         "React",
-        "TypeScript",
-        "Node.js"
+        "Next.js",
+        "Prisma",
+        "PostgreSQL",
+        "Stripe",
+        "Google Pub/Sub",
+        "Redis",
+        "Microservices",
+        "Pulumi",
       ],
-      achievements: []
+      achievements: [
+        "Delivered a production-ready full-stack MVP under aggressive timelines",
+        "Subscriptions moved through their lifecycle correctly in real time, with plans, upgrades, and cancellations reflected in the app without manual fixes",
+        "Built the Stripe subscription service in 7 days within a microservices architecture",
+      ],
     },
     {
       company: "Refinery29",
       position: "Software Engineer",
-      duration: "Previous role",
+      duration: "October 2024 - September 2025",
       location: "New York, NY",
       responsibilities: [
-        "Developed features for digital media platform",
-        "Built content delivery systems",
-        "Worked on high-traffic web applications"
+        "Built full-stack content migration infrastructure",
+        "Orchestrated ETL processes to migrate content from WordPress to Payload CMS",
+        "Designed scalable data models and API specifications for Payload CMS",
+        "Collaborated cross-functionally to establish maintainable backend services",
+      ],
+      technologies: ["Payload CMS", "WordPress", "ETL"],
+      achievements: ["Migrated content to Payload CMS with zero data loss"],
+    },
+    {
+      company: "Axios Media",
+      position: "Software Engineer",
+      duration: "November 2022 - August 2024",
+      location: "New York, NY",
+      responsibilities: [
+        "Led frontend redesign initiatives informed by user research, feedback, and A/B testing",
+        "Led a project to improve search on Axios local homepages using Elasticsearch",
+        "Built scalable SEO optimization systems and performance monitoring tools",
+        "Led a performance team of three, using Core Web Vitals and Lighthouse to measure and improve site performance",
       ],
       technologies: [
-        "React",
-        "JavaScript",
-        "Node.js"
+        "Elasticsearch",
+        "A/B testing",
+        "SEO",
+        "Core Web Vitals",
+        "Lighthouse",
       ],
-      achievements: []
-    }
+      achievements: [
+        "Improved user engagement by 25%",
+        "Improved Google search rankings by 40%",
+      ],
+    },
+    {
+      company: "GetWell",
+      position: "Frontend Engineer",
+      duration: "May 2020 - November 2022",
+      responsibilities: [
+        "Built secure, HIPAA-compliant patient management interfaces",
+        "Partnered with clinical teams to design user-centered interfaces",
+        "Conducted user interviews to improve patient care delivery",
+      ],
+      technologies: ["HIPAA compliance"],
+      achievements: ["Supported 50 million patient interactions annually"],
+    },
   ],
   education: [
-    // To be populated from CV
+    {
+      institution: "San Francisco State University",
+      degree: "Bachelor of Science",
+      location: "San Francisco, CA",
+    },
   ],
   technicalSkills: [
     {
       category: "Frontend",
       skills: [
-        "React (6 years)",
+        "React",
         "TypeScript",
-        "JavaScript (ES6+)",
-        "HTML5",
-        "CSS3",
-        "Tailwind CSS",
+        "JavaScript",
         "Next.js",
-        "Redux",
-        "React Hooks",
-        "Component Design",
-        "Responsive Design"
-      ]
+        "Tailwind CSS",
+        "shadcn/ui",
+        "Radix UI",
+        "TanStack Query",
+        "Jotai",
+        "React Hook Form",
+        "Zod",
+        "next-intl",
+        "Highcharts",
+        "Webpack",
+        "Vitest",
+        "React Testing Library",
+        "MSW",
+      ],
     },
     {
       category: "Backend",
       skills: [
         "Node.js",
-        "Express.js",
+        "Express",
+        "Next.js API Routes",
         "PostgreSQL",
-        "RESTful APIs",
-        "Microservices",
-        "Stripe Integration",
-        "Webhook Handling",
-        "Authentication (JWT)",
-        "Redis Caching"
-      ]
+        "Prisma",
+        "MongoDB",
+        "Redis",
+        "Elasticsearch",
+        "Google Pub/Sub",
+        "Stripe",
+        "Plaid",
+        "Firebase",
+        "JWT",
+        "Payload CMS",
+      ],
     },
     {
-      category: "Cloud & DevOps",
+      category: "Infrastructure",
       skills: [
         "AWS",
+        "AWS Amplify",
+        "Pulumi",
         "Docker",
-        "CI/CD",
+        "Fastly CDN",
+        "CircleCI",
         "Git",
-        "GitHub Actions"
-      ]
+        "GitHub",
+      ],
     },
     {
-      category: "Tools & Methodologies",
-      skills: [
-        "AI-Assisted Development (Claude Code, GitHub Copilot)",
-        "Agile/Scrum",
-        "TDD",
-        "Code Review",
-        "Technical Documentation"
-      ]
+      category: "AI tools",
+      skills: ["Claude Code", "Cursor", "Codex"],
     },
-    {
-      category: "Specialized",
-      skills: [
-        "HIPAA Compliance",
-        "Healthcare APIs",
-        "EHR Integration",
-        "Elasticsearch",
-        "Payment Processing (Stripe)",
-        "Content Migration"
-      ]
-    }
   ],
   projects: [
     {
-      name: "Elasticsearch Search Implementation",
-      description: "Implemented advanced search functionality using Elasticsearch",
-      technologies: ["Elasticsearch", "Node.js", "React"],
-      outcomes: [
-        "Improved search performance",
-        "Enhanced user experience"
-      ]
+      name: "Token-based UI library",
+      company: "GNOMI",
+      description:
+        "A UI library built on design tokens, with a migration of 800 components to the token-based design system across the frontend applications, replacing hardcoded styles with shared tokens.",
+      technologies: ["Design tokens", "Tailwind CSS", "React", "TypeScript"],
+      outcomes: ["Migrated 800 components to the token-based design system"],
     },
     {
-      name: "Stripe Billing Integration",
-      description: "Built subscription service from scratch within microservices architecture in 10 days",
-      technologies: ["Stripe", "Node.js", "Redis", "Microservices"],
+      name: "Safari AI extension",
+      company: "GNOMI",
+      description:
+        "Safari Web Extension for iOS, built alone. It extracts page content and sends it to a backend that analyzes and summarizes it with an LLM, with a speech mode on ElevenLabs and a chat where users upload files or talk to the model. Built on Manifest V3 with a background service worker, content scripts, and a popup UI, shipped inside a native Swift wrapper app and translated into 19 languages.",
+      technologies: [
+        "TypeScript",
+        "React 19",
+        "Manifest V3",
+        "Safari Web Extension",
+        "Swift",
+        "Tailwind CSS",
+        "Radix UI",
+        "Jotai",
+        "Zod",
+        "JWT",
+        "ElevenLabs",
+        "Amplitude",
+        "Webpack",
+        "Vitest",
+      ],
       outcomes: [
-        "Debugged webhook integration issues",
-        "Implemented webhook signature validation",
-        "Added idempotency handling",
-        "Strengthened observability across architecture"
-      ]
+        "Monitored the full path from client to backend to third-party APIs and shipped fixes quickly",
+        "Designed for failure up front, with clear error handling and monitoring on every external dependency",
+      ],
     },
     {
-      name: "Content Migration",
-      description: "Large-scale content migration project",
-      technologies: ["Node.js", "PostgreSQL", "Data Migration Tools"],
+      name: "Subscription billing platform",
+      company: "Stealth AI fintech startup",
+      description:
+        "Subscription-based web application with Stripe billing, built end to end inside a microservices architecture and scoped to the shortest path to a revenue-ready MVP. The employer is under NDA, so no product details are shared.",
+      technologies: [
+        "React",
+        "Next.js",
+        "Prisma",
+        "PostgreSQL",
+        "Stripe",
+        "Google Pub/Sub",
+        "Redis",
+        "Microservices",
+        "Pulumi",
+      ],
       outcomes: [
-        "Successfully migrated large dataset",
-        "Maintained data integrity"
-      ]
-    }
+        "Delivered the Stripe subscription service in 7 days",
+        "Built webhook-driven handling for subscription and payment events",
+        "Plans, upgrades, and cancellations reflected in the app in real time without manual fixes",
+        "Launched on an aggressive timeline",
+      ],
+    },
+    {
+      name: "WordPress to Payload CMS migration",
+      company: "Refinery29",
+      description:
+        "Content migration infrastructure that moved the publication from WordPress to Payload CMS through ETL processes.",
+      technologies: ["Payload CMS", "WordPress", "ETL"],
+      outcomes: [
+        "Zero data loss",
+        "Scalable data models and API specifications",
+      ],
+    },
+    {
+      name: "Local homepage search",
+      company: "Axios Media",
+      description:
+        "Led a project to improve search on Axios local homepages using Elasticsearch.",
+      technologies: ["Elasticsearch"],
+      outcomes: [],
+    },
+    {
+      name: "SEO and performance systems",
+      company: "Axios Media",
+      description:
+        "Scalable SEO optimization systems and performance monitoring tools.",
+      technologies: ["SEO", "Performance monitoring"],
+      outcomes: ["40% improvement in Google search rankings"],
+    },
+    {
+      name: "Frontend redesign",
+      company: "Axios Media",
+      description:
+        "Led frontend redesign initiatives driven by user research, feedback, and A/B testing.",
+      technologies: ["A/B testing", "User research"],
+      outcomes: ["25% improvement in user engagement"],
+    },
+    {
+      name: "Patient management interfaces",
+      company: "GetWell",
+      description:
+        "Secure, HIPAA-compliant patient management interfaces designed with clinical teams.",
+      technologies: ["HIPAA compliance", "User research"],
+      outcomes: ["Supported 50 million patient interactions annually"],
+    },
   ],
-  certifications: [],
-  languages: ["English"]
 };
 
-/**
- * Get a text summary of the resume for use in prompts
- */
+const joinOrNone = (items: string[]) =>
+  items.length ? items.join(", ") : "None documented";
+
+const formatExperience = (exp: WorkExperience) => `
+### ${exp.position} at ${exp.company}
+Duration: ${exp.duration}
+Technologies: ${joinOrNone(exp.technologies)}
+Responsibilities:
+${exp.responsibilities.map((r) => `- ${r}`).join("\n")}
+Achievements:
+${exp.achievements.length ? exp.achievements.map((a) => `- ${a}`).join("\n") : "- None documented"}`;
+
+const formatProject = (proj: Project) => `
+### ${proj.name} (${proj.company})
+${proj.description}
+Technologies: ${joinOrNone(proj.technologies)}
+Outcomes: ${joinOrNone(proj.outcomes)}`;
+
 export function getResumeSummary(): string {
-  const { personalInfo, workExperience, technicalSkills, projects } = resumeKnowledge;
+  const { personalInfo, workExperience, education, technicalSkills, projects } =
+    resumeKnowledge;
 
   return `
 # Professional Background
 
-**Name**: ${personalInfo.name}
-**Title**: ${personalInfo.title}
-**Experience**: ${personalInfo.yearsOfExperience} years
-**Specialties**: ${personalInfo.specialties.join(", ")}
+Name: ${personalInfo.name}
+Title: ${personalInfo.title}
+Experience: ${personalInfo.yearsOfExperience} years
+Specialties: ${personalInfo.specialties.map(({ title, description }) => `${title} (${description})`).join("; ")}
 
 ## Work Experience
+${workExperience.map(formatExperience).join("\n")}
 
-${workExperience.map(exp => `
-### ${exp.position} at ${exp.company}
-**Duration**: ${exp.duration}
-**Technologies**: ${exp.technologies.join(", ")}
-**Key Responsibilities**:
-${exp.responsibilities.map(r => `- ${r}`).join("\n")}
-**Achievements**:
-${exp.achievements.map(a => `- ${a}`).join("\n")}
-`).join("\n")}
+## Education
+${education.map((e) => `- ${e.degree}, ${e.institution}`).join("\n")}
 
 ## Technical Skills
-
-${technicalSkills.map(category => `
-**${category.category}**: ${category.skills.join(", ")}
-`).join("\n")}
+${technicalSkills.map((c) => `${c.category}: ${c.skills.join(", ")}`).join("\n")}
 
 ## Notable Projects
-
-${projects.map(proj => `
-### ${proj.name}
-${proj.description}
-**Technologies**: ${proj.technologies.join(", ")}
-**Outcomes**: ${proj.outcomes.join(", ")}
-`).join("\n")}
+${projects.map(formatProject).join("\n")}
   `.trim();
 }
 
-/**
- * Get work experience details for a specific company
- */
-export function getExperienceByCompany(companyName: string): WorkExperience | undefined {
+export function getExperienceByCompany(
+  companyName: string,
+): WorkExperience | undefined {
   return resumeKnowledge.workExperience.find(
-    exp => exp.company.toLowerCase() === companyName.toLowerCase()
+    (exp) => exp.company.toLowerCase() === companyName.toLowerCase(),
   );
 }
 
-/**
- * Get all skills in a specific category
- */
 export function getSkillsByCategory(category: string): string[] {
-  const skillCategory = resumeKnowledge.technicalSkills.find(
-    cat => cat.category.toLowerCase() === category.toLowerCase()
+  const match = resumeKnowledge.technicalSkills.find(
+    (cat) => cat.category.toLowerCase() === category.toLowerCase(),
   );
-  return skillCategory?.skills || [];
+  return match?.skills ?? [];
 }
 
-/**
- * Search for experience with a specific technology
- */
-export function getExperienceWithTechnology(technology: string): WorkExperience[] {
+export function getExperienceWithTechnology(
+  technology: string,
+): WorkExperience[] {
   const tech = technology.toLowerCase();
-  return resumeKnowledge.workExperience.filter(exp =>
-    exp.technologies.some(t => t.toLowerCase().includes(tech))
+  return resumeKnowledge.workExperience.filter((exp) =>
+    exp.technologies.some((t) => t.toLowerCase().includes(tech)),
   );
 }

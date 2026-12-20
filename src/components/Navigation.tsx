@@ -1,32 +1,44 @@
-"use client";
-
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { siteData } from "@/lib/portfolio-data";
+
+const links = [
+  { href: "/#about", label: "About" },
+  { href: "/#work", label: "Work" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#experience", label: "Experience" },
+];
 
 export default function Navigation() {
-  const scrollToContact = () => {
-    const contactSection = document.getElementById("contact");
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
-    <nav className='fixed top-0 left-0 right-0 z-50 bg-black/20 backdrop-blur-md border-b border-white/20'>
-      <div className='max-w-7xl mx-auto px-6 py-4 flex justify-between items-center'>
-        <div
-          className='text-2xl font-heading font-semibold'
-          style={{ color: "#d4c5e0" }}
+    <nav
+      aria-label="Main"
+      className="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-ink/95 backdrop-blur-md"
+    >
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+        <Link
+          href="/"
+          className="font-heading text-2xl font-semibold text-white"
         >
-          Amy Lee
+          {siteData.name}
+        </Link>
+        <div className="flex items-center gap-8">
+          <ul className="hidden items-center gap-8 md:flex">
+            {links.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="text-sm font-medium text-white/80 hover:text-white"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Button asChild className="bg-mint text-ink hover:bg-mint/90">
+            <Link href="/#contact">Contact</Link>
+          </Button>
         </div>
-        <Button
-          onClick={scrollToContact}
-          variant='outline'
-          className='bg-white/20 border-white/30 hover:bg-white/30 backdrop-blur-sm transition-all duration-300 font-body'
-          style={{ color: "#d4c5e0" }}
-        >
-          Contact
-        </Button>
       </div>
     </nav>
   );

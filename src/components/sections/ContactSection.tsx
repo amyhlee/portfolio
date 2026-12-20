@@ -1,10 +1,10 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { contactData } from "@/lib/portfolio-data";
+import { Section } from "./Section";
 
-export default function ContactTab() {
+export function ContactSection() {
   const { email, location, socialLinks } = contactData;
 
-  // Icon components
   const GithubIcon = () => (
     <svg
       className="h-5 w-5"
@@ -89,73 +89,50 @@ export default function ContactTab() {
   };
 
   return (
-    <div className="space-y-8">
-      {/* Section Title */}
-      <div>
-        <h2 className="text-4xl font-bold mb-2 font-heading" style={{ color: "#d4c5e0" }}>
-          Get in Touch
-        </h2>
-        <p className="text-lg font-body" style={{ color: "#d4c5e0", opacity: 0.8 }}>
-          Feel free to reach out for collaborations or opportunities.
-        </p>
-      </div>
-
-      {/* Two-column layout */}
+    <Section id="contact" label="Contact" title="Get in Touch">
+      <p className="mb-8 text-lg text-muted-foreground">
+        Feel free to reach out for collaborations or opportunities.
+      </p>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Contact Information Card */}
-        <Card className="bg-black/30 backdrop-blur-sm border-white/10">
+        <Card>
           <CardHeader>
-            <CardTitle className="text-2xl font-heading" style={{ color: "#d4c5e0" }}>
+            <CardTitle className="text-2xl font-heading">
               Contact Information
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
-            {/* Email */}
             <div className="flex items-start gap-4">
-              <div className="flex-shrink-0 mt-1" style={{ color: "#a395b3" }}>
+              <div className="flex-shrink-0 mt-1">
                 <EmailIcon />
               </div>
               <div className="flex-1">
-                <p
-                  className="text-sm font-medium mb-1 font-body"
-                  style={{ color: "#d4c5e0", opacity: 0.7 }}
-                >
+                <p className="text-sm font-medium mb-1 text-muted-foreground">
                   Email
                 </p>
                 <a
                   href={`mailto:${email}`}
-                  className="text-base hover:underline transition-opacity hover:opacity-80 font-body"
-                  style={{ color: "#d4c5e0" }}
+                  className="text-base hover:underline transition-opacity hover:opacity-80"
                 >
                   {email}
                 </a>
               </div>
             </div>
-
-            {/* Location */}
             <div className="flex items-start gap-4">
-              <div className="flex-shrink-0 mt-1" style={{ color: "#a395b3" }}>
+              <div className="flex-shrink-0 mt-1">
                 <LocationIcon />
               </div>
               <div className="flex-1">
-                <p
-                  className="text-sm font-medium mb-1 font-body"
-                  style={{ color: "#d4c5e0", opacity: 0.7 }}
-                >
+                <p className="text-sm font-medium mb-1 text-muted-foreground">
                   Location
                 </p>
-                <p className="text-base font-body" style={{ color: "#d4c5e0" }}>
-                  {location}
-                </p>
+                <p className="text-base">{location}</p>
               </div>
             </div>
           </CardContent>
         </Card>
-
-        {/* Social Links Card */}
-        <Card className="bg-black/30 backdrop-blur-sm border-white/10">
+        <Card>
           <CardHeader>
-            <CardTitle className="text-2xl font-heading" style={{ color: "#d4c5e0" }}>
+            <CardTitle className="text-2xl font-heading">
               Connect With Me
             </CardTitle>
           </CardHeader>
@@ -168,10 +145,9 @@ export default function ContactTab() {
                 rel={
                   link.platform !== "Email" ? "noopener noreferrer" : undefined
                 }
-                className="flex items-center gap-4 p-3 rounded-lg transition-all hover:bg-white/10 font-body"
-                style={{ color: "#d4c5e0" }}
+                className="flex items-center gap-4 p-3 rounded-lg transition-all hover:bg-accent"
               >
-                <div className="flex-shrink-0" style={{ color: "#a395b3" }}>
+                <div className="flex-shrink-0">
                   {getIconForPlatform(link.platform)}
                 </div>
                 <span className="text-base font-medium">{link.platform}</span>
@@ -180,6 +156,6 @@ export default function ContactTab() {
           </CardContent>
         </Card>
       </div>
-    </div>
+    </Section>
   );
 }
