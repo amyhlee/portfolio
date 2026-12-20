@@ -35,11 +35,7 @@ export default function Navigation() {
               </li>
             ))}
           </ul>
-          <Button
-            asChild
-            variant="outline"
-            className="border-white/30 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white"
-          >
+          <Button asChild className="bg-mint text-ink hover:bg-mint/90">
             <Link href="/#contact">Contact</Link>
           </Button>
         </div>

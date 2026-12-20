@@ -90,7 +90,7 @@ Inspired by the structure and polish of rho.co. Build an original implementation
 - Scrolling down, the page transitions from black to white. The dots carry over and switch to dark.
 - White section: employers row, then "Selected work" as a card grid. Each card has a short visual, a title, a one-line description, and links to a case-study page.
 - Later the page returns to black for skills and contact.
-- Monochrome palette: black, white, and greys, plus one mint accent (`--mint`, matching rho's green) used only for the small square beside the hero label. No lavender or other accent colors. Use design tokens, not inline hex.
+- Monochrome palette: black, white, and greys, plus one mint accent (`--mint`, matching rho's green) for the square beside the hero label and the primary buttons (View work, nav Contact, chat Send), with ink text. No lavender or other accent colors. Use design tokens, not inline hex.
 - Typography: Geist for headings and body, Geist Mono for small uppercase labels. Rho's fonts are commercial, so do not use them.
 - Text is white on dark sections and black on light sections. The primary button is white on dark sections.
 - Single scrolling page with anchored sections replaces the tabs.

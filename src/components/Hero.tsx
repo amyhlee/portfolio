@@ -39,7 +39,7 @@ export default function Hero() {
             <Button
               asChild
               size="lg"
-              className="bg-white text-ink hover:bg-white/90"
+              className="bg-mint text-ink hover:bg-mint/90"
             >
               <a href="#work">
                 <ArrowDown aria-hidden="true" />

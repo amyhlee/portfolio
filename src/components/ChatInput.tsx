@@ -132,7 +132,7 @@ export function ChatInput({
         <Button
           type="submit"
           size="lg"
-          className="h-12 px-6 text-lg"
+          className="h-12 bg-mint px-6 text-lg text-ink hover:bg-mint/90"
           disabled={isLoading || !message.trim() || isOverLimit}
           aria-label={isLoading ? "Sending message..." : "Send message"}
         >
