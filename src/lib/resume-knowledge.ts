@@ -70,7 +70,7 @@ export const resumeKnowledge: ResumeKnowledge = {
           "Taking products from 0 to 1, owning data models, APIs, billing, and interfaces end to end.",
       },
       {
-        title: "Web performance, SEO, and GEO",
+        title: "Performance, SEO, and GEO",
         description:
           "Leading performance work with Core Web Vitals and Lighthouse, and making content discoverable in search and AI answer engines.",
       },
