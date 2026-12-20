@@ -51,7 +51,7 @@ export const yearsOfExperience = new Date().getFullYear() - CAREER_START_YEAR;
 export const resumeKnowledge: ResumeKnowledge = {
   personalInfo: {
     name: "Amy Lee",
-    title: "Senior Full-stack and Front-end Engineer",
+    title: "Senior Full-stack and Frontend Engineer",
     yearsOfExperience,
     specialties: [
       "Frontend architecture",
