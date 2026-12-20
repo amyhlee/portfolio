@@ -87,6 +87,21 @@ export const projectsData: Project[] = [
       "I diagnosed and shipped fixes quickly as the on-call engineer. Running it alone taught me to design for failure up front, with clear error handling and monitoring on every external dependency.",
   },
   {
+    id: "design-token-library",
+    title: "Token-based UI library",
+    summary:
+      "Created a UI library and migrated 800 components to a token-based design system.",
+    description:
+      "At GNOMI, I created a UI library built on design tokens and implemented the migration of 800 components to it across the frontend applications, replacing hardcoded styles with shared tokens.",
+    technologies: ["Design tokens", "React", "TypeScript"],
+    highlights: [
+      "Created a UI library built on a token-based design system",
+      "Refactored the codebase so components use shared tokens instead of hardcoded styles",
+      "Implemented the migration of 800 components across the frontend applications",
+    ],
+    role: "Senior Software Engineer, GNOMI",
+  },
+  {
     id: "portfolio-assistant",
     title: "Portfolio AI assistant",
     summary: "An interview-style chat grounded in my documented work.",

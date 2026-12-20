@@ -3,6 +3,7 @@ import {
   Compass,
   CreditCard,
   HeartPulse,
+  Layers,
   type LucideIcon,
   MessagesSquare,
   Search,
@@ -12,6 +13,7 @@ import { cn } from "@/lib/utils";
 
 const icons: Record<string, LucideIcon> = {
   "safari-ai-extension": Compass,
+  "design-token-library": Layers,
   "portfolio-assistant": MessagesSquare,
   "subscription-platform": CreditCard,
   "payload-migration": ArrowRightLeft,
