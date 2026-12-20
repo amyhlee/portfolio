@@ -71,16 +71,26 @@ export const projectsData: Project[] = [
     title: "Subscription billing platform",
     summary: "A Stripe subscription service shipped in 7 days.",
     description:
-      "A subscription-based web application with Stripe billing, delivered as a production-ready MVP under an aggressive timeline. The employer is under NDA, so product details are not shared.",
-    technologies: ["Stripe", "Redis", "Microservices"],
+      "At a stealth AI fintech startup, I built and shipped a subscription-based web app end to end. I decided what to build by focusing on the shortest path to a revenue-ready MVP. The employer is under NDA, so product details are not shared.",
+    technologies: [
+      "React",
+      "Next.js",
+      "Prisma",
+      "Stripe",
+      "Google Pub/Sub",
+      "Redis",
+      "Microservices",
+      "Pulumi",
+    ],
     highlights: [
+      "Core data models designed with Prisma, plus the APIs on top of them",
+      "Stripe billing with webhook-driven handling for subscription and payment events",
       "Stripe subscription service built in 7 days",
-      "Webhook-driven system for subscriptions and real-time events",
-      "Core data models and APIs designed end to end",
+      "Deployed with Pulumi",
     ],
     role: "Senior Software Engineer, stealth AI fintech startup",
     impact:
-      "A production-ready full-stack MVP delivered under an aggressive timeline.",
+      "Subscriptions moved through their lifecycle correctly in real time, with plans, upgrades, and cancellations reflected in the app without manual fixes. We launched on an aggressive timeline.",
   },
   {
     id: "payload-migration",
