@@ -14,7 +14,7 @@ export const siteData: SiteContent = {
   name: resumeKnowledge.personalInfo.name,
   title: "Amy Lee | Senior Fullstack & Frontend Engineer",
   description:
-    "Senior full-stack and frontend engineer in New York. React, TypeScript, Next.js, and Node.js across media, health tech, and fintech.",
+    "Senior full-stack engineer in New York who ships AI products end to end, from LLM and voice features to payments, design systems, and performance.",
 };
 
 export const aboutData: About = {
