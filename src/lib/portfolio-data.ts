@@ -207,8 +207,7 @@ export const contactData: Contact = {
 export const heroData: HeroContent = {
   label: "Based in NYC",
   headline: "Senior Fullstack & Frontend Engineer",
-  summary:
-    "Full-stack engineer with a frontend focus. I take products from 0 to 1, from APIs to user-intuitive interfaces, across media, health tech, and fintech.",
+  summary: `Senior full-stack engineer with ${yearsOfExperience}+ years building products in healthcare, media, and fintech, most recently at early-stage AI startups. Ship 0→1 products fast with AI-native workflows, including LLM-powered and voice AI features in production.`,
   email: contactData.email,
   resumeUrl: "/AmyLee_Resume.pdf",
 };
