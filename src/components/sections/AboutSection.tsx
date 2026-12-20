@@ -15,9 +15,11 @@ export function AboutSection() {
           </div>
           <div>
             <h3 className="mb-4 font-heading text-2xl font-medium">About Me</h3>
-            <p className="text-lg leading-relaxed text-muted-foreground">
-              {aboutData.bio}
-            </p>
+            <div className="space-y-4 text-lg leading-relaxed text-muted-foreground">
+              {aboutData.bio.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
           </div>
         </div>
 

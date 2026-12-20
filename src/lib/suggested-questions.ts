@@ -33,12 +33,12 @@ export const suggestedQuestions: SuggestedQuestion[] = [
   },
   {
     id: "skills-2",
-    text: "What backend technologies have you used?",
+    text: "Tell me about the Safari AI extension",
     category: "skills",
   },
   {
     id: "general-1",
-    text: "What's your approach to AI-assisted development?",
+    text: "How does your AI agent workflow work?",
     category: "general",
   },
 ];

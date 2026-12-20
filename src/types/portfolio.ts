@@ -15,7 +15,7 @@ export interface Specialty {
 
 export interface About {
   mission: string;
-  bio: string;
+  bio: string[];
   stats: Stat[];
   specialties: Specialty[];
 }

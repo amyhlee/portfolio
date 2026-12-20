@@ -1,17 +1,25 @@
 import {
   ArrowRightLeft,
+  AudioLines,
+  BookOpen,
+  Bot,
   Compass,
   CreditCard,
   HeartPulse,
   Layers,
   type LucideIcon,
   MessagesSquare,
+  Network,
   Search,
   Sparkles,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const icons: Record<string, LucideIcon> = {
+  "ai-agent-workflow": Bot,
+  "mcp-docs-platform": BookOpen,
+  "api-layer-refactor": Network,
+  "trinity-audio-tts": AudioLines,
   "safari-ai-extension": Compass,
   "design-token-library": Layers,
   "portfolio-assistant": MessagesSquare,
