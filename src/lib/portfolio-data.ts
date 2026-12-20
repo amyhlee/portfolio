@@ -38,7 +38,7 @@ export const projectsData: Project[] = [
     id: "ai-agent-workflow",
     title: "AI agent workflow",
     summary:
-      "A custom AI agent workflow I built and tailor to each role, taking features from ticket to tested code 5x faster.",
+      "A custom AI agent workflow, tailored to each role, that takes features from ticket to tested code 5x faster.",
     description:
       "I built a custom workflow of AI agents around Claude Code and have run it at my last two companies, customizing it for each role. It connects to Jira and Figma through MCP, so when I pick up a task it pulls in the ticket and the matching designs automatically, then handles context gathering, scaffolding, implementation, tests, and iteration. Decisions about architecture, data models, and how a system fails come back to me before work continues.",
     technologies: ["Claude Code", "MCP", "Jira", "Figma"],
@@ -89,15 +89,16 @@ export const projectsData: Project[] = [
   },
   {
     id: "mcp-docs-platform",
-    title: "MCP documentation platform",
+    title: "MCP developer documentation platform",
     summary:
-      "An MCP documentation platform I took from 0 to 1 in 24 hours to unlock an enterprise partnership.",
+      "Delivered a developer documentation platform for an MCP server with real-time research and Q&A in 24 hours, unlocking an enterprise partnership.",
     description:
-      "To unlock an enterprise partnership, I built and launched an MCP documentation platform from 0 to 1 in 24 hours.",
-    technologies: ["MCP"],
+      "To unlock an enterprise partnership, I built and launched a developer documentation platform for our MCP server, giving the partner's engineers what they needed to integrate real-time research and Q&A. I took it from 0 to 1 in 24 hours.",
+    technologies: ["MCP", "Developer documentation"],
     highlights: [
-      "Built and launched from 0 to 1 in 24 hours",
-      "Delivered to support a partnership with an enterprise company",
+      "Developer documentation for an MCP server with real-time research and Q&A",
+      "Taken from 0 to 1 in 24 hours",
+      "Delivered so an enterprise partner could start building on the MCP server",
     ],
     role: "Senior Software Engineer",
     impact: "Unlocked an enterprise partnership.",
@@ -146,14 +147,14 @@ export const projectsData: Project[] = [
     ],
     role: "Sole engineer",
     impact:
-      "Payments stayed accurate in real time. Next time, I would design the event schema to support replaying past events, which makes debugging and backfills easier as the product grows.",
+      "Payments stayed accurate in real time, through upgrades, cancellations, and failed payments, without manual fixes.",
   },
   {
     id: "performance-seo-accessibility",
     title: "Performance, SEO, and accessibility",
     summary: `${yearsOfExperience}+ years making products fast, findable, and accessible, including Lighthouse scores from 30 to 90 and a 40% gain in Google rankings.`,
     description:
-      "Performance, SEO, and accessibility have been part of every role I've had. I've led a performance team, engineered technical SEO infrastructure and performance monitoring, replaced site search with Elasticsearch, and led a redesign driven by A/B testing. Most recently I've added GEO, so content is discoverable in AI answer engines as well as search.",
+      "Performance, SEO, and accessibility have been part of every role I've had. I've led a performance team, engineered technical SEO infrastructure and performance monitoring, led the replacement of site search with Elasticsearch, and led a redesign driven by A/B testing. Most recently I've added GEO, so content is discoverable in AI answer engines as well as search.",
     technologies: [
       "Core Web Vitals",
       "Lighthouse",
@@ -166,12 +167,11 @@ export const projectsData: Project[] = [
       "CircleCI",
     ],
     highlights: [
-      "Led a performance team of three, improving Core Web Vitals and raising Lighthouse performance scores from 30 to 90 on key pages",
+      "Led the performance team, improving Core Web Vitals and raising Lighthouse performance scores from 30 to 90 on key pages",
       "Engineered technical SEO infrastructure and performance monitoring that took a national news site from barely showing up in Google search to consistent rankings",
-      "Replaced Google site search with Elasticsearch for faster, more relevant results",
-      "Led a redesign driven by A/B testing, user research, and direct customer feedback, increasing user engagement by 25%",
-      "Built accessibility into the products I shipped, from hospital bedside dashboards to full accessibility support in a subscription web app",
-      "GEO work that makes content discoverable in AI answer engines",
+      "Led the replacement of Google site search with Elasticsearch, delivering faster, more relevant results",
+      "Led a redesign driven by A/B testing and direct customer feedback, increasing user engagement by 25%",
+      "Made accessibility part of my work in every role, from hospital bedside dashboards to a subscription web app",
     ],
     role: "Across every role",
     impact:
