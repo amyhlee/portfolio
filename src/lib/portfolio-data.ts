@@ -76,6 +76,7 @@ export const projectsData: Project[] = [
       "React",
       "Next.js",
       "Prisma",
+      "PostgreSQL",
       "Stripe",
       "Google Pub/Sub",
       "Redis",
@@ -83,7 +84,7 @@ export const projectsData: Project[] = [
       "Pulumi",
     ],
     highlights: [
-      "Core data models designed with Prisma, plus the APIs on top of them",
+      "Core data models designed with Prisma on PostgreSQL, plus the APIs on top of them",
       "Stripe billing with webhook-driven handling for subscription and payment events",
       "Stripe subscription service built in 7 days",
       "Deployed with Pulumi",
