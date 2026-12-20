@@ -6,7 +6,7 @@ import { AboutSection } from "../AboutSection";
 describe("AboutSection", () => {
   it("is a labelled section anchored at #about", () => {
     render(<AboutSection />);
-    const section = screen.getByRole("region", { name: "Who I Am" });
+    const section = screen.getByRole("region", { name: "About" });
     expect(section).toHaveAttribute("id", "about");
   });
 
