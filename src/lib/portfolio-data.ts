@@ -55,7 +55,7 @@ export const projectsData: Project[] = [
     id: "safari-ai-extension",
     title: "Safari AI extension",
     summary:
-      "A mobile Safari extension I built and ran alone, from page extraction to LLM analysis and voice.",
+      "Sole developer of a mobile Safari extension that extracted page content and sent it through an API for LLM analysis, with voice mode, file uploads, and chat.",
     description:
       "I was the sole developer of a Safari extension for iOS that extracted page content and sent it to a backend, which processed it through an LLM for analysis. It also included a speech mode built on ElevenLabs and a chat where users could upload files or talk to the model. I owned it end to end, including releases, bug triage, and monitoring, and I was the on-call engineer, so any production issue came to me.",
     technologies: [
