@@ -26,28 +26,7 @@ export const aboutData: About = {
     { value: "50M+", label: "Patient interactions a year at GetWell" },
     { value: "40%", label: "Search ranking improvement at Axios" },
   ],
-  specialties: [
-    {
-      title: "Frontend architecture",
-      description:
-        "Leading frontend strategy and architecture for a product web platform with React, TypeScript, and Next.js.",
-    },
-    {
-      title: "Full-stack product delivery",
-      description:
-        "Owning data models, APIs, and billing workflows from first commit to a production-ready MVP.",
-    },
-    {
-      title: "Content platforms and SEO",
-      description:
-        "Migrating a publication to Payload CMS and building SEO and performance systems for a national newsroom.",
-    },
-    {
-      title: "AI-assisted development",
-      description:
-        "Using Claude Code, Cursor, and Codex to prototype quickly and iterate with founders on product direction.",
-    },
-  ],
+  specialties: resumeKnowledge.personalInfo.specialties,
 };
 
 export const projectsData: Project[] = [

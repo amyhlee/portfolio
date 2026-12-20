@@ -9,6 +9,11 @@ export interface WorkExperience {
   achievements: string[];
 }
 
+export interface Specialty {
+  title: string;
+  description: string;
+}
+
 export interface Education {
   institution: string;
   degree: string;
@@ -35,7 +40,7 @@ export interface ResumeKnowledge {
     name: string;
     title: string;
     yearsOfExperience: number;
-    specialties: string[];
+    specialties: Specialty[];
     favoriteFood: string;
   };
   workExperience: WorkExperience[];
@@ -54,10 +59,26 @@ export const resumeKnowledge: ResumeKnowledge = {
     title: "Senior Fullstack and Frontend Engineer",
     yearsOfExperience,
     specialties: [
-      "Frontend architecture",
-      "Full-stack product delivery",
-      "Content platforms and SEO",
-      "AI-assisted development",
+      {
+        title: "Frontend architecture and design systems",
+        description:
+          "Setting frontend strategy and architecture, and building token-based UI libraries that scale across applications.",
+      },
+      {
+        title: "Full-stack product delivery",
+        description:
+          "Taking products from 0 to 1, owning data models, APIs, billing, and interfaces end to end.",
+      },
+      {
+        title: "Web performance, SEO, and GEO",
+        description:
+          "Leading performance work with Core Web Vitals and Lighthouse, and making content discoverable in search and AI answer engines.",
+      },
+      {
+        title: "AI product features",
+        description:
+          "Building LLM-powered experiences with summaries, voice, and chat, and using AI agents to prototype and iterate faster.",
+      },
     ],
     favoriteFood: "croissants",
   },
@@ -156,8 +177,15 @@ export const resumeKnowledge: ResumeKnowledge = {
         "Led frontend redesign initiatives informed by user research, feedback, and A/B testing",
         "Led a project to improve search on Axios local homepages using Elasticsearch",
         "Built scalable SEO optimization systems and performance monitoring tools",
+        "Led a performance team of three, using Core Web Vitals and Lighthouse to measure and improve site performance",
       ],
-      technologies: ["Elasticsearch", "A/B testing", "SEO"],
+      technologies: [
+        "Elasticsearch",
+        "A/B testing",
+        "SEO",
+        "Core Web Vitals",
+        "Lighthouse",
+      ],
       achievements: [
         "Improved user engagement by 25%",
         "Improved Google search rankings by 40%",
@@ -375,7 +403,7 @@ export function getResumeSummary(): string {
 Name: ${personalInfo.name}
 Title: ${personalInfo.title}
 Experience: ${personalInfo.yearsOfExperience} years
-Specialties: ${personalInfo.specialties.join(", ")}
+Specialties: ${personalInfo.specialties.map(({ title, description }) => `${title} (${description})`).join("; ")}
 
 ## Work Experience
 ${workExperience.map(formatExperience).join("\n")}
