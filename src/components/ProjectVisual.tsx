@@ -1,5 +1,6 @@
 import {
   ArrowRightLeft,
+  Compass,
   CreditCard,
   HeartPulse,
   type LucideIcon,
@@ -10,6 +11,7 @@ import {
 import { cn } from "@/lib/utils";
 
 const icons: Record<string, LucideIcon> = {
+  "safari-ai-extension": Compass,
   "portfolio-assistant": MessagesSquare,
   "subscription-platform": CreditCard,
   "payload-migration": ArrowRightLeft,

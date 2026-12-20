@@ -23,7 +23,7 @@ Stack: Next.js 16 (App Router), React 19 with the React Compiler, TypeScript, Ta
 - The stealth AI fintech startup (Oct 2025 to Jan 2026) is under NDA. Describe it only as already written in `src/lib/resume-knowledge.ts`. Never name it or add product details.
 - Python, Vue, Kubernetes, Terraform, GraphQL, LangChain and FastAPI are not in Amy's background. Do not add them.
 - Docker is light usage (maintaining Docker config files). Do not present it as a headline skill.
-- JWT is a skill only. The employer is unknown, so never attach it to a company or project.
+- JWT is a skill, and Amy confirmed it for the GNOMI Safari extension (JWT-based auth). Never attach it to any other company or project.
 - If asked to name the stealth startup, the chat says Amy signed an NDA and cannot disclose it. This is a fixed answer in `guardrails.ts` and a rule in the prompt.
 - The only personal fact the chat shares is Amy's favorite food: croissants (`personalInfo.favoriteFood`). Other personal questions stay declined.
 - The site and the chat must never disagree. Both read from `src/lib/resume-knowledge.ts` where possible.
@@ -76,7 +76,7 @@ Done in Phase 5:
 Done in Phase 6:
 - "About Me" rewritten from resume facts and stored as `aboutData.bio`.
 - Chat title matches the site headline. Removed an example that claimed 6 years of React, which the resume does not document.
-- `src/lib/__tests__/prompts.test.ts` checks the prompt has every employer, role, date, and project, the NDA rule, no out-of-background technologies, and JWT and Docker kept off roles.
+- `src/lib/__tests__/prompts.test.ts` checks the prompt has every employer, role, date, and project, the NDA rule, no out-of-background technologies, JWT tied only to GNOMI, and Docker kept off roles.
 - The missing-key chat error no longer exposes environment variable names to visitors.
 
 Not done: repo settings and issue #1 (manual), problem statements and screenshots for case studies, and a live run of the chat against every role and project (needs an API key).

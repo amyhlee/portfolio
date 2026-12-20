@@ -73,12 +73,17 @@ describe("resume knowledge", () => {
     ...resumeKnowledge.projects.flatMap((project) => project.technologies),
   ];
 
-  it("lists JWT as a skill without attaching it to an employer", () => {
-    const skills = resumeKnowledge.technicalSkills.flatMap(
-      (category) => category.skills,
+  it("attaches JWT only to GNOMI work", () => {
+    const entries = [
+      ...resumeKnowledge.workExperience,
+      ...resumeKnowledge.projects,
+    ];
+    const companiesWithJwt = new Set(
+      entries
+        .filter((entry) => entry.technologies.includes("JWT"))
+        .map((entry) => entry.company),
     );
-    expect(skills).toContain("JWT");
-    expect(roleAndProjectTechnologies).not.toContain("JWT");
+    expect([...companiesWithJwt]).toEqual(["GNOMI"]);
   });
 
   it("does not present Docker as part of any role or project", () => {

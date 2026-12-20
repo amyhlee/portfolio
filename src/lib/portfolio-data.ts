@@ -52,6 +52,41 @@ export const aboutData: About = {
 
 export const projectsData: Project[] = [
   {
+    id: "safari-ai-extension",
+    title: "Safari AI extension",
+    summary:
+      "A mobile Safari extension I built and ran alone, from page extraction to LLM analysis and voice.",
+    description:
+      "I was the sole developer of a Safari extension for iOS that extracted page content and sent it to a backend, which processed it through an LLM for analysis. It also included a speech mode built on ElevenLabs and a chat where users could upload files or talk to the model. I owned it end to end, including releases, bug triage, and monitoring, and I was the on-call engineer, so any production issue came to me.",
+    technologies: [
+      "TypeScript",
+      "React 19",
+      "Manifest V3",
+      "Safari Web Extension",
+      "Swift",
+      "Tailwind CSS",
+      "Radix UI",
+      "Jotai",
+      "Zod",
+      "JWT",
+      "ElevenLabs",
+      "Amplitude",
+      "Webpack",
+      "Vitest",
+    ],
+    highlights: [
+      "Manifest V3 architecture with a background service worker, content scripts, and a popup UI, shipped inside a native Swift wrapper app",
+      "Speech mode on ElevenLabs with audio worklets, plus chat with file uploads and voice",
+      "Chat and summary output rendered as Markdown, with JWT-based auth, Zod-validated API responses, and Jotai for state",
+      "Translated into 19 locales with a custom i18n module",
+      "Tested with Vitest and React Testing Library, bundled with Webpack 5",
+      "Monitored the full path from client to backend to third-party APIs: extraction breaking on unusual sites, LLM errors and latency, and speech or upload problems",
+    ],
+    role: "Sole developer, GNOMI",
+    impact:
+      "I diagnosed and shipped fixes quickly as the on-call engineer. Running it alone taught me to design for failure up front, with clear error handling and monitoring on every external dependency.",
+  },
+  {
     id: "portfolio-assistant",
     title: "Portfolio AI assistant",
     summary: "An interview-style chat grounded in my documented work.",
