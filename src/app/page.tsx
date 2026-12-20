@@ -1,4 +1,3 @@
-import { DotField } from "@/components/DotField";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import { AboutSection } from "@/components/sections/AboutSection";
@@ -12,8 +11,7 @@ export default function Home() {
     <main className="min-h-screen">
       <Hero />
 
-      <div data-theme="light" className="relative isolate">
-        <DotField className="absolute inset-x-0 top-0 -z-10 h-[80vh] text-dot-dark [mask-image:linear-gradient(to_bottom,transparent,black_25%,transparent)]" />
+      <div data-theme="light">
         <AboutSection />
         <WorkSection />
       </div>

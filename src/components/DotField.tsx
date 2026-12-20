@@ -271,7 +271,20 @@ export function DotField({ className, frameId }: DotFieldProps) {
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
 
-    if (reducedMotion) return () => resizeObserver.disconnect();
+    const themeObserver = new MutationObserver(() => {
+      color = getComputedStyle(canvas).color;
+      render();
+    });
+    themeObserver.observe(document.documentElement, {
+      attributeFilter: ["class"],
+    });
+
+    if (reducedMotion) {
+      return () => {
+        resizeObserver.disconnect();
+        themeObserver.disconnect();
+      };
+    }
 
     const handlePointerMove = (event: PointerEvent) => {
       const rect = canvas.getBoundingClientRect();
@@ -309,6 +322,7 @@ export function DotField({ className, frameId }: DotFieldProps) {
     return () => {
       stop();
       resizeObserver.disconnect();
+      themeObserver.disconnect();
       intersectionObserver.disconnect();
       window.removeEventListener("pointermove", handlePointerMove);
       document.documentElement.removeEventListener(

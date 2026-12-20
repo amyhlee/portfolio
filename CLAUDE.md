@@ -57,7 +57,7 @@ Done in Phases 1 and 2:
 
 Done in Phase 3:
 - Tabs removed. Single page with anchored sections: About and Work (white), then Skills, Experience, and Contact (dark). Components live in `src/components/sections/` and share a `Section` wrapper.
-- Sections have straight edges. A second `DotField` with the `dot-dark` token carries the dots into the white section.
+- Sections have straight edges. Only the hero has dots. They fade out at the hero's bottom edge, halfway between the chat panel and About, and turn dark (`dot-dark`) when the page switches to the light theme. No dots in the sections below.
 - Sections mark themselves with `data-theme`. `ThemeObserver` watches which one crosses the viewport midline and sets `data-theme` and the `dark` class on `<html>`, so background and text tokens fade together (700ms, instant under reduced motion). Server render defaults to dark so the page is readable without JS.
 - Experience comes from `experienceData`, which is `resumeKnowledge.workExperience`.
 - `page.tsx` is a server component. The hero label above the headline reads "Based in NYC" (`heroData.label`).
